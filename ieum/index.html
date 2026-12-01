@@ -125,8 +125,10 @@ body{background:#cfe6ee}
 .block.no{animation:boing .5s}
 .found{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:min(26vh,210px)}
 .found figure{margin:0;text-align:center;font-size:22px;animation:rise .7s cubic-bezier(.34,1.4,.64,1)}
-.found img{height:min(13vh,110px);width:min(13vh,110px);object-fit:contain;display:block;margin:auto}
+.found img{height:min(13vh,110px);width:min(13vh,110px);object-fit:contain;display:block;margin:auto}.found span{display:flex;justify-content:center}.found span img{margin:0}.found span img+img{margin-left:-14%}.found span:has(img+img) img{width:min(9vh,76px)}
 .found figure:last-child img{height:min(20vh,170px);width:min(20vh,170px)}
+.found figure:last-child span:has(img+img) img{width:min(13vh,110px)}
+@media(max-width:700px){.found{flex-shrink:0}.found img,.found span:has(img+img) img{width:14vw;height:14vw}.found figure:last-child img{width:24vw;height:24vw}.found figure:last-child span:has(img+img) img{width:15vw;height:15vw}}
 @keyframes boing{30%{margin-top:-18px;rotate:-5deg}60%{rotate:4deg}}
 /* 레버와 기적 */
 .lev{position:absolute;bottom:14px;left:14px;z-index:5;display:flex;gap:10px}
@@ -180,7 +182,10 @@ try{const x=JSON.parse(localStorage.getItem('ieum-save-1')||'null');if(x&&Array.
 if(saved.done)S=Object.assign(S,{done:saved.done,at:saved.at||0,known:saved.known||[],made:saved.made||{}});
 const keep=()=>{try{localStorage.setItem('ieum-save-1',JSON.stringify(S))}catch(e){}};
 // 자유 조합에서 생기는 말: [한자, 읽기, 풀이]. 여기 없는 조합은 '없는 말'이라 하지 않고 그냥 튕김 (실제로 있는 말일 수 있음)
-const MIX=[...ROUTE.map(r=>[r[1]+r[2],r[3],r[4]]),['出口','출구','나가는 곳'],['大門','대문','큰 문'],['男女','남녀','남자와 여자'],['女王','여왕','여자 임금'],['男子','남자','아빠, 오빠 같은 사람'],['女子','여자','엄마, 언니 같은 사람'],['二月','이월','한 해의 둘째 달'],['三月','삼월','한 해의 셋째 달'],['四月','사월','한 해의 넷째 달'],['六月','유월','한 해의 여섯째 달'],['先生','선생','가르쳐 주는 사람']];
+const MIX=[...ROUTE.map(r=>[r[1]+r[2],r[3],r[4]]),['出口','출구','나가는 곳'],['大門','대문','큰 문'],['男女','남녀','남자와 여자'],['女王','여왕','여자 임금'],['男子','남자','아빠, 오빠 같은 사람'],['女子','여자','엄마, 언니 같은 사람'],['二月','이월','한 해의 둘째 달'],['三月','삼월','한 해의 셋째 달'],['四月','사월','한 해의 넷째 달'],['六月','유월','한 해의 여섯째 달'],['先生','선생','가르쳐 주는 사람'],['出入','출입','나가고 들어옴'],['大小','대소','큰 것과 작은 것'],['子女','자녀','아들과 딸'],['生水','생수','사서 마시는 맑은 물'],['上下','상하','위와 아래'],['大人','대인','어른'],['生年','생년','태어난 해']];
+// 낱말 그림이 아직 없는 말: 글자 그림 두 장으로 대신함
+const NOPIC=new Set('出入 大小 子女 上下 大人 生年'.split(' '));
+const wpic=w=>NOPIC.has(w)?[...w].map(h=>`<img alt="" src="${img(h)}">`).join(''):`<img alt="" src="${wimg(w)}">`;
 // 장면 수명: 화면을 떠나면 타이머·이벤트·소리가 함께 끝남
 let scene=new AbortController();
 const wait=(f,ms)=>{const s=scene.signal;setTimeout(()=>s.aborted||f(),ms)};
@@ -223,7 +228,7 @@ const DECO=[['house',150,262,170],['tree',640,455,110],['bush',900,500,90],['pin
 function map(){const W=LEAD+2500,next=ROUTE.findIndex((_,i)=>!S.done.includes(i)),cars=S.done.slice(-3).map(i=>ROUTE[i][0][0]);
   view(`<div id="sky"></div><div id="world" style="width:${W}px;height:${H}px"><svg width="${W}" height="${H}"><path d="${RAIL.d}" fill="none" stroke="#8a7a6c" stroke-width="26" stroke-dasharray="8 16"/><path d="${RAIL.d}" fill="none" stroke="#3a2418" stroke-width="7"/></svg>
   ${ROUTE.map((r,i)=>{const [x,y]=P[i+1],d=S.done.includes(i);return (d?`<img class="scene ${fresh===i?'new':''}" alt="" src="${wimg(r[1]+r[2])}" style="left:${x}px;top:${y}px">`:'')+`<button class="st hj ${d?'done':''} ${i===next?'next':''}" data-i="${i}" aria-label="${HUN[r[0][0]]} 역" style="left:${x}px;top:${y}px">${r[0][0]}</button>`}).join('')}
-  ${DECO.map(([f,x,y,w])=>`<img class="deco" alt="" src="art/${f}.webp" style="left:${x}px;top:${y}px;width:${w}px">`).join('')}${ROUTE.map((r,k)=>(S.made[k]||[]).slice(0,2).map((w,n)=>`<img class="mini" alt="" src="${wimg(w)}" style="left:${P[k+1][0]-92+n*96}px;top:${P[k+1][1]}px">`).join('')).join('')}<img class="cow" alt="" src="img/u725b.webp">${cars.reverse().map((c,k)=>`<div class="car" data-k="${k+1}"><b class="hj">${c}</b><i></i><i></i></div>`).join('')}<div class="car eng" data-k="0"><b></b><i></i><i></i></div></div>
+  ${DECO.map(([f,x,y,w])=>`<img class="deco" alt="" src="art/${f}.webp" style="left:${x}px;top:${y}px;width:${w}px">`).join('')}${ROUTE.map((r,k)=>(S.made[k]||[]).filter(w=>!NOPIC.has(w)).slice(0,2).map((w,n)=>`<img class="mini" alt="" src="${wimg(w)}" style="left:${P[k+1][0]-92+n*96}px;top:${P[k+1][1]}px">`).join('')).join('')}<img class="cow" alt="" src="img/u725b.webp">${cars.reverse().map((c,k)=>`<div class="car" data-k="${k+1}"><b class="hj">${c}</b><i></i><i></i></div>`).join('')}<div class="car eng" data-k="0"><b></b><i></i><i></i></div></div>
   <button class="round home musicb" aria-label="음악 켜고 끄기">${bgmOn?"♫":"×"}</button><button class="round ear" aria-label="다시 듣기">♪</button><div class="lev"><button class="bk" aria-label="뒤로 가기">◀</button><button class="fw" aria-label="앞으로 가기">▶</button><button class="tt" aria-label="기적 울리기">뿌</button></div><button class="chbtn" aria-label="도전"><img alt="" src="art/flag.webp"><span>도전${REC.n?`<small>내 기록 ${REC.best}</small>`:""}</span></button><div class="note">${next<0?'모든 역을 다 돌았어요':'역을 누르거나 ▶ 를 꾹 눌러 달려요'}</div>`);
   const sky=$('#sky'),world=$('#world'),els=$$('.car').map(e=>[e,+e.dataset.k]);let s=RAIL.at[S.at],raf=0,tick=0,moving=null,cam=0,pan=null,panX=0;
   const draw=()=>{const k=app.clientHeight/H,vw=app.clientWidth/k;els.forEach(([e,n])=>{const [ax,ay]=RAIL.pos(s-n*GAP+28),[bx,by]=RAIL.pos(s-n*GAP-28);e.style.transform=`translate(${(ax+bx)/2}px,${(ay+by)/2}px) rotate(${Math.atan2(ay-by,ax-bx)}rad)`});
@@ -289,8 +294,12 @@ function lesson(i){const r=ROUTE[i],cs=[...r[0]],old=shuffle(S.known.filter(h=>!
   // 핵심: 칸을 마음대로 이어 봄. 이으면 낱말이 나타나고, 안 되면 튕겨 나감. 아직 안 배운 글자는 한글 나무 칸
   function couple(){const [,a,b,rd]=r,knows=h=>cs.includes(h)||S.known.includes(h),main=a+b,max=app.clientWidth<700?4:6;
     const can=MIX.filter(m=>m[0]!==main&&[...m[0]].every(knows)&&[...m[0]].some(h=>cs.includes(h)));
-    let cars=[a,b];for(const m of shuffle(can))for(const h of m[0])if(!cars.includes(h)&&cars.length<max)cars.push(h);for(const h of cs)if(!cars.includes(h)&&cars.length<max)cars.push(h);cars=shuffle(cars);
-    const face=h=>knows(h)?h:rd[main.indexOf(h)];
+    // 판에 나온 칸은 모두 짝이 있어야 함. 짝을 아직 안 배웠으면 한글 나무 칸, 짝을 놓을 자리가 없으면 그 글자는 빼고 냄
+    let cars=[a,b];const wood={[a]:rd[0],[b]:rd[1]},face=h=>knows(h)?h:wood[h],snd=h=>knows(h)?HUN[h].slice(-1):wood[h];
+    const fresh=m=>[...m[0]].filter(h=>!cars.includes(h)),cost=m=>fresh(m).filter(h=>!knows(h)).length*10+fresh(m).length;
+    const add=m=>{const nw=fresh(m);if(cars.length+nw.length>max)return false;const t=nw.filter(h=>!knows(h)).map(h=>m[1][m[0].indexOf(h)]);if(t.some(x=>cars.some(h=>snd(h)===x)))return false;nw.forEach(h=>{if(!knows(h))wood[h]=m[1][m[0].indexOf(h)];cars.push(h)});return true};
+    for(const h of cs)if(!cars.includes(h))shuffle(MIX.filter(m=>m[0].includes(h))).sort((x,y)=>cost(x)-cost(y)).some(add);
+    shuffle(can).forEach(add);cars=shuffle(cars);
     frame(`<div class="found"></div><div class="say">칸을 마음대로 이어 봐요</div><div class="yard free">${cars.map((h,k)=>`<div class="block ${knows(h)?'':'wood'}" data-k="${k}" tabindex="0" role="button" aria-label="${knows(h)?HUN[h]:face(h)}"><b class="${knows(h)?'hj':''}">${face(h)}${knows(h)?`<small>${HUN[h]}</small>`:''}</b></div>`).join('')}</div><button class="go" style="visibility:hidden">다음</button>`,()=>say('칸을 밀어서 이어 봐요'));
     const yard=$('.yard'),B=$$('.block'),N=cars.length,found=[];let X=[],home=[],w=0,drag=null,sel=null,busy=false;
     const put=()=>B.forEach((e,k)=>e.style.transform=`translateX(${X[k]}px)`);
@@ -303,7 +312,7 @@ function lesson(i){const r=ROUTE[i],cs=[...r[0]],old=shuffle(S.known.filter(h=>!
       X[L]=mid-w*.98;X[R]=mid-w*.02;put();B[L].style.zIndex=B[R].style.zIndex=4;
       wait(()=>{if(swap){[L,R]=[R,L];X[L]=mid-w*.98;X[R]=mid-w*.02;put()}},260); // 순서가 바뀌었으면 자리를 바꿔 보여 줌
       wait(()=>{sfx.clack();try{navigator.vibrate?.(15)}catch(e){}B[L].classList.add('hit');B[R].classList.add('hit')},swap?560:200);
-      wait(()=>say([knows(m[0][0])?HUN[m[0][0]]:m[1][0],knows(m[0][1])?HUN[m[0][1]]:m[1][1]],()=>{const nw=!found.includes(m[0]);if(nw){found.push(m[0]);$('.found').insertAdjacentHTML('beforeend',`<figure><img alt="" src="${wimg(m[0])}">${m[1]}</figure>`);const o=S.made[i]=S.made[i]||[];if(m[0]!==main&&!o.includes(m[0]))o.push(m[0]);keep()}
+      wait(()=>say([knows(m[0][0])?HUN[m[0][0]]:m[1][0],knows(m[0][1])?HUN[m[0][1]]:m[1][1]],()=>{const nw=!found.includes(m[0]);if(nw){found.push(m[0]);$('.found').insertAdjacentHTML('beforeend',`<figure><span>${wpic(m[0])}</span>${m[1]}</figure>`);const o=S.made[i]=S.made[i]||[];if(m[0]!==main&&!o.includes(m[0]))o.push(m[0]);keep()}
         sfx.ok();$('.say').textContent=`${m[1]}: ${m[2]}`;$('.go').style.visibility='visible';say([m[1],m[2]].filter(t=>VT[t]),()=>{B[L].style.zIndex=B[R].style.zIndex='';back(300)})}),swap?800:520)};
     const tap=k=>{if(busy)return;if(sel!==null&&sel!==k)return join(sel,k);sel=sel===k?null:k;B.forEach((e,j)=>e.classList.toggle('sel',j===sel));if(sel!==null)say(knows(cars[k])?HUN[cars[k]]:face(cars[k]))};
     B.forEach((e,k)=>{e.onpointerdown=v=>{if(!v.isPrimary||busy)return;drag={k,x:v.clientX,o:X[k],m:false};e.classList.add('drag')};e.onkeydown=v=>{if(v.key==='Enter'||v.key===' ')tap(k)}});
