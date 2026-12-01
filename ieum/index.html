@@ -160,6 +160,20 @@ body{background:#cfe6ee}
 @keyframes pop2{50%{transform:scale(1.4)}}
 @keyframes carin{from{transform:translateY(-60%) scale(.6);opacity:0}}
 @media(max-width:560px){.choices{grid-template-columns:repeat(2,auto)}.choices .tile{width:min(30vw,15vh);height:min(30vw,15vh)}.ask{height:20vh;font-size:17vh}.note{top:96px;width:80%;font-size:17px}.lev button{width:60px;height:60px}.chbtn{font-size:20px;padding:6px 12px 6px 6px}.chbtn img{width:34px;height:34px}.chbtn small{font-size:15px}.score{left:90px;right:90px;gap:10px;font-size:18px;flex-wrap:wrap}}
+/* 아이 손가락: 단추는 크게, 보이지 않는 터치 여백(::before)은 더 넓게. 여백은 옆 단추와의 간격 절반까지만 */
+.stage .row .tile{width:min(26vw,28vh,230px);height:min(26vw,28vh,230px);font-size:min(15vw,17vh,126px)}
+.pairs{width:min(820px,96%)}.pairs .tile{width:min(30vw,21vh,200px);height:min(30vw,21vh,200px);font-size:min(17vw,13vh,116px)}
+.go{position:relative;z-index:2;padding:18px 60px}
+.lev button{width:92px;height:92px;position:relative}
+button::before,.block::before{content:"";position:absolute;inset:-8px}
+.go::before{inset:-12px -36px}
+.row .tile::before,.choices .tile::before{inset:-16px calc(max(10px,min(2vw,24px))/-2)}
+.pairs .tile::before{inset:-5px -24px}
+.block::before{inset:-64px -6% -8px}
+.st::before{inset:-34px -44px -70px}.car{pointer-events:none}
+.lev button::before{inset:-14px -5px}
+.chbtn::before{inset:-14px}
+@media(max-width:560px){.lev button{width:60px;height:60px}.stage .row .tile{width:29vw;height:29vw}.row:has(.tile){gap:8px;flex-wrap:nowrap}.row .tile::before{inset:-16px -4px}.lev button{width:60px;height:60px}}
 </style>
 </head>
 <body>
@@ -206,6 +220,13 @@ fetch('voice2.json').then(r=>r.json()).then(j=>VT=j).catch(()=>{});
 fetch('voice2.mp3').then(r=>r.arrayBuffer()).then(b=>{vraw=b;decode()}).catch(()=>{});
 const unlock=()=>{try{const a=ac();if(a.state!=='running')a.resume();const n=a.createBufferSource();n.buffer=a.createBuffer(1,1,22050);n.connect(a.destination);n.start();decode()}catch(e){}};
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true,capture:true}));
+// 터치 탭은 브라우저 click 대신 직접 판정: 손가락이 조금 밀리거나 손바닥이 먼저 닿아 있어도 눌린 것으로 봄.
+// 화면이 바뀐 뒤 늦게 오는 브라우저 click 은 막음(다음 화면까지 눌리지 않게)
+const downs=new Map();let touchAt=-1e9;
+addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const b=e.target.closest?.('button');if(b&&!b.matches('.fw,.bk'))downs.set(e.pointerId,{b,x:e.clientX,y:e.clientY,s:scene})},true);
+addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const d=downs.get(e.pointerId);downs.delete(e.pointerId);if(!d)return;touchAt=performance.now();if(d.s===scene&&d.b.isConnected&&!d.b.disabled&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<(d.b.matches('.st')?28:64))d.b.click()});
+addEventListener('pointercancel',e=>downs.delete(e.pointerId));
+addEventListener('click',e=>{if(e.isTrusted&&e.detail&&performance.now()-touchAt<600){e.stopImmediatePropagation();e.preventDefault()}},true);
 // 말하고 나서 다음으로 (소리가 없거나 막히거나 끊겨도 진행)
 function say(parts,then){const id=++talkId,s=scene.signal;parts=[].concat(parts);let i=0;try{cur&&cur.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
   const next=()=>{if(s.aborted)return;if(id===talkId&&i>=parts.length)duck(.16);if(id!==talkId||i>=parts.length)return then&&then();duck(.05);const t=parts[i++];let done=false;const fin=()=>{if(!done){done=true;setTimeout(next,180)}},v=VT[t];
@@ -241,7 +262,7 @@ function map(){const W=LEAD+2500,next=ROUTE.findIndex((_,i)=>!S.done.includes(i)
   let v=0,dir=0,held=0;const run=()=>{const tgt=dir*5.2;v+=(tgt-v)*.08;if(dir===0&&Math.abs(v)<.08){v=0;held=0;const n=RAIL.at.map((x,k)=>[Math.abs(x-s),k]).sort((x,y)=>x[0]-y[0])[0];S.at=n[1];keep();return}
     let n=Math.max(RAIL.at[0]-120,Math.min(RAIL.at[ROUTE.length-1]+120,s+v));if(cowS!==null&&((s<cowS-110&&n>=cowS-110)||(s>cowS+GAP*3+60&&n<=cowS+GAP*3+60))){n=s;v=0;if(!cow.dataset.t){cow.dataset.t=1;cow.animate?.([{rotate:'0deg'},{rotate:'-8deg'},{rotate:'8deg'},{rotate:'0deg'}],500);wait(()=>delete cow.dataset.t,900)}$('.tt').classList.add('on');wait(()=>$('.tt')&&$('.tt').classList.remove('on'),500)}
     s=n;draw();if(v&&++tick%Math.max(8,22-Math.abs(v)*2|0)===0)sfx.chug();held=requestAnimationFrame(run)};
-  const pull=(d,b)=>e=>{e.preventDefault();if(moving!==null)return;cancelAnimationFrame(raf);panX=0;dir=d;b.classList.add('on');if(!held)held=requestAnimationFrame(run)},rel=()=>{dir=0;$$('.lev .fw,.lev .bk').forEach(b=>b.classList.remove('on'))};
+  let pid=null;const pull=(d,b)=>e=>{e.preventDefault();if(moving!==null)return;pid=e.pointerId;cancelAnimationFrame(raf);panX=0;dir=d;b.classList.add('on');if(!held)held=requestAnimationFrame(run)},rel=e=>{if(e&&e.pointerId!==undefined&&e.pointerId!==pid)return;dir=0;$$('.lev .fw,.lev .bk').forEach(b=>b.classList.remove('on'))};
   $('.fw').onpointerdown=pull(1,$('.fw'));$('.bk').onpointerdown=pull(-1,$('.bk'));$('.fw').oncontextmenu=$('.bk').oncontextmenu=e=>e.preventDefault();on('pointerup',rel);on('pointercancel',rel);on('blur',rel);$('.tt').onclick=toot;
   $$('.fw,.bk').forEach(b=>b.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)pull(b.classList.contains('fw')?1:-1,b)(e)});on('keyup',rel);
   scene.signal.addEventListener('abort',()=>cancelAnimationFrame(held));
@@ -249,7 +270,7 @@ function map(){const W=LEAD+2500,next=ROUTE.findIndex((_,i)=>!S.done.includes(i)
     const f=n=>{t0=t0||n;const q=Math.min(1,(n-t0)/T);s=a+(b-a)*q*q*(3-2*q);draw();if(++tick%14===0)sfx.chug();if(q<1)raf=requestAnimationFrame(f);else arrive(i)};raf=requestAnimationFrame(f)};
   scene.signal.addEventListener('abort',()=>cancelAnimationFrame(raf));
   $$('.st').forEach(b=>b.onclick=()=>{if(!pan||!pan.moved)go(+b.dataset.i)});
-  on('pointerdown',e=>{pan=e.target.closest&&e.target.closest('.lev,.chbtn,.round')?null:{x:e.clientX,p:panX,moved:false}});on('pointermove',e=>{if(!pan||!e.buttons||moving!==null)return;const d=e.clientX-pan.x;if(Math.abs(d)>12)pan.moved=true;if(pan.moved){panX=pan.p-d*H/app.clientHeight;draw()}});
+  on('pointerdown',e=>{pan=e.target.closest&&e.target.closest('.lev,.chbtn,.round')?null:{id:e.pointerId,x:e.clientX,p:panX,moved:false}});on('pointermove',e=>{if(!pan||e.pointerId!==pan.id||!e.buttons||moving!==null)return;const d=e.clientX-pan.x;if(Math.abs(d)>28)pan.moved=true;if(pan.moved){panX=pan.p-d*H/app.clientHeight;draw()}});
   on('resize',draw);draw();const talk=()=>say(next<0?'모든 역을 다 돌았어!':'어디로 갈까?');$('.ear').onclick=talk;$('.chbtn').onclick=challenge;$('.musicb').onclick=e=>{toggleBgm();e.currentTarget.textContent=bgmOn?'♫':'×'};
   if(fresh>=0){sfx.ok();say('새 역을 열었어!');const nx=next;if(nx>=0)wait(()=>{const a=s,b=RAIL.at[nx];let t0=0;if(moving!==null||held)return;sfx.toot();cow.classList.add('go');cowS=null;const f=n=>{if(moving!==null||held)return;t0=t0||n;const q=Math.min(1,(n-t0)/2200);s=a+(b-a)*q*q*(3-2*q);draw();if(++tick%14===0)sfx.chug();if(q<1)raf=requestAnimationFrame(f);else{S.at=nx;fresh=-1;keep()}};raf=requestAnimationFrame(f)},1700)}else wait(talk,400)}
 // ── 도전: 1호선 30자에서 무작위로, 몇 개까지 이어서 맞히나. 시간 제한 없음, 내 기록하고만 겨룸
@@ -285,9 +306,9 @@ function lesson(i){const r=ROUTE[i],cs=[...r[0]],old=shuffle(S.known.filter(h=>!
     const box=$('.pairs'),svg=$('.pairs svg'),pt=e=>{const a=e.getBoundingClientRect(),b=box.getBoundingClientRect();return [(e.dataset.t==='1'?a.left:a.right)-b.left,a.top+a.height/2-b.top]};
     const ln=(a,b)=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');const [x1,y1]=a,[x2,y2]=b;Object.entries({x1,y1,x2,y2,stroke:'#3a2418','stroke-width':10,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));svg.append(l);return l};let drag=null;
     const join=(a,b)=>{sel=null;$$('.tile').forEach(t=>t.classList.remove('sel'));if(a.dataset.h===b.dataset.h){[a,b].forEach(t=>{t.classList.add('ok');t.disabled=true});ln(pt(a),pt(b));sfx.ok();left--;say(HUN[a.dataset.h],left?null:()=>wait(next,200))}else{sfx.soft();say('다시 찾아볼까?')}};
-    $$('.pairs .tile').forEach(t=>t.onpointerdown=e=>{if(!e.isPrimary||t.disabled)return;if(t.hasPointerCapture?.(e.pointerId))t.releasePointerCapture(e.pointerId);if(sel&&sel!==t&&sel.dataset.t!==t.dataset.t)return join(sel,t);$$('.tile').forEach(x=>x.classList.remove('sel'));sel=t;t.classList.add('sel');drag=[t,ln(pt(t),pt(t))]});
-    on('pointermove',e=>{if(!drag)return;const b=box.getBoundingClientRect();drag[1].setAttribute('x2',e.clientX-b.left);drag[1].setAttribute('y2',e.clientY-b.top)});
-    const up=e=>{if(!drag)return;const [a,l]=drag;l.remove();drag=null;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pairs .tile');if(t&&!t.disabled&&t.dataset.t!==a.dataset.t)join(a,t)};on('pointerup',up);on('pointercancel',up)}
+    $$('.pairs .tile').forEach(t=>t.onpointerdown=e=>{if(t.disabled)return;if(drag){drag[1].remove();drag=null}if(t.hasPointerCapture?.(e.pointerId))t.releasePointerCapture(e.pointerId);if(sel&&sel!==t&&sel.dataset.t!==t.dataset.t)return join(sel,t);$$('.tile').forEach(x=>x.classList.remove('sel'));sel=t;t.classList.add('sel');drag=[t,ln(pt(t),pt(t)),e.pointerId]});
+    on('pointermove',e=>{if(!drag||e.pointerId!==drag[2])return;const b=box.getBoundingClientRect();drag[1].setAttribute('x2',e.clientX-b.left);drag[1].setAttribute('y2',e.clientY-b.top)});
+    const near=(x,y,t)=>{const r=t.getBoundingClientRect();return Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom))};const up=e=>{if(!drag||e.pointerId!==drag[2])return;const [a,l]=drag;l.remove();drag=null;if(e.type==='pointercancel')return;const t=$$('.pairs .tile:not([disabled])').filter(t=>t.dataset.t!==a.dataset.t).map(t=>[near(e.clientX,e.clientY,t),t]).sort((p,q)=>p[0]-q[0])[0];if(t&&t[0]<60)join(a,t[1])};on('pointerup',up);on('pointercancel',up)}
   function choose(h,ear){const pool=Object.keys(HUN).filter(x=>x!==h&&(cs.includes(x)||S.known.includes(x))),more=Object.keys(HUN).filter(x=>x!==h&&!pool.includes(x)),o=shuffle([h,...[...shuffle(pool),...shuffle(more)].slice(0,2)]);let miss=0,done=false;const talk=()=>say(HUN[h]);
     frame((ear?`<div class="say" style="font-size:min(20vh,150px)">♪</div>`:`<div class="big"><img class="pic" alt="" src="${img(h)}"></div>`)+`<div class="row">${o.map(x=>`<button class="tile hj" data-h="${x}">${x}</button>`).join('')}</div>`,talk,ear);
     $$('.tile').forEach(t=>t.onclick=()=>{if(done)return;if(t.dataset.h===h){done=true;t.classList.add('ok');sfx.ok();say(HUN[h],()=>wait(next,150))}else{sfx.soft();miss++;if(miss>1)t.style.visibility='hidden';else{t.classList.add('hint');wait(()=>t.classList.remove('hint'),700)}talk()}})}
@@ -301,24 +322,24 @@ function lesson(i){const r=ROUTE[i],cs=[...r[0]],old=shuffle(S.known.filter(h=>!
     for(const h of cs)if(!cars.includes(h))shuffle(MIX.filter(m=>m[0].includes(h))).sort((x,y)=>cost(x)-cost(y)).some(add);
     shuffle(can).forEach(add);cars=shuffle(cars);
     frame(`<div class="found"></div><div class="say">칸을 마음대로 이어 봐요</div><div class="yard free">${cars.map((h,k)=>`<div class="block ${knows(h)?'':'wood'}" data-k="${k}" tabindex="0" role="button" aria-label="${knows(h)?HUN[h]:face(h)}"><b class="${knows(h)?'hj':''}">${face(h)}${knows(h)?`<small>${HUN[h]}</small>`:''}</b></div>`).join('')}</div><button class="go" style="visibility:hidden">다음</button>`,()=>say('칸을 밀어서 이어 봐요'));
-    const yard=$('.yard'),B=$$('.block'),N=cars.length,found=[];let X=[],home=[],w=0,drag=null,sel=null,busy=false;
+    const yard=$('.yard'),B=$$('.block'),N=cars.length,found=[];let X=[],home=[],w=0,drag=null,sel=null,busy=false,skip=null;
     const put=()=>B.forEach((e,k)=>e.style.transform=`translateX(${X[k]}px)`);
     const lay=()=>{const W=yard.clientWidth;w=Math.min(W/(N*1.12),(yard.clientHeight-16)/.7,260);yard.style.setProperty('--w',w+'px');const g=(W-w*N)/(N+1);home=cars.map((_,k)=>g+(w+g)*k);X=[...home];put()};
-    const back=ms=>wait(()=>{B.forEach(e=>e.classList.remove('hit','no','drag'));X=[...home];put();busy=false},ms);
+    const reset=()=>{B.forEach(e=>{e.classList.remove('hit','no','drag');e.style.zIndex=''});X=[...home];put();busy=false;skip=null},back=ms=>{const f=skip=()=>{if(skip===f)reset()};wait(f,ms)};
     const join=(p,q)=>{if(busy||p===q)return;busy=true;sel=null;drag=null;B.forEach(e=>e.classList.remove('sel','drag'));let L=X[p]<=X[q]?p:q,R=L===p?q:p;
       let m=MIX.find(x=>x[0]===cars[L]+cars[R]),swap=false;if(!m){m=MIX.find(x=>x[0]===cars[R]+cars[L]);swap=!!m}
       const mid=Math.max(w,Math.min(yard.clientWidth-w,(X[p]+X[q]+w)/2));
-      if(!m){X[L]=mid-w*.98;X[R]=mid-w*.02;put();wait(()=>{sfx.clack();B[L].classList.add('no');B[R].classList.add('no');$('.say').textContent='이 칸은 우리 기차에 없네';X[L]=Math.max(0,X[L]-70);X[R]=Math.min(yard.clientWidth-w,X[R]+70);put();wait(sfx.soft,120)},200);return back(1000)}
+      if(!m){X[L]=mid-w*.98;X[R]=mid-w*.02;put();wait(()=>{sfx.clack();B[L].classList.add('no');B[R].classList.add('no');$('.say').textContent='이 칸은 우리 기차에 없네';X[L]=Math.max(0,X[L]-70);X[R]=Math.min(yard.clientWidth-w,X[R]+70);put();wait(sfx.soft,120)},200);wait(()=>{if(busy)back(500)},320);return}
       X[L]=mid-w*.98;X[R]=mid-w*.02;put();B[L].style.zIndex=B[R].style.zIndex=4;
       wait(()=>{if(swap){[L,R]=[R,L];X[L]=mid-w*.98;X[R]=mid-w*.02;put()}},260); // 순서가 바뀌었으면 자리를 바꿔 보여 줌
       wait(()=>{sfx.clack();try{navigator.vibrate?.(15)}catch(e){}B[L].classList.add('hit');B[R].classList.add('hit')},swap?560:200);
       wait(()=>say([knows(m[0][0])?HUN[m[0][0]]:m[1][0],knows(m[0][1])?HUN[m[0][1]]:m[1][1]],()=>{const nw=!found.includes(m[0]);if(nw){found.push(m[0]);$('.found').insertAdjacentHTML('beforeend',`<figure><span>${wpic(m[0])}</span>${m[1]}</figure>`);const o=S.made[i]=S.made[i]||[];if(m[0]!==main&&!o.includes(m[0]))o.push(m[0]);keep()}
-        sfx.ok();$('.say').textContent=`${m[1]}: ${m[2]}`;$('.go').style.visibility='visible';say([m[1],m[2]].filter(t=>VT[t]),()=>{B[L].style.zIndex=B[R].style.zIndex='';back(300)})}),swap?800:520)};
+        sfx.ok();$('.say').textContent=`${m[1]}: ${m[2]}`;$('.go').style.visibility='visible';const mine=skip=()=>{hush();reset()};say([m[1],m[2]].filter(t=>VT[t]),()=>{if(skip===mine)back(300)})}),swap?800:520)};
     const tap=k=>{if(busy)return;if(sel!==null&&sel!==k)return join(sel,k);sel=sel===k?null:k;B.forEach((e,j)=>e.classList.toggle('sel',j===sel));if(sel!==null)say(knows(cars[k])?HUN[cars[k]]:face(cars[k]))};
-    B.forEach((e,k)=>{e.onpointerdown=v=>{if(!v.isPrimary||busy)return;drag={k,x:v.clientX,o:X[k],m:false};e.classList.add('drag')};e.onkeydown=v=>{if(v.key==='Enter'||v.key===' ')tap(k)}});
+    B.forEach((e,k)=>{e.onpointerdown=v=>{if(busy&&skip)skip();if(busy)return;if(drag){B[drag.k].classList.remove('drag');X[drag.k]=home[drag.k];put()}drag={k,id:v.pointerId,x:v.clientX,o:X[k],m:false};e.classList.add('drag')};e.onkeydown=v=>{if(v.key==='Enter'||v.key===' ')tap(k)}});
     const hitOf=k=>X.map((x,j)=>[Math.abs(x-X[k]),j]).filter(x=>x[1]!==k).sort((x,y)=>x[0]-y[0])[0];
-    on('pointermove',v=>{if(!drag)return;const d=v.clientX-drag.x;if(Math.abs(d)>8)drag.m=true;X[drag.k]=Math.max(0,Math.min(yard.clientWidth-w,drag.o+d));put()});
-    const up=()=>{if(!drag)return;const d=drag;drag=null;B[d.k].classList.remove('drag');if(!d.m){X[d.k]=home[d.k];put();return tap(d.k)}const h=hitOf(d.k);if(h&&h[0]<w*1.02)join(d.k,h[1]);else{X=[...home];put()}};on('pointerup',up);on('pointercancel',up);on('resize',()=>{if(!busy)lay()});lay();
+    on('pointermove',v=>{if(!drag||v.pointerId!==drag.id)return;const d=v.clientX-drag.x;if(Math.abs(d)>Math.min(36,w*.22))drag.m=true;X[drag.k]=Math.max(0,Math.min(yard.clientWidth-w,drag.o+d));put()});
+    const up=v=>{if(!drag||v.pointerId!==drag.id)return;const d=drag;drag=null;if(v.type==='pointercancel'){B[d.k].classList.remove('drag');X=[...home];return put()}B[d.k].classList.remove('drag');if(!d.m){X[d.k]=home[d.k];put();return tap(d.k)}const h=hitOf(d.k);if(h&&h[0]<w*1.02)join(d.k,h[1]);else{X=[...home];put()}};on('pointerup',up);on('pointercancel',up);on('resize',()=>{if(!busy)lay()});lay();
     wait(()=>{if(!found.length&&!busy&&!drag){const p=cars.indexOf(a);X[p]+=(cars.indexOf(b)>p?1:-1)*40;put();wait(()=>{if(!busy&&!drag){X=[...home];put()}},500)}},6000);$('.go').onclick=()=>found.length&&next()}
   function arrive(){if(!S.done.includes(i))S.done.push(i);cs.forEach(h=>S.known.includes(h)||S.known.push(h));keep();fresh=i;const t=`오늘은 ${r[3]}을 이었어`.replace(/(.)을 이/,(m,c)=>c+((c.charCodeAt(0)-0xac00)%28?'을':'를')+' 이');
     frame(`<div class="out"><img alt="" src="${wimg(r[1]+r[2])}"></div><div class="say">${t}</div><button class="go">지도로</button>`,()=>say(t));$('.go').onclick=map}
