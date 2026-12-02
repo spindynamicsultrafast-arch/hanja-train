@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>한자 기차여행</title>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=LXGW+WenKai+TC:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{--w:760px;--card-h:clamp(110px,17vh,150px);--t-title:34px;--t-sub:22px;--bg:#fff7e6;--card:#fff;--ink:#4a3b2a;--sel:#ffb703;--ok:#8ac926;--accent:#ff6b6b;--line:#e8d5b5;--soft:#f3e6cc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -191,6 +191,69 @@ button img.pic{vertical-align:-4px}
 .sgn{position:absolute;background:#fff;border:4px solid var(--line);border-radius:12px;padding:0 10px;line-height:1.3;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .sgn.ok{background:#eaf7d9;border-color:var(--ok)!important;pointer-events:none;animation:bounce .45s}
 .sgn.miss{filter:grayscale(1);opacity:.45}
+
+/* mix 시안: 지도만 스크롤, 수업은 동적 뷰포트 안에서 끝난다. */
+:root{--bg:#fbf4e2;--card:#fffdf7;--ink:#3d2f24;--accent:#d9633c;--ok:#90b571;--line:#e7d7b7;--soft:#f3e3bd;--w:1080px}
+body{font-family:Jua,'Gowun Dodum',sans-serif}body::before{display:none}
+button{font-family:inherit;min-height:48px}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #386c8c;outline-offset:4px}
+button:disabled{cursor:default}.card{color:var(--ink)}
+#app.home{max-width:none;height:100dvh;min-height:0;padding:clamp(12px,2vw,28px);gap:16px;display:grid;align-items:stretch;grid-template-rows:auto minmax(0,1fr) auto}
+#app.home>*:not(header){max-width:none;margin:0}
+.home-head{gap:16px;flex-wrap:wrap}.home-brand{font-size:clamp(24px,3vw,38px);display:flex;align-items:center;gap:8px}.home-brand img{width:48px;height:48px}
+.home-tools{display:flex;align-items:center;gap:10px;font-size:clamp(18px,2.4vw,28px)}.home-tools button{font-size:20px;padding:8px 12px}
+.home-main{display:grid;grid-template-columns:minmax(250px,30%) minmax(0,1fr);gap:24px;min-height:0;width:100%}
+.home-lead{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(6px,1.4dvh,12px);min-height:0}
+.home-lead h1{font-size:clamp(32px,6dvh,60px);line-height:1.15;margin:0}.home-lead p{margin:0;font-size:clamp(17px,2.8dvh,25px)}
+.home-lead .ribbon{background:var(--soft);border-radius:16px;padding:12px 18px;line-height:1.5}.ribbon .hj{color:#b54b2d;font-size:1.3em}
+.home-lead .big-btn{font-size:clamp(24px,3vw,40px);padding:18px 24px;white-space:nowrap}.home-lead>img{height:min(18dvh,150px);min-height:0;flex-shrink:1;align-self:flex-end;object-fit:contain}
+.map-shell{display:flex;flex-direction:column;min-height:0;border-radius:28px;background:#e2edd4;border:4px solid white;overflow:hidden;box-shadow:0 8px 24px #6a4a2a18}
+.line-tabs{display:flex;gap:8px;padding:12px;flex-wrap:wrap;background:#fffdf7d9}.line-tabs button{font-size:20px;padding:8px 20px;background:transparent;color:var(--ink);box-shadow:none}.line-tabs button[aria-pressed=true]{background:#608845;color:white}
+.map-scroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;touch-action:pan-x pan-y;position:relative;background:#cce8ef url(ieum/art/map.jpg) center/cover}
+.route-map{position:relative;min-width:680px;width:100%;isolation:isolate}.route-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.route-stop{position:absolute;transform:translate(-50%,-50%);width:135px;min-height:120px;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;background:none;box-shadow:none;padding:0;color:var(--ink);border-radius:16px}
+.route-stop:active{transform:translate(-50%,-47%);box-shadow:none}.stop-house{position:relative;width:88px}.stop-house img{display:block;width:100%}.stop-house .hj{position:absolute;top:24%;left:0;right:0;font-size:30px;text-align:center}
+.stop-name{background:var(--card);border:2px solid #d7b98a;border-radius:12px;padding:3px 10px;font-size:19px;max-width:100%;overflow-wrap:anywhere}
+.route-stop.cur .stop-name{background:#ffce00;border-color:#dda900}.route-stop.done .stop-house:after{content:'✓';position:absolute;right:-8px;top:-6px;border-radius:50%;background:#608845;color:white;width:30px;height:30px;border:3px solid white}
+.route-stop.gold .stop-name{border-color:#c69a10;box-shadow:0 0 0 3px #f6de83}.route-train{position:absolute;width:80px;height:70px;object-fit:contain;pointer-events:none;transform:translate(-130%,35%)}
+.map-mytrain{position:absolute;width:210px;transform:translateX(-35%)}.map-mytrain .mytrain{padding:0 0 14px;gap:3px;justify-content:flex-start}.map-mytrain .c{width:38px;height:32px;font-size:22px}.map-mytrain .c:after{font-size:9px;letter-spacing:3px;bottom:-11px}.map-mytrain .eng img.pic{width:54px;height:54px}
+.route-tree{position:absolute;width:60px;pointer-events:none}.map-note{margin:0;padding:6px 12px;background:#fffdf7d9;font-size:16px;color:#65523e}
+.home-foot{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;border-top:2px solid var(--line);padding-top:12px}
+.met-chars{display:flex;gap:6px;align-items:center;min-width:0}.met-chars span{width:44px;height:44px;border-radius:50%;background:#fbeecb;border:2px solid #e2c88f;display:grid;place-items:center;font-size:27px;flex:none}.met-chars small{font-size:18px}
+.home-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.home-nav button{font-size:19px;padding:10px 14px}.home-nav .current{background:#608845;color:white}
+/* 공통 수업: 단계 수·활동 수는 실제 큐에서 계산한다. */
+body:has(#app.study){overflow:hidden}
+#app.study{height:100dvh;min-height:0;max-width:1400px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:clamp(6px,1.5dvh,14px);justify-content:space-evenly;overflow:hidden;--card-h:clamp(70px,17dvh,145px);--t-title:clamp(23px,4dvh,38px);--t-sub:clamp(17px,2.8dvh,25px)}
+#app.study>*{flex-shrink:0;margin-top:0;margin-bottom:0;min-width:0}#app.study>header{margin-bottom:auto;flex-shrink:0}#app.study>:last-child{margin-bottom:auto}
+.study header{font-size:clamp(16px,2.7dvh,24px)}.lesson-head{gap:18px}.lesson-head>span{background:var(--accent);color:white;border-radius:999px;padding:8px 18px;max-width:38%;text-align:center}
+.lesson-progress{flex:1;height:14px;overflow:hidden;border-radius:999px;background:#e9dcc0}.lesson-progress i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.study .grid{gap:clamp(6px,1.3vw,18px)}.study .card{font-size:clamp(32px,7dvh,76px);border:3px solid var(--line)}.study .card.txt{font-size:clamp(20px,3.8dvh,34px)}
+.study .card small{font-size:clamp(14px,2.3dvh,21px)}.study .prompt{font-size:clamp(60px,17dvh,140px)}.study .prompt.txt{font-size:clamp(30px,7dvh,60px)}.study .prompt.sent{font-size:clamp(24px,4.4dvh,38px)}
+.study .big-btn{font-size:clamp(24px,4dvh,36px);padding:12px 30px}.study .row:has(.big-btn) .soft{font-size:clamp(22px,3.6dvh,30px);padding:12px 22px}
+.study .morph{width:min(25dvh,210px);height:min(25dvh,210px)}.study .morph span{font-size:min(22dvh,170px)}.study .morph img.pic{width:min(24dvh,190px);height:min(24dvh,190px)}
+.study .words span{font-size:clamp(23px,4dvh,34px);padding:6px 16px}.study .lines{max-width:760px}.study .lines .card{--ch:clamp(58px,12dvh,104px)}.study .lines .col{gap:clamp(6px,1.2dvh,12px)}
+.study .slot{width:min(12dvh,100px);height:min(12dvh,100px);font-size:min(9dvh,74px)}.study .slot img.pic{width:min(10dvh,84px);height:min(10dvh,84px)}
+.study .wpic{width:min(18dvh,150px)}.study .rac img.pic{width:min(18dvh,140px);height:min(18dvh,140px)}.study .bin{min-height:calc(var(--card-h) + 20px);font-size:clamp(20px,3dvh,26px)}
+.study .sky{height:52dvh;flex-shrink:1;min-height:100px}.study .hole{height:14dvh}.study .rail{height:48dvh}.study .slots{gap:8px}.study .panel{font-size:clamp(17px,2.8dvh,24px);padding:10px 18px}
+/* 시안의 문제 → 정답 영역. 보기·채점은 기존 choice 로직을 사용한다. */
+#app.study.choice-screen{display:grid;grid-template-columns:minmax(120px,17%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) minmax(100px,24dvh) auto;gap:clamp(8px,2dvh,20px);max-width:1500px}
+.choice-screen>header,.choice-screen>.title{grid-column:1/-1;width:100%;max-width:none!important;margin:0!important}.choice-screen>.title{font-size:clamp(24px,4.6dvh,44px)}
+.choice-work{grid-column:2;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);width:100%;max-width:none!important;min-height:0;align-self:stretch}
+.choice-work .prompt{flex:0 1 30%;font-size:clamp(58px,16dvh,150px);overflow-wrap:anywhere;min-width:0}.choice-work .prompt.txt{font-size:clamp(28px,5.8dvh,58px)}.choice-work .prompt.sent{flex-basis:55%;font-size:clamp(22px,4dvh,36px)}
+.choice-arrow{font-size:clamp(32px,7dvh,64px);color:#d9b98c}.answer-slot{flex:1;min-width:0;height:90%;border:4px dashed #d9c39b;border-radius:26px;display:flex;align-items:center;justify-content:center;color:#d9c39b;font-size:clamp(46px,10dvh,90px);gap:16px;padding:10px;text-align:center;overflow-wrap:anywhere}
+.answer-slot.filled{border:4px solid var(--ok);background:#f1f8e8;color:var(--ink);font-size:clamp(24px,5dvh,46px)}.answer-slot small{display:block;font-size:.55em}.answer-slot .wpic,.answer-slot img.pic{width:min(15dvh,140px);height:min(15dvh,140px);object-fit:contain}.answer-slot .hj{font-size:1.15em}
+.choice-screen #O{grid-column:2;max-width:none;align-self:stretch;height:100%;min-height:0}.choice-screen #O .card{height:100%;min-height:0;--ch:20dvh;font-size:clamp(34px,6dvh,65px)}.choice-screen #O .card.txt{font-size:clamp(21px,3.6dvh,34px)}.choice-screen #O .card .wpic{width:min(12dvh,110px)}
+.choice-guide{grid-column:1;grid-row:3/6;align-self:end;text-align:center;max-width:100%}.choice-guide img{width:100%;max-height:23dvh;object-fit:contain}.choice-guide p{font-size:clamp(16px,2.6dvh,24px);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 8px}
+.choice-actions{grid-column:2;display:flex;justify-content:flex-end;min-height:52px;width:100%;max-width:none!important}.choice-actions button{font-size:clamp(22px,3.5dvh,32px);padding:8px 28px}
+#app.finish-screen{background:linear-gradient(#cfeaf5 0 63%,#b9d98f 63%);max-width:none}.finish-screen .arrival-title{background:var(--accent);color:white;border-radius:18px;padding:12px 28px;font-size:clamp(28px,5dvh,48px)}
+.arrival-chars{display:flex;gap:16px}.arrival-chars span{display:grid;place-items:center;width:min(12dvh,110px);height:min(12dvh,110px);border:3px solid var(--ok);background:#e3f0d6;border-radius:50%;font-size:min(8dvh,72px)}
+.arrival-train{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:20dvh;width:100%;border-bottom:6px solid #996739}.arrival-train img{height:15dvh;max-width:25%;object-fit:contain}.arrival-train img:first-child{height:20dvh;margin-right:20px}
+#app.menu{max-width:1100px}.menu .mytrain{max-height:170px}.menu .title{font-size:32px}
+@media(max-width:800px){#app.home{gap:10px;padding:12px}.home-main{grid-template-columns:minmax(190px,30%) minmax(0,1fr);gap:12px}.home-lead{gap:12px}.home-lead h1{font-size:36px}.home-lead .big-btn{font-size:24px;padding:14px 18px}.home-lead>img{height:14dvh}.home-foot{flex-wrap:wrap}.met-chars span{width:36px;height:36px;font-size:23px}.home-nav button{font-size:17px;padding:8px 12px}}
+@media(orientation:portrait){#app.home{grid-template-rows:auto minmax(0,1fr) auto}.home-main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.home-lead{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.home-lead h1{font-size:34px}.home-lead .ribbon{grid-column:1}.home-lead .big-btn{grid-column:2;grid-row:1/4}.home-lead>img{display:none}.home-foot{flex-wrap:wrap}.home-nav{justify-content:flex-start}.map-shell{border-radius:20px}
+ #app.study.choice-screen{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(100px,23dvh) auto}.choice-work,.choice-screen #O,.choice-actions{grid-column:1}.choice-guide{display:none}.choice-work .prompt{flex-basis:30%}.answer-slot{font-size:48px}.study .grid{max-width:100%}.study .card{font-size:clamp(28px,7vw,64px)}.study .card.txt{font-size:clamp(18px,4vw,30px)}}
+@media(max-height:600px) and (orientation:landscape){.home-lead>img{display:none}.home-lead{gap:10px}.home-lead h1{font-size:34px}.home-head{gap:8px}.home-brand{font-size:24px}.home-foot{padding-top:6px}.met-chars small{display:none}.home-nav button{font-size:16px;padding:8px 10px}.study .title{font-size:24px}.study .words span{font-size:24px}.study .row .soft{padding:6px 14px}.study .morph{width:20dvh;height:20dvh}.study .morph img.pic{width:20dvh;height:20dvh}.study .morph span{font-size:20dvh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.morph .e{opacity:.15}.morph .h{opacity:1}}
+
 </style>
 </head>
 <body>
@@ -530,30 +593,34 @@ const unlock=()=>{try{const a=AC||(AC=new (window.AudioContext||window.webkitAud
 const ico=k=>`<img class="pic" src="img/ui_${k}.webp" alt="">`;
 const pic=e=>e&&e.startsWith('img/')?`<img class="pic" src="${e}" alt="">`:(e||'');
 addEventListener('click',()=>document.documentElement.requestFullscreen?.().catch(()=>{}),{once:true});
-const view=html=>{document.querySelectorAll('.ghost').forEach(g=>g.remove());$app.innerHTML=html;scrollTo(0,0)};
+const view=(html,screen='study')=>{document.querySelectorAll('.ghost').forEach(g=>g.remove());$app.className=screen;$app.innerHTML=html;scrollTo(0,0)};
 const $=id=>document.getElementById(id);
 function el(tag,cls,html){const d=document.createElement(tag);d.className=cls;d.innerHTML=html;return d}
 function shakeEl(x){x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')}
-const bar=(t='')=>`<header><button class="soft icon" onclick="goHome()">${ico('home')}</button><span>${t}</span><span style="width:56px"></span></header>`;
+const bar=(t='')=>`<header class="lesson-head"><button class="soft icon" aria-label="기차역으로" onclick="goHome()">${ico('home')}</button><span>${t||SES?.g?.name||'한자 기차여행'}</span><div class="lesson-progress" role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${Q.length||1}" aria-valuenow="${K}"><i style="width:${Q.length?Math.min(100,K/Q.length*100):0}%"></i></div></header>`;
 // 단계 진행 큐
 let Q=[],K=0;
 function run(steps){Q=steps;K=0;NEXT()}
 function NEXT(){if(K<Q.length)Q[K++]()}
 function insert(fns){Q.splice(K,0,...fns);NEXT()}
 
-function goHome(){
+let HOME_STAGE=null;
+function goHome(stage){
   const t=today(),due=learned().filter(h=>S.cards[h].due<=t).length,g=nextGroup(),newOk=g&&newDay();
-  const info=[];if(due)info.push(`복습 ${due}개`);if(newOk)info.push(`새 역: ${g.name}`);if(!g)info.push('모든 역 도착! 🏆');else if(S.lastNew!==t&&!newOk)info.push('오늘은 복습날');
-  const map=STAGES.map(([st,lab])=>`<div class="stage"><h3>${lab}</h3><div class="track">${GROUPS.filter(x=>x.stage===st).map(stn).join('')}</div></div>`).join('');
-  view(`<header><span>${ico('train')} 한자 기차여행</span><span>${ico('star')} ${S.stars||0} · 🚉 ${S.done.length}/${GROUPS.length}</span><span><button class="soft icon" onclick="toggleMusic()">${musicOn()?'🎵':'🔇'}</button> <button class="soft icon" onclick="parentView()">⚙</button></span></header>
-  ${trainHTML()}
-  <button class="big-btn" onclick="startSession(false)">${due||newOk?'오늘의 한자 ▶':'연습하기 ▶'}</button>
-  <div class="sub">${info.join(' · ')||'오늘 할 일 끝! 연습은 언제든 OK'}</div>
-  <div class="row"><button class="soft" onclick="playground()">🎮 놀이터</button><button class="soft" onclick="shop()">🎨 기차 꾸미기</button><button class="soft" onclick="book()">${ico('book')} 스티커북</button>${g&&!newOk?'<button class="soft" onclick="startSession(true)">➕ 새 역 하나 더</button>':''}</div>${map}`);
-  $('MT').scrollLeft=1e5;
+  if(stage)HOME_STAGE=stage;else HOME_STAGE=HOME_STAGE||g?.stage||STAGES[0][0];
+  const groups=GROUPS.filter(x=>x.stage===HOME_STAGE),rows=Math.ceil(groups.length/4),height=rows*185+60;
+  const point=i=>{const row=Math.floor(i/4),col=i%4;return [14+(row%2?3-col:col)*24,110+row*185]};
+  const path=groups.map((_,i)=>{const [x,y]=point(i);return (i?'L':'M')+x*9+' '+y}).join(' ');
+  const info=[];if(due)info.push(`복습 ${due}개`);if(newOk)info.push(`새 역: ${g.name}`);if(!g)info.push('모든 역 도착!');else if(S.lastNew!==t&&!newOk)info.push('오늘은 복습날');
+  const met=learned().slice(-7);
+  view(`<header class="home-head"><div class="home-brand">${ico('train')} 한자 기차여행</div><div class="home-tools"><span>${ico('station')} ${S.done.length}/${GROUPS.length} 역</span><span>${ico('star')} ${S.stars||0}</span><button class="soft icon" aria-label="배경음악 ${musicOn()?'끄기':'켜기'}" onclick="toggleMusic()">${musicOn()?'🎵':'🔇'}</button><button class="soft icon" aria-label="부모 화면" onclick="parentView()">⚙</button></div></header>
+  <main class="home-main"><section class="home-lead"><p>하루 5분 · 다음 여행은</p><h1>${g?g.name+' 역':'다시 만나는 한자'}</h1><p class="ribbon">${g?'오늘은 '+g.chars.map(h=>`<span class="hj">${h}</span>`).join(' ')+'를 만나요':'배운 글자로 놀아요'}</p><button class="big-btn" onclick="startSession(false)">${ico('train')} ${due||newOk?'출발하기':'연습하기'} ▶</button><p>${info.join(' · ')||'오늘 할 일 끝! 연습은 언제든 좋아요'}</p>${g&&!newOk?'<button class="soft" onclick="startSession(true)">새 역 하나 더 ＋</button>':''}<img src="img/ui_rac1.webp" alt=""></section>
+  <section class="map-shell" aria-label="기차 노선도"><div class="line-tabs" role="group" aria-label="노선 선택">${STAGES.map(([st,lab])=>`<button aria-pressed="${st===HOME_STAGE}" onclick="goHome('${st}')">${lab}</button>`).join('')}</div><div class="map-scroll" tabindex="0" aria-label="역 지도. 밀어서 다른 역 보기"><div class="route-map" style="height:${height}px"><svg viewBox="0 0 900 ${height}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#8a5b35" stroke-width="20" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#edce9d" stroke-width="11" stroke-dasharray="4 17"/></svg>${groups.map((x,i)=>stn(x,...point(i))).join('')}${[0,1,2].map(i=>`<img class="route-tree" src="ieum/art/${i%2?'pine':'tree'}.webp" alt="" style="left:${28+i*22}%;top:${155+(i%2)*185}px">`).join('')}${groups.includes(g)?`<div class="map-mytrain" aria-label="내가 모은 기차" style="left:${point(groups.indexOf(g))[0]}%;top:${point(groups.indexOf(g))[1]+60}px">${trainHTML()}</div>`:''}</div></div><p class="map-note">가고 싶은 역을 눌러요 · 지도를 밀어서 더 볼 수 있어요</p></section></main>
+  <footer class="home-foot"><div class="met-chars"><small>내가 만난 한자</small>${met.length?met.map(h=>`<span class="hj">${h}</span>`).join(''):'<small>첫 여행을 떠나 볼까요?</small>'}</div><nav class="home-nav" aria-label="메뉴"><button class="current" onclick="goHome()">여행</button><button class="soft" onclick="playground()">놀이터</button><button class="soft" onclick="shop()">내 기차</button><button class="soft" onclick="book()">스티커북</button></nav></footer>`,'home');
+  if($('MT'))$('MT').scrollLeft=1e5;
 }
-function stn(g){const done=S.done.includes(g.i),cur=nextGroup()===g;
-  return `<div class="stn ${done?'done':''} ${done&&mastered(g)?'gold':''} ${cur?'cur':''} " onclick="${cur?'startSession(true)':`replay(${g.i})`}"><span class="hj">${g.chars[0]}</span><small>${g.name}</small></div>`}
+function stn(g,x,y){const done=S.done.includes(g.i),cur=nextGroup()===g;
+  return `<button class="route-stop ${done?'done':''} ${done&&mastered(g)?'gold':''} ${cur?'cur':''}" style="left:${x}%;top:${y}px" aria-label="${g.name} 역${done?', 완료':''}${cur?', 다음 역':''}" onclick="${cur?'startSession(true)':`replay(${g.i})`}"><span class="stop-house"><img src="ieum/art/house.webp" alt=""><span class="hj">${g.chars[0]}</span></span><span class="stop-name">${g.name}</span></button>`}
 
 // ponytail: 테스트 기간엔 모든 역이 열림. 출시 전 false로 → 지난 역이 모두 2칸 이상일 때 다음 역
 const TEST=true;
@@ -646,12 +713,17 @@ function addStar(n){S.stars=(S.stars||0)+n;save();toast(`+${n} ⭐`);setTimeout(
 function streak(ok){if(!ok){STREAK=0;return}if(++STREAK>=3){toast(`${STREAK}연속! 🔥`,'combo');sfx('combo')}}
 // 고르기 공용: 틀리면 그 보기를 흐리게 → 남은 것 중 다시 고르기
 function choice(o){let first=true,done=false;
-  view(bar(o.head)+`<div class="title">${o.title}${o.speak?'<button class="soft icon" id="spk">🔊</button>':''}</div><div class="prompt ${o.bigCls||''}">${o.big}</div><div class="grid" id="O" style="--n:${o.opts.length}"></div>`);
-  if(o.speak){const s=()=>say(o.speak);$('spk').onclick=s;setTimeout(s,300)}
-  shuffle(o.opts).forEach(op=>{const c=el('div','card '+(op.cls||''),op.html);
-    c.onclick=()=>{if(done)return;
-      if(op.ok){done=true;sfx('ok');burst(c);if(first)addStar(1);streak(first);c.classList.add('ok');if(op.after)c.innerHTML=op.after;if(o.bigCls==='sent')document.querySelector('.prompt').innerHTML=o.big.replace(/<span class="blank"><\/span>/,`<b class="k">${op.html}</b>`);say(o.okSay||pick(PRAISE));o.onAnswer&&o.onAnswer(first);setTimeout(NEXT,1500)}
-      else{first=false;sfx('no');shakeEl(c);c.classList.add('dim');say('다시 찾아볼까?')}};
+  view(bar(o.head)+`<div class="title">${o.title}${o.speak?'<button class="soft icon" id="spk" aria-label="문제 다시 듣기">🔊</button>':''}</div><div class="choice-work"><div class="prompt ${o.bigCls||''}">${o.big}</div><span class="choice-arrow" aria-hidden="true">➜</span><div class="answer-slot" id="answer" aria-live="polite">?</div></div><aside class="choice-guide"><p id="guide">어디에 숨었을까?</p><img id="guidePic" src="img/ui_rac1.webp" alt=""></aside><div class="grid" id="O" style="--n:${o.opts.length}"></div><div class="choice-actions"><button id="choiceNext" hidden>다음 ▶</button></div>`,'study choice-screen');
+  if(o.speak){const speak=()=>say(o.speak);$('spk').onclick=speak;setTimeout(speak,300)}
+  $('choiceNext').onclick=NEXT;
+  shuffle(o.opts).forEach(op=>{const c=el('button','card '+(op.cls||''),op.html);
+    c.onclick=()=>{if(done||c.disabled)return;
+      if(op.ok){done=true;sfx('ok');burst(c);if(first)addStar(1);streak(first);c.classList.add('ok');if(op.after)c.innerHTML=op.after;
+        $('answer').classList.add('filled');$('answer').innerHTML=op.after||`<span class="${op.cls||''}">${op.html}</span>`;
+        $('guide').textContent='잘 찾았어!';$('guidePic').src='img/ui_rac3.webp';$('choiceNext').hidden=false;
+        if(o.bigCls==='sent')document.querySelector('.prompt').innerHTML=o.big.replace(/<span class="blank"><\/span>/,`<b class="k">${op.html}</b>`);
+        say(o.okSay||pick(PRAISE));o.onAnswer&&o.onAnswer(first);$('O').querySelectorAll('button').forEach(b=>b.disabled=true)}
+      else{first=false;sfx('no');shakeEl(c);c.classList.add('dim');c.disabled=true;$('guide').textContent='다시 볼까?';say('다시 찾아볼까?')}};
     $('O').append(c)})}
 // 나침반 그림(東西南北)과 방향 글자(右左下上)는 그림이 비슷해 서로의 보기로 안 씀
 const TWIN={東:'右',右:'東',西:'左',左:'西',南:'下',下:'南',北:'上',上:'北'};
@@ -824,7 +896,7 @@ function seek(chars){const tg=shuffle(chars).slice(0,3);let k=0,left=0;
   round()}
 // 놀이터: 배운 글자로 아무 게임이나
 const GAMES=[[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('swipe')+'방향 밀기',c=>swipe(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],['🎯 별 쏘기',c=>shooter(c)],['🔨 두더지 잡기',c=>mole(c)],['🚂 기차 달리기',c=>runner(c)],['🎈 풍선 터뜨리기',c=>balloon(c)],['📦 기차에 싣기',c=>trainLoad(c)],['✏️ 선 긋기',c=>match(c)],['🃏 카드 뒤집기',c=>memory(c)]];
-function playground(){view(bar('놀이터')+`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}<button class="soft game" onclick="detective()">🔍 동음 탐정</button></div>`)}
+function playground(){view(bar('놀이터')+`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}<button class="soft game" onclick="detective()">🔍 동음 탐정</button></div>`,'menu')}
 function playFree(i){const L=learned();SES=null;run([()=>GAMES[i][1](shuffle(L.length>=3?L:GROUPS[0].chars).slice(0,4)),()=>finish(null)])}
 // 기차 꾸미기 상점: 모은 별로 칸 색과 굴뚝 연기 바꾸기
 const SHOP={car:[['rainbow','무지개',0],['pink','분홍',10],['blue','바다',10],['green','숲',10],['gold','황금',30]],smoke:[['none','없음',0],['💨','연기',5],['❤️','하트',15],['⭐','별',15],['🌈','무지개',25]]};
@@ -834,7 +906,7 @@ function trainHTML(){const sm=S.deco?.smoke||'none';
 function shop(){S.deco=S.deco||{car:'rainbow',smoke:'none'};S.own=S.own||['rainbow','none'];
   const it=(k,[id,name,p])=>{const own=S.own.includes(id),on=S.deco[k]===id;
     return `<button class="soft item ${on?'on':''}" onclick="buy('${k}','${id}',${p})"><span>${k==='car'?[0,1,2].map(j=>`<i style="background:${carColor(j,id)}"></i>`).join(''):id==='none'?'🚫':id}</span>${name}<small>${on?'타는 중':own?'가지고 있음':`⭐ ${p}`}</small></button>`};
-  view(bar('기차 꾸미기')+trainHTML()+`<div class="title">${ico('star')} ${S.stars||0}개</div><div class="sub">기차 칸 색</div><div class="shop">${SHOP.car.map(x=>it('car',x)).join('')}</div><div class="sub">굴뚝 연기</div><div class="shop">${SHOP.smoke.map(x=>it('smoke',x)).join('')}</div>`);
+  view(bar('기차 꾸미기')+trainHTML()+`<div class="title">${ico('star')} ${S.stars||0}개</div><div class="sub">기차 칸 색</div><div class="shop">${SHOP.car.map(x=>it('car',x)).join('')}</div><div class="sub">굴뚝 연기</div><div class="shop">${SHOP.smoke.map(x=>it('smoke',x)).join('')}</div>`,'menu');
   $('MT').scrollLeft=1e5}
 function buy(k,id,p){if(!S.own.includes(id)){const st=S.stars||0;if(st<p){sfx('no');return say(`별이 ${p-st}개 더 필요해`)}S.stars=st-p;S.own.push(id);sfx('win')}else sfx('tap');S.deco[k]=id;save();shop()}
 // 풍선 터뜨리기: 말해 주는 한자 풍선만 터뜨리기. 글자마다 두 번
@@ -879,13 +951,10 @@ function lego([hz,rd,hint],on){const need=[...hz],miss=new Set();let k=0;
 
 // 10분 안이면 "한 번 더", 넘으면 "오늘은 여기까지"
 function finish(g){const more=SES&&Date.now()-SES.start<6e5,
-  btns=(SES&&SES.star0!=null?`<div class="sub">오늘 모은 ⭐ ${(S.stars||0)-SES.star0}개</div>`:'')+`<div class="row">${more?'<button class="big-btn" onclick="again()">한 번 더 🔁</button>':''}<button class="${more?'soft':'big-btn'}" onclick="goHome()">기차역으로 🚂</button></div>`;
-  if(g){const m=g.mission;
-    view(bar()+`<div class="title">스티커를 받았어!</div><div class="sticker">${pic(firstEmoji(g))}</div><div class="title hj">${g.chars.join(' ')}</div>
-    <div class="panel" style="text-align:center">🔎 오늘의 미션<br>${m}</div>${btns}`);
-    sfx('win');sayList(['스티커를 받았어!','오늘의 미션',m])}
-  else{const t=more||!SES?'잘했어! 🎉':'오늘은 여기까지! 내일 또 만나요 👋';
-    view(bar()+`<div class="title">${t}</div><div class="sticker">${ico('trophy')}</div>${btns}`);sfx('win');say(t.replace(/[🎉👋]/gu,''))}}
+  btns=(SES&&SES.star0!=null?`<div class="sub">${ico('star')} 오늘 모은 별 ${(S.stars||0)-SES.star0}개</div>`:'')+`<div class="row">${more?'<button class="big-btn" onclick="again()">한 번 더 🔁</button>':''}<button class="${more?'soft':'big-btn'}" onclick="goHome()">지도로 ▶</button></div>`;
+  const title=g?g.name+' 역 도착!':more||!SES?'잘했어!':'오늘은 여기까지! 내일 또 만나요';
+  view(bar()+`<div class="arrival-title">${title}</div>${g?`<div class="arrival-chars">${g.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">스티커를 받았어! ${pic(firstEmoji(g))}</div><div class="sub">🔎 ${g.mission}</div>`:`<div class="sticker">${ico('trophy')}</div>`}<div class="arrival-train"><img src="img/ui_rac3.webp" alt=""><img src="ieum/art/box.webp" alt=""><img src="ieum/art/box.webp" alt=""><img src="ieum/art/eng.webp" alt="기차"></div>${btns}`,'study finish-screen');
+  sfx('win');if(g)sayList(['스티커를 받았어!','오늘의 미션',g.mission]);else say(title)}
 
 function detective(){const set=pick(HOMO),items=shuffle(set.bins.flatMap((b,bi)=>b[3].map(w=>({w,bi})))).slice(0,6);let k=0,busy=false;
   view(bar('동음 탐정')+`<div class="title">🔍 「${set.s}」는 다 같은 「${set.s}」일까?</div><div class="prompt txt" id="W"></div>
@@ -899,7 +968,7 @@ function detective(){const set=pick(HOMO),items=shuffle(set.bins.flatMap((b,bi)=
   show()}
 
 function book(){view(bar('스티커북')+`<div class="book">${GROUPS.map(g=>{const d=S.done.includes(g.i);
-  return `<div class="${d?(mastered(g)?'gold':''):'no'}"><b>${d?pic(firstEmoji(g)):'❔'}</b><span class="hj">${d?g.chars.join(''):''}</span><br>${g.name}</div>`}).join('')}</div><div class="sub">⭐ 금테두리 = 복습까지 완벽!</div>`)}
+  return `<div class="${d?(mastered(g)?'gold':''):'no'}"><b>${d?pic(firstEmoji(g)):'❔'}</b><span class="hj">${d?g.chars.join(''):''}</span><br>${g.name}</div>`}).join('')}</div><div class="sub">⭐ 금테두리 = 복습까지 완벽!</div>`,'menu')}
 
 function parentView(){const t=today();
   const rows=STAGES.map(([s,lab])=>{const gs=GROUPS.filter(g=>g.stage===s),d=gs.filter(g=>S.done.includes(g.i)),m=d.filter(mastered).length;
@@ -908,7 +977,7 @@ function parentView(){const t=today();
   view(bar('부모 화면')+`<div class="panel"><table>${rows}</table></div>
   <div class="panel">만난 한자어 <b>${new Set(learned().flatMap(h=>wordsOf(h).map(plain))).size}</b>개 (전체 ${new Set(Object.values(CH).flatMap(c=>[...c.words,...c.more.map(m=>m[0])].map(plain))).size}) · 배운 글자 ${learned().length}/${Object.keys(CH).length} · 오늘 복습 ${learned().filter(h=>S.cards[h].due<=t).length}개<br>자주 틀린 글자: <span class="hj">${weak.map(h=>`${h}(${S.cards[h].wrong})`).join(' ')||'없음'}</span></div>
   <div class="panel">하루 새 역 1개가 기본. 더 하려면 홈의 「➕ 새 역 하나 더」.<br>복습 간격: 글자마다 사다리 0~4칸, 1·2·5·12·30일. 15자 넘게 밀리면 복습날. 맞히면 한 칸 위, 틀리면 한 칸 아래.<br>역 금테두리 = 모든 글자를 복습에서 두 번 이상 맞힘.</div>
-  <div class="row"><button class="soft" onclick="S.off++;save();parentView()">⏩ 하루 지나기 (테스트)</button><button class="soft" id="rs">처음부터 다시</button></div>`);
+  <div class="row"><button class="soft" onclick="S.off++;save();parentView()">⏩ 하루 지나기 (테스트)</button><button class="soft" id="rs">처음부터 다시</button></div>`,'menu');
   const rs=$('rs');rs.onclick=()=>{if(rs.dataset.k){S=fresh();save();goHome()}else{rs.dataset.k=1;rs.textContent='정말요? 한 번 더 누르면 지워져요'}}}
 
 load();loadSfx();goHome();
