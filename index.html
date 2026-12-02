@@ -239,6 +239,8 @@ body:has(#app.study){overflow:hidden}
 .choice-screen>header,.choice-screen>.title{grid-column:1/-1;width:100%;max-width:none!important;margin:0!important}.choice-screen>.title{font-size:clamp(24px,4.6dvh,44px)}
 .choice-work{grid-column:2;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);width:100%;max-width:none!important;min-height:0;align-self:stretch}
 .choice-work .prompt{flex:0 1 30%;font-size:clamp(58px,16dvh,150px);overflow-wrap:anywhere;min-width:0}.choice-work .prompt.txt{font-size:clamp(28px,5.8dvh,58px)}.choice-work .prompt.sent{flex-basis:55%;font-size:clamp(22px,4dvh,36px)}
+/* 숨은 말 찾기: 글자 타일(한자+훈음), 낱말 카드(그림+읽기), 정답 칸(그림+읽기+한자, 숨은 글자 강조) */
+.choice-work .prompt.hid{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:4px solid var(--line);border-radius:26px;padding:.15em .3em;flex-basis:26%}.prompt.hid small{font-size:clamp(18px,3.4dvh,30px);font-family:'Gowun Dodum',sans-serif;line-height:1.2}.study .card.hw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(20px,3.8dvh,34px);font-family:'Gowun Dodum',sans-serif}.study .card.hw{gap:0;padding:4px}.study .card.hw .wpic{width:auto;height:calc(100% - 1.5em);max-width:90%;object-fit:contain;animation:none}.answer-slot.filled{flex-direction:column;color:var(--ink,#4a3426)}.answer-slot .wpic{height:45%;width:auto}.hw-read{font-family:'Gowun Dodum',sans-serif;font-size:clamp(26px,5dvh,46px)}.hw-hz{font-size:clamp(24px,4.4dvh,40px)}
 .choice-arrow{font-size:clamp(32px,7dvh,64px);color:#d9b98c}.answer-slot{flex:1;min-width:0;height:90%;border:4px dashed #d9c39b;border-radius:26px;display:flex;align-items:center;justify-content:center;color:#d9c39b;font-size:clamp(46px,10dvh,90px);gap:16px;padding:10px;text-align:center;overflow-wrap:anywhere}
 .answer-slot.filled{border:4px solid var(--ok);background:#f1f8e8;color:var(--ink);font-size:clamp(24px,5dvh,46px)}.answer-slot small{display:block;font-size:.55em}.answer-slot .wpic,.answer-slot img.pic{width:min(15dvh,140px);height:min(15dvh,140px);object-fit:contain}.answer-slot .hj{font-size:1.15em}
 .choice-screen #O{grid-column:2;max-width:none;align-self:stretch;height:100%;min-height:0}.choice-screen #O .card{height:100%;min-height:0;--ch:20dvh;font-size:clamp(34px,6dvh,65px)}.choice-screen #O .card.txt{font-size:clamp(21px,3.6dvh,34px)}.choice-screen #O .card .wpic{width:min(12dvh,110px)}
@@ -496,6 +498,11 @@ const CH={};
 RAW.forEach(g=>g[1].forEach(x=>{const [h,hun,emoji,ws]=x.split('|');CH[h]={h,hun,emoji,words:ws.split(','),more:[]}}));
 // 합친 뒤에만 보여 주는 보상 그림 (맞히기 전에 보이면 글자를 합쳐 생각할 이유가 없어짐). 만드는 법: img/raw/words.py
 const WPIC=new Set('火山 入口 出口 出入口 出入門 大門 大王 日出 男女 王子 女王 男子 女子 木手 生日 水中 休日 外出 半半 父母 食口 外食 兄弟 地下 牛乳 主人 人魚 正門 安心 雪山 上衣 下衣 先生 公主 人魚公主 人形 父女 母女 生水 白雪 百日 木馬 白馬 馬車 海馬 風車 東大門 一月 二月 三月 四月 五月 六月 七月 八月 九月 十月'.split(' '));
+// 숨은 말 찾기 (2026-12-02, exp-line1 방식을 본 게임에 옮김. 지금 1호선만, 2~4호선은 넓힐 때 추가)
+// 원본: content/words-confirmed.csv 1호선 272개. 글자 순서·낱말 순서(그림 있는 것 먼저)는 exp-line1/ 실험판과 같다
+// HW: 낱말 → [읽기, 낱말 그림 있음 1/없음 0]. HQ: 글자 → [문제에 부르는 이름, 그 글자가 숨은 낱말(이 순서로 돌아가며 냄)]
+const HW={"火山":["화산",1],"登山":["등산",1],"消火器":["소화기",1],"火曜日":["화요일",0],"入口":["입구",1],"出口":["출구",1],"食口":["식구",1],"出入口":["출입구",1],"下水口":["하수구",0],"非常口":["비상구",0],"入學":["입학",1],"入場":["입장",0],"入園":["입원",0],"入學式":["입학식",0],"入院":["입원",0],"出入":["출입",0],"出發":["출발",1],"外出":["외출",1],"出動":["출동",0],"出勤":["출근",0],"脫出":["탈출",0],"大門":["대문",1],"窓門":["창문",1],"校門":["교문",1],"正門":["정문",1],"北門":["북문",0],"南門":["남문",0],"房門":["방문",0],"東門":["동문",0],"玄關門":["현관문",0],"自動門":["자동문",0],"西門":["서문",0],"大韓民國":["대한민국",1],"大王":["대왕",1],"隊長":["대장",0],"大人":["대인",0],"大學校":["대학교",0],"大學生":["대학생",0],"大將":["대장",0],"大會":["대회",0],"大淸掃":["대청소",0],"大食家":["대식가",0],"體育大會":["체육대회",0],"小兒科":["소아과",1],"少年":["소년",1],"少女":["소녀",1],"小便":["소변",0],"王子":["왕자",1],"女王":["여왕",1],"王冠":["왕관",1],"王國":["왕국",0],"王妃":["왕비",0],"王宮":["왕궁",0],"魔王":["마왕",0],"龍王":["용왕",0],"生日":["생일",1],"休日":["휴일",1],"百日":["백일",1],"日曜日":["일요일",0],"來日":["내일",0],"一日":["일일",0],"一週日":["일주일",0],"七日":["칠일",0],"九日":["구일",0],"二日":["이일",0],"五日":["오일",0],"八日":["팔일",0],"公休日":["공휴일",0],"六日":["육일",0],"十日":["십일",0],"四日":["사일",0],"土曜日":["토요일",0],"平日":["평일",0],"日本":["일본",0],"日本人":["일본인",0],"日氣豫報":["일기예보",0],"日記":["일기",0],"日記帳":["일기장",0],"曜日":["요일",0],"月曜日":["월요일",0],"木曜日":["목요일",0],"植木日":["식목일",0],"每日":["매일",0],"每日每日":["매일매일",0],"水曜日":["수요일",0],"生日床":["생일상",0],"生日祝賀":["생일축하",0],"生日膳物":["생일선물",0],"金曜日":["금요일",0],"五月":["오월",1],"一月":["일월",1],"七月":["칠월",1],"三月":["삼월",1],"九月":["구월",1],"二月":["이월",1],"八月":["팔월",1],"六月":["유월",1],"十月":["시월",1],"四月":["사월",1],"十二月":["십이월",0],"十一月":["십일월",0],"水泳":["수영",1],"生水":["생수",1],"噴水":["분수",0],"水族館":["수족관",0],"水泳場":["수영장",0],"水泳服":["수영복",0],"水獺":["수달",0],"水道":["수도",0],"海水浴場":["해수욕장",0],"淨水器":["정수기",0],"潛水艦":["잠수함",0],"一等":["일등",1],"一層":["일층",0],"一學年":["일학년",0],"一人分":["일인분",0],"一分":["일분",0],"一回":["일회",0],"一年":["일년",0],"一番":["일번",0],"十一":["십일",0],"第一":["제일",0],"二層":["이층",1],"二等":["이등",0],"二學年":["이학년",0],"二人分":["이인분",0],"二分":["이분",0],"二十":["이십",0],"二千":["이천",0],"二層寢臺":["이층침대",0],"二年":["이년",0],"二百":["이백",0],"二萬":["이만",0],"十二":["십이",0],"三寸":["삼촌",1],"三角形":["삼각형",1],"三學年":["삼학년",0],"三人分":["삼인분",0],"三兄弟":["삼형제",0],"三分":["삼분",0],"三十":["삼십",0],"三千":["삼천",0],"三姉妹":["삼자매",0],"三層":["삼층",0],"三年":["삼년",0],"三百":["삼백",0],"三等":["삼등",0],"三色":["삼색",0],"三角":["삼각",0],"十三":["십삼",0],"外三寸":["외삼촌",0],"椅子":["의자",1],"菓子":["과자",1],"女子":["여자",1],"男子":["남자",1],"卓子":["탁자",0],"孫子":["손자",0],"帽子":["모자",0],"獅子":["사자",0],"箱子":["상자",0],"膳物箱子":["선물상자",0],"酒煎子":["주전자",0],"女先生":["여선생",1],"男女":["남녀",1],"仙女":["선녀",0],"女同生":["여동생",0],"女學生":["여학생",0],"孫女":["손녀",0],"魔女":["마녀",0],"男同生":["남동생",1],"男便":["남편",0],"男先生":["남선생",0],"男妹":["남매",0],"男學生":["남학생",0],"人形":["인형",1],"巨人":["거인",1],"外界人":["외계인",1],"主人":["주인",1],"人魚":["인어",1],"人魚公主":["인어공주",1],"七人分":["칠인분",0],"中國人":["중국인",0],"主人公":["주인공",0],"九人分":["구인분",0],"五人分":["오인분",0],"人事":["인사",0],"人形劇":["인형극",0],"人氣":["인기",0],"人道":["인도",0],"八人分":["팔인분",0],"六人分":["육인분",0],"四人分":["사인분",0],"地球人":["지구인",0],"外國人":["외국인",0],"宇宙人":["우주인",0],"老人":["노인",0],"軍人":["군인",0],"木馬":["목마",1],"木手":["목수",1],"回轉木馬":["회전목마",0],"拍手":["박수",1],"握手":["악수",1],"歌手":["가수",1],"失手":["실수",0],"手巾":["수건",0],"蹴球選手":["축구선수",0],"運動選手":["운동선수",0],"選手":["선수",0],"野球選手":["야구선수",0],"四角形":["사각형",1],"四季節":["사계절",1],"四寸":["사촌",0],"十四":["십사",0],"四十":["사십",0],"四千":["사천",0],"四學年":["사학년",0],"四層":["사층",0],"四年":["사년",0],"四百":["사백",0],"四等":["사등",0],"四角":["사각",0],"外四寸":["외사촌",0],"五角形":["오각형",1],"五層":["오층",0],"五分":["오분",0],"五十":["오십",0],"五千":["오천",0],"五學年":["오학년",0],"五年":["오년",0],"五百":["오백",0],"十五":["십오",0],"六角形":["육각형",1],"六學年":["육학년",0],"六分":["육분",0],"六十":["육십",0],"六千":["육천",0],"六層":["육층",0],"六年":["육년",0],"六百":["육백",0],"十六":["십육",0],"先生":["선생",1],"學生":["학생",1],"同生":["동생",1],"中學生":["중학생",1],"初等學生":["초등학생",0],"學生服":["학생복",0],"年年生":["연년생",0],"幼稚園生":["유치원생",0],"生辰":["생신",0],"生鮮":["생선",0],"來年":["내년",0],"學年":["학년",0],"七年":["칠년",0],"九年":["구년",0],"八年":["팔년",0],"十年":["십년",0],"年歲":["연세",0],"昨年":["작년",0],"屋上":["옥상",1],"上下":["상하",0],"世上":["세상",0],"上下左右":["상하좌우",0],"上中下":["상중하",0],"中國":["중국",1],"中間":["중간",0],"中學校":["중학교",0],"地下鐵":["지하철",1],"下園":["하원",1],"地下":["지하",1],"下校":["하교",0],"地下室":["지하실",0],"地下鐵驛":["지하철역",0],"登下園":["등하원",0]};
+const HQ={"山":["산",["火山","登山"]],"火":["불",["火山","消火器","火曜日"]],"口":["입",["入口","出口","食口","出入口","下水口","非常口"]],"入":["들 입",["入口","入學","出入口","入場","入園","入學式","入院","出入"]],"出":["날 출",["出口","出發","外出","出入口","出入","出動","出勤","脫出"]],"門":["문",["大門","窓門","校門","正門","北門","南門","房門","東門","玄關門","自動門","西門"]],"大":["큰 대",["大門","大韓民國","大王","隊長","大人","大學校","大學生","大將","大會","大淸掃","大食家","體育大會"]],"小":["작을 소",["小兒科","少年","少女","小便"]],"王":["임금",["王子","女王","王冠","大王","王國","王妃","王宮","魔王","龍王"]],"日":["해",["生日","休日","百日","日曜日","來日","一日","一週日","七日","九日","二日","五日","八日","公休日","六日","十日","四日","土曜日","平日","日本","日本人","日氣豫報","日記","日記帳","曜日","月曜日","木曜日","植木日","每日","每日每日","水曜日","火曜日","生日床","生日祝賀","生日膳物","金曜日"]],"月":["달",["五月","一月","七月","三月","九月","二月","八月","六月","十月","四月","月曜日","十二月","十一月"]],"水":["물",["水泳","生水","水曜日","下水口","噴水","水族館","水泳場","水泳服","水獺","水道","海水浴場","淨水器","潛水艦"]],"一":["하나",["一等","一月","一層","一學年","一人分","一分","一回","一年","一日","一番","一週日","十一","十一月","第一"]],"二":["둘",["二層","二月","二等","二學年","二人分","二分","二十","二千","二層寢臺","二年","二日","二百","二萬","十二","十二月"]],"三":["셋",["三寸","三角形","三月","三學年","三人分","三兄弟","三分","三十","三千","三姉妹","三層","三年","三百","三等","三色","三角","十三","外三寸"]],"子":["아이",["椅子","菓子","王子","女子","男子","卓子","孫子","帽子","獅子","箱子","膳物箱子","酒煎子"]],"女":["여자",["女子","女王","少女","女先生","男女","仙女","女同生","女學生","孫女","魔女"]],"男":["남자",["男子","男同生","男女","男便","男先生","男妹","男學生"]],"人":["사람",["人形","巨人","外界人","主人","人魚","人魚公主","一人分","七人分","三人分","中國人","主人公","九人分","二人分","五人分","人事","人形劇","人氣","人道","八人分","六人分","四人分","地球人","外國人","大人","宇宙人","日本人","老人","軍人"]],"木":["나무",["木馬","木手","木曜日","回轉木馬","植木日"]],"手":["손",["拍手","握手","歌手","木手","失手","手巾","蹴球選手","運動選手","選手","野球選手"]],"四":["넷",["四角形","四季節","四月","四寸","十四","四人分","四十","四千","四學年","四層","四年","四日","四百","四等","四角","外四寸"]],"五":["다섯",["五月","五角形","五層","五人分","五分","五十","五千","五學年","五年","五日","五百","十五"]],"六":["여섯",["六角形","六月","六學年","六人分","六分","六十","六千","六層","六年","六日","六百","十六"]],"先":["먼저 선",["先生","女先生","男先生"]],"生":["날 생",["生日","學生","同生","中學生","先生","女先生","生水","男同生","初等學生","大學生","女同生","女學生","學生服","年年生","幼稚園生","生日床","生日祝賀","生日膳物","生辰","生鮮","男先生","男學生"]],"年":["해 년",["少年","來年","學年","一學年","一年","七年","三學年","三年","九年","二學年","二年","五學年","五年","八年","六學年","六年","十年","四學年","四年","年年生","年歲","昨年"]],"上":["위",["屋上","上下","世上","上下左右","上中下"]],"中":["가운데",["中學生","中國","中間","上中下","中國人","中學校"]],"下":["아래",["地下鐵","下園","地下","上下","上下左右","上中下","下校","下水口","地下室","地下鐵驛","登下園"]]};
 const wpic=hz=>WPIC.has(hz)?`<img class="wpic" src="img/w${[...hz].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('')}.webp" alt="">`:'';
 // 조합 레고 낱말을 각 글자의 단어 목록에도 넣되(more), 그 말의 글자를 모두 배운 뒤에만 나옴 — 첫 역 一에 '일석이조'가 뜨지 않게.
 // 이미 있거나 더 긴 말에 들어 있으면 건너뜀
@@ -503,7 +510,7 @@ COMBO.forEach(([hz,rd])=>[...hz].forEach((h,i)=>{const c=CH[h];[...c.words,...c.
 const wordsOf=h=>[...CH[h].words,...CH[h].more.filter(m=>[...m[1]].every(x=>S.cards[x])).map(m=>m[0])];
 // 역 순서 (2026-12-01 개편): 생활 낱말의 글자를 쉬운 것부터, 매 역마다 새 조합 낱말이 열리게. 43역 129자
 const ROUTE=[
- ['초급1',[['山火口','화산'],['入出門','드나들기'],['大小王','큰 문'],['日月水','해·달·물'],['一二三','숫자1'],['子女男','왕자'],['人木手','나무'],['四五六','숫자2'],['先生年','생일'],['上中下','위아래'],]],
+ ['초급1',[['山火口','화산'],['入出門','드나들기'],['大小王','큰 문'],['日月水','해·달·물'],['一二三','숫자 하나둘셋'],['子女男','왕자'],['人木手','나무'],['四五六','숫자 넷다섯여섯'],['先生年','생일'],['上中下','위아래'],]],
  ['초급2',[['休外車','쉬는날'],['七八半','숫자3'],['父母食','식구'],['兄弟心','형제'],['金土地','땅속'],['白牛乳','우유'],['主公魚','공주'],['名安正','이름'],['形雪衣','눈나라'],['九十百','숫자4'],]],
  ['중급',[['東西南','동서남'],['北海馬','바다'],['千左右','왼·오른'],['風內雨','비바람'],['自動物','움직여요'],['午前後','오전오후'],['每來分','매일'],['冊床空','책상'],['市場平','시장'],['事工紙','만들기'],['學校長','학교'],]],
  ['고급',[['服道行','길'],['時間球','시간'],['電話氣','전화'],['園登天','공원'],['運會家','운동회'],['國本語','나라'],['色靑少','색깔'],['不足全','안전'],['店室石','가게'],['書文字','글자'],['院問答','묻고답해'],['花黃鳥','꽃길'],]],
@@ -534,6 +541,7 @@ const comboReady=c=>[...c[0]].every(h=>S.cards[h]);
 const firstEmoji=g=>g.chars.map(h=>CH[h].emoji).find(Boolean)||'⭐';
 function save(){try{localStorage.setItem('hanja-v2',JSON.stringify(S))}catch(e){}}
 function load(){try{const x=JSON.parse(localStorage.getItem('hanja-v2'));if(x&&x.cards)S=x}catch(e){}
+  S.seen=S.seen||{}; // 숨은 말 찾기에서 글자별로 낸 낱말 수 (2026-12-02 추가, 저장 형식 번호는 그대로)
   // 역 재배치(v3) 이전 기록: 글자별 기록은 그대로, 역 완료는 배운 글자로 다시 계산
   // v4(2026-12-01 글자 개편): 빠진 글자의 기록은 지우지 않고 S.retired 에 옮겨 둠. 별·꾸미기는 그대로
   if(S.ver!==4){S.retired=S.retired||{};Object.keys(S.cards).forEach(h=>{if(!CH[h]){S.retired[h]=S.cards[h];delete S.cards[h]}});
@@ -638,14 +646,17 @@ function again(){SES.n++;run(day(false))}
 const LEARN=[c=>[()=>match(c)],c=>[()=>trainLoad(c)],c=>shuffle(c).map(h=>()=>soundPick(h,null))];
 const PLAY=[memory,raccoon,shooter,lab,mole,seek,balloon,domino,runner,seesaw,swipe].map(f=>c=>[()=>f(c)]);
 function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].chars.filter(h=>S.cards[h]):[],prev=pv.length?pick(pv):null,mix=prev?[...set,prev]:set;
-  if(first&&g){st.push(()=>banner(`${ico('station')} ${g.name} 역`,`새 글자 ${g.chars.length}개를 만나요!`));g.chars.forEach(h=>st.push(()=>intro(h)));st.push(()=>{g.chars.forEach(learnInit);save();NEXT()})}
-  st.push(...LEARN[SES.n%LEARN.length](mix));
-  if(g)shuffle(set).forEach(h=>st.push(()=>(SES.n%2?meanPick:picPick)(h,null)));
-  if(first&&g)shuffle(set).forEach(h=>st.push(()=>soundPick(h,null)));
-  if(first){const old=reviewSet(g?set:[]); /* 새 역이 없는 날은 최근 글자도 복습·채점. 안 그러면 다음 역이 안 열림 */ if(old.length){st.push(()=>banner('🔁 복습','전에 배운 글자, 기억나?'));st.push(...reviewSteps(old))}}
-  st.push(...PLAY[(SES.n+Math.floor(today()/3))%PLAY.length](mix)); // 같은 놀이를 3일씩 (매일 바뀌면 날마다 새 규칙을 익혀야 함)
+  const hid=hidden(g); // 숨은 말 찾기 역(지금 1호선): 소개·선 긋기·그림/소리 고르기·복습·놀이 대신 6문제 (exp-line1 방식)
+  if(first&&g){st.push(()=>banner(`${ico('station')} ${g.name} 역`,hid?`글자 ${g.chars.length}개가 숨은 말을 찾아요!`:`새 글자 ${g.chars.length}개를 만나요!`));if(!hid)g.chars.forEach(h=>st.push(()=>intro(h)));st.push(()=>{g.chars.forEach(learnInit);save();NEXT()})}
+  if(hid)st.push(...hiddenQs(g.chars).map(q=>()=>hiddenWord(q)));
+  else{st.push(...LEARN[SES.n%LEARN.length](mix));
+    if(g)shuffle(set).forEach(h=>st.push(()=>(SES.n%2?meanPick:picPick)(h,null)));
+    if(first&&g)shuffle(set).forEach(h=>st.push(()=>soundPick(h,null)))}
+  // 숨은 말 찾기 역은 exp-line1처럼 6문제 → 도착으로 끝 (복습·놀이·보스 역 없음, 2026-12-02 사용자 결정)
+  if(first&&!hid){const old=reviewSet(g?set:[]); /* 새 역이 없는 날은 최근 글자도 복습·채점. 안 그러면 다음 역이 안 열림 */ if(old.length){st.push(()=>banner('🔁 복습','전에 배운 글자, 기억나?'));st.push(...reviewSteps(old))}}
+  if(!hid)st.push(...PLAY[(SES.n+Math.floor(today()/3))%PLAY.length](mix)); // 같은 놀이를 3일씩 (매일 바뀌면 날마다 새 규칙을 익혀야 함)
   if(first&&isNew)st.push(()=>{if(!S.done.includes(g.i))S.done.push(g.i);S.lastNew=today();save();NEXT()});
-  if(first&&isNew&&g.i===GROUPS.filter(x=>x.stage===g.stage).at(-1).i)st.push(...bossSteps(g));
+  if(first&&isNew&&!hid&&g.i===GROUPS.filter(x=>x.stage===g.stage).at(-1).i)st.push(...bossSteps(g));
   st.push(()=>finish(first&&isNew?g:null));
   return st}
 // 복습 하루 최대 8자, 5문항: 아직 한 번도 못 맞힌 글자(0칸) 먼저 → 간격에 비해 많이 늦은 글자. 같으면 무작위
@@ -738,6 +749,22 @@ function review(h,graded){const b=S.cards[h]?.box||0,on=graded?ok=>grade(h,ok):n
   return pick(SENT[h]?[cloze,guess,pickWord]:[guess,pickWord])(h,on)}
 function picPick(h,on){const c=CH[h];
   choice({head:'그림 보고 고르기',title:'이 그림은 어떤 한자일까?',big:c.emoji?pic(c.emoji):c.hun,bigCls:c.emoji?'':'txt',speak:c.hun,opts:[{html:h,cls:'hj',ok:true},...others(h,2).map(x=>({html:x,cls:'hj'}))],onAnswer:on,okSay:c.hun})}
+// 숨은 말 찾기 (exp-line1 방식): 글자 하나에 낱말 2개씩, 한 역 6문제. 다시 오면 안 본 낱말부터(S.seen: 글자별 낸 횟수)
+// 오답 보기는 그 글자가 없는 낱말 중 정답과 그림 유무가 같은 것 (그림 유무로 정답이 티 나지 않게). 틀려도 깎이는 것 없음
+const hidden=g=>!!g&&g.chars.every(h=>HQ[h]);
+const wkey=w=>[...w].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+function hiddenQs(chars){S.seen=S.seen||{};
+  const qs=chars.flatMap(h=>{const P=HQ[h][1],n=S.seen[h]||0;S.seen[h]=n+2;
+    return [0,1].map(k=>{const a=P[(n+k)%P.length],pool=Object.keys(HW).filter(w=>!w.includes(h)&&HW[w][1]===HW[a][1]);return [h,a,...shuffle(pool).slice(0,2)]})});
+  save();return qs}
+function hiddenWord([h,ans,...bad]){const c=CH[h],nm=HQ[h][0],ga=(nm.charCodeAt(nm.length-1)-0xAC00)%28?'이':'가',
+    img=w=>HW[w][1]?`<img class="wpic" src="img/w${wkey(w)}.webp" alt="">`:'',
+    card=w=>({html:`${img(w)}<span>${HW[w][0]}</span>`,cls:HW[w][1]?'hw':'txt'}),
+    rd=HW[ans][0],hl=[...rd.replace(/ /g,'')][[...ans].indexOf(h)];
+  choice({head:GROUPS[c.g].name,title:`${nm}${ga} 숨은 말을 찾아요`,speak:`${nm}${ga} 숨은 말을 찾아요`,
+    big:`<span class="hj">${h}</span><small>${c.hun}</small>`,bigCls:'hid',
+    opts:[{...card(ans),ok:true,after:`${img(ans)}<span class="hw-read">${rd.replace(hl,`<b class="k">${hl}</b>`)}</span><span class="hj hw-hz">${[...ans].map(x=>x===h?`<b class="k">${x}</b>`:x).join('')}</span>`},...bad.map(card)],
+    okSay:`${rd}. ${hl}!`})}
 // 소리만 듣고 고르기 (글자 힌트 없음)
 function soundPick(h,on){const c=CH[h];
   choice({head:'소리 듣고 고르기',title:'잘 듣고 한자를 골라요',big:'👂',bigCls:'txt',speak:c.hun,opts:[{html:h,cls:'hj',ok:true},...others(h,2).map(x=>({html:x,cls:'hj'}))],onAnswer:on,okSay:c.hun})}
