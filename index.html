@@ -321,8 +321,6 @@ body:has(#app.study){overflow:hidden}
 @keyframes hlshake{25%{transform:translateX(-.8cqw)}75%{transform:translateX(.8cqw)}}
 .hl-rac{position:absolute;left:2.6cqw;bottom:1.2cqw;width:12.5cqw}
 .hl-say{position:absolute;left:1.6cqw;bottom:14.6cqw;background:#fffdf7;border:.25cqw solid #e6d6b8;border-radius:2cqw 2cqw 2cqw .4cqw;padding:.6cqw 1.2cqw;font-size:1.9cqw;white-space:nowrap}
-.hl .hl-next{position:absolute;right:5%;bottom:2cqw;background:#d9623f;color:#fff;font-size:2.8cqw;padding:1cqw 3cqw;border-radius:9cqw;box-shadow:0 .55cqw 0 #b24a2c;visibility:hidden}
-.hl .hl-next.on{visibility:visible;animation:hlpop .4s ease}
 .hl-cnt{position:absolute;left:21%;bottom:3.2cqw;font-size:1.8cqw;color:#8a7461}
 </style>
 </head>
@@ -810,14 +808,15 @@ function addStar(n){S.stars=(S.stars||0)+n;save();toast(`+${n} ⭐`);setTimeout(
 function streak(ok){if(!ok){STREAK=0;return}if(++STREAK>=3){toast(`${STREAK}연속! 🔥`,'combo');sfx('combo')}}
 // 고르기 공용: 틀리면 그 보기를 흐리게 → 남은 것 중 다시 고르기
 function choice(o){let first=true,done=false;
-  view(bar(o.head)+`<div class="title">${o.title}${o.speak?'<button class="soft icon" id="spk" aria-label="문제 다시 듣기">🔊</button>':''}</div><div class="choice-work"><div class="prompt ${o.bigCls||''}">${o.big}</div><span class="choice-arrow" aria-hidden="true">➜</span><div class="answer-slot" id="answer" aria-live="polite">?</div></div><aside class="choice-guide"><p id="guide">어디에 숨었을까?</p><img id="guidePic" src="img/ui_rac1.webp" alt=""></aside><div class="grid" id="O" style="--n:${o.opts.length}"></div><div class="choice-actions"><button id="choiceNext" hidden>다음 ▶</button></div>`,'study choice-screen');
+  view(bar(o.head)+`<div class="title">${o.title}${o.speak?'<button class="soft icon" id="spk" aria-label="문제 다시 듣기">🔊</button>':''}</div><div class="choice-work"><div class="prompt ${o.bigCls||''}">${o.big}</div><span class="choice-arrow" aria-hidden="true">➜</span><div class="answer-slot" id="answer" aria-live="polite">?</div></div><aside class="choice-guide"><p id="guide">어디에 숨었을까?</p><img id="guidePic" src="img/ui_rac1.webp" alt=""></aside><div class="grid" id="O" style="--n:${o.opts.length}"></div><div class="choice-actions"></div>`,'study choice-screen');
   if(o.speak){const speak=()=>say(o.speak);$('spk').onclick=speak;setTimeout(speak,300)}
-  $('choiceNext').onclick=NEXT;
   shuffle(o.opts).forEach(op=>{const c=el('button','card '+(op.cls||''),op.html);
     c.onclick=()=>{if(done||c.disabled)return;
       if(op.ok){done=true;sfx('ok');burst(c);if(first)addStar(1);streak(first);c.classList.add('ok');if(op.after)c.innerHTML=op.after;
         $('answer').classList.add('filled');$('answer').innerHTML=op.after||`<span class="${op.cls||''}">${op.html}</span>`;
-        $('guide').textContent='잘 찾았어!';$('guidePic').src='img/ui_rac3.webp';$('choiceNext').hidden=false;
+        $('guide').textContent='잘 찾았어!';$('guidePic').src='img/ui_rac3.webp';
+        // 다음 버튼 없이 1.8초 뒤 다음 문제로 (2026-12-02 사용자 요청). 그 사이 화면을 떠나면 넘어가지 않음
+        {const box=$('O');setTimeout(()=>{if(box.isConnected)NEXT()},1800)}
         if(o.bigCls==='sent')document.querySelector('.prompt').innerHTML=o.big.replace(/<span class="blank"><\/span>/,`<b class="k">${op.html}</b>`);
         say(o.okSay||pick(PRAISE));o.onAnswer&&o.onAnswer(first);$('O').querySelectorAll('button').forEach(b=>b.disabled=true)}
       else{first=false;sfx('no');shakeEl(c);c.classList.add('dim');c.disabled=true;$('guide').textContent='다시 볼까?';say('다시 찾아볼까?')}};
@@ -852,14 +851,16 @@ function hiddenWord([h,ans,...bad],qi=0,qn=1){const c=CH[h],nm=HQ[h][0],ga=(nm.c
     <div class="hl-work"><div class="hl-tile"><span class="hj">${h}</span>${badge}<small>${c.hun}</small></div><div class="hl-arrow">➜</div><div class="hl-slot" id="hlSlot" aria-live="polite">?</div></div>
     <div class="hl-opts" id="hlOpts">${shuffle([ans,...bad]).map(w=>`<button class="hl-opt${HW[w][1]?'':' txt'}" data-w="${w}">${img(w)}${HW[w][0]}</button>`).join('')}</div>
     <img class="hl-rac" id="hlRac" src="img/ui_rac1.webp" alt=""><div class="hl-say" id="hlSay">어디에 숨었을까?</div>
-    <span class="hl-cnt">${qi+1} / ${qn}</span><button class="hl-next" id="hlNext">${qi+1<qn?'다음 ▶':'도착 ▶'}</button></div>`,'hl-screen');
-  const speak=()=>say(q);$('hlSpk').onclick=speak;setTimeout(speak,350);$('hlNext').onclick=NEXT;
+    <span class="hl-cnt">${qi+1} / ${qn}</span></div>`,'hl-screen');
+  const speak=()=>say(q);$('hlSpk').onclick=speak;setTimeout(speak,350);
   $('hlOpts').querySelectorAll('.hl-opt').forEach(b=>b.onclick=()=>{const w=b.dataset.w;
     if(w!==ans){first=false;streak(false);sfx('no');b.classList.add('no');setTimeout(()=>b.className='hl-opt gone',420);$('hlSay').textContent='다시 볼까?';return say(HW[w][0])}
     sfx('ok');burst(b);b.classList.add('hit');$('hlOpts').querySelectorAll('.hl-opt:not(.hit)').forEach(x=>x.classList.add('gone'));
     $('hlSlot').className='hl-slot fill';
     $('hlSlot').innerHTML=`${img(ans)}<div class="w">${rd.replace(hl,`<em>${hl}</em>`)}<span class="hj">${[...ans].map(x=>x===h?`<em>${x}</em>`:x).join('')}</span></div>`;
-    $('hlRac').src='img/ui_rac3.webp';$('hlSay').textContent='잘 찾았어!';if(first)addStar(1);streak(first);say(`${rd}. ${hl}!`);$('hlNext').classList.add('on')})}
+    $('hlRac').src='img/ui_rac3.webp';$('hlSay').textContent='잘 찾았어!';if(first)addStar(1);streak(first);say(`${rd}. ${hl}!`);
+    // 다음 버튼 없이 1.8초 뒤 다음 문제로 (2026-12-02 사용자 요청). 그 사이 홈으로 나가면 넘어가지 않음
+    const slot=$('hlSlot');setTimeout(()=>{if(slot.isConnected)NEXT()},1800)})}
 // 소리만 듣고 고르기 (글자 힌트 없음)
 function soundPick(h,on){const c=CH[h];
   choice({head:'소리 듣고 고르기',title:'잘 듣고 한자를 골라요',big:'👂',bigCls:'txt',speak:c.hun,opts:[{html:h,cls:'hj',ok:true},...others(h,2).map(x=>({html:x,cls:'hj'}))],onAnswer:on,okSay:c.hun})}
