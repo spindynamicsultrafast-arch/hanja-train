@@ -625,19 +625,27 @@ function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^ko/i.test(
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 // 녹음 목소리: 타입캐스트 "수아" sound/sua/map.json {말: 파일} (2026-12-02 1호선 301개, 2026-12-04 2~4호선 훈음·낱말 463개 더함. 모두 -16 LUFS로 맞춤).
 // 녹음이 있는 말은 녹음을, 없는 말은 브라우저 읽기로
-let VO={},VOA=null;
+let VO={},VOA=null;const VOC={};
 fetch('sound/sua/map.json').then(r=>r.json()).then(j=>VO=j).catch(()=>{});
+// 녹음은 한 번 받은 것을 다시 씀(누를 때마다 새로 받으면 늦게 나옴). preVO: 다음에 말할 것을 미리 받아 둠
+const voA=t=>{const f=VO[t];if(!f)return null;if(!VOC[f]){VOC[f]=new Audio('sound/sua/'+f);VOC[f].preload='auto'}return VOC[f]};
+const preVO=(...ts)=>ts.forEach(t=>{const a=voA(String(t).trim());a&&a.readyState<2&&a.load()});
+// 끊을 때·배경음 줄일 때 툭 끊기지 않게 짧게 줄임 (2026-12-04)
+function fade(a,to,ms,end){const from=a.volume,t0=performance.now();clearInterval(a._f);
+  a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=from+(to-from)*k;if(k>=1){clearInterval(a._f);end&&end()}},16)}
 function sayList(parts,gap=500,onPart){const id=++SAYID;let i=0;
   try{speechSynthesis.cancel()}catch(e){}
-  if(VOA){VOA.pause();VOA=null}
-  BGM.volume=.05;
-  const tts=(t,done)=>{try{UTT=new SpeechSynthesisUtterance(t);UTT.lang='ko-KR';if(VOICE)UTT.voice=VOICE;UTT.rate=.9;UTT.onend=done;speechSynthesis.speak(UTT)}catch(e){BGM.volume=.16}};
-  const next=()=>{if(id!==SAYID)return;if(i>=parts.length){BGM.volume=.16;return}
+  if(VOA){const old=VOA;fade(old,0,80,()=>{old.pause();old.volume=1});VOA=null}
+  fade(BGM,.05,150);
+  const tts=(t,done)=>{try{UTT=new SpeechSynthesisUtterance(t);UTT.lang='ko-KR';if(VOICE)UTT.voice=VOICE;UTT.rate=.9;UTT.onend=done;speechSynthesis.speak(UTT)}catch(e){fade(BGM,.16,400)}};
+  const next=()=>{if(id!==SAYID)return;if(i>=parts.length){fade(BGM,.16,400);return}
     try{onPart?.(i)}catch(e){}
     const t=String(parts[i++]).trim(),done=()=>{if(id===SAYID)setTimeout(next,gap)};
-    if(VO[t]){const a=new Audio('sound/sua/'+VO[t]);VOA=a;let ok=false;a.onended=()=>{ok=true;done()};a.onerror=()=>{if(!ok)tts(t,done)};a.play().catch(()=>tts(t,done));return}
+    const a=voA(t);
+    if(a){VOA=a;clearInterval(a._f);a.volume=1;a.currentTime=0;let ok=false;a.onended=()=>{ok=true;done()};a.onerror=()=>{if(!ok)tts(t,done)};a.play().catch(()=>tts(t,done));return}
     tts(t,done)};
-  setTimeout(next,150)}
+  // 녹음은 바로, 브라우저 읽기는 앞 읽기를 취소할 틈(150ms)을 두고
+  VO[String(parts[0]).trim()]?next():setTimeout(next,150)}
 const say=t=>sayList([t]);
 // 효과음: 브라우저 신디사이저로 합성 (크레딧·파일 없음)
 let AC=null;
@@ -820,7 +828,7 @@ function streak(ok){if(!ok){STREAK=0;return}if(++STREAK>=3){toast(`${STREAK}연�
 // 고르기 공용: 틀리면 그 보기를 흐리게 → 남은 것 중 다시 고르기
 function choice(o){let first=true,done=false;
   view(bar(o.head)+`<div class="title">${o.title}${o.speak?'<button class="soft icon" id="spk" aria-label="문제 다시 듣기">🔊</button>':''}</div><div class="choice-work"><div class="prompt ${o.bigCls||''}">${o.big}</div><span class="choice-arrow" aria-hidden="true">➜</span><div class="answer-slot" id="answer" aria-live="polite">?</div></div><aside class="choice-guide"><p id="guide">어디에 숨었을까?</p><img id="guidePic" src="img/ui_rac1.webp" alt=""></aside><div class="grid" id="O" style="--n:${o.opts.length}"></div><div class="choice-actions"></div>`,'study choice-screen');
-  if(o.speak){const speak=()=>say(o.speak);$('spk').onclick=speak;setTimeout(speak,300)}
+  if(o.speak){const speak=()=>say(o.speak),sid=SAYID;$('spk').onclick=speak;preVO(o.speak);setTimeout(()=>{if(SAYID===sid&&$('spk'))speak()},300)}
   shuffle(o.opts).forEach(op=>{const c=el('button','card '+(op.cls||''),op.html);
     c.onclick=()=>{if(done||c.disabled)return;
       if(op.ok){done=true;sfx('ok');burst(c);if(first)addStar(1);streak(first);c.classList.add('ok');if(op.after)c.innerHTML=op.after;
@@ -863,13 +871,13 @@ function hiddenWord([h,ans,...bad],qi=0,qn=1){const c=CH[h],nm=HQ[h][0],ga=(nm.c
     <div class="hl-opts" id="hlOpts">${shuffle([ans,...bad]).map(w=>`<button class="hl-opt${HW[w][1]?'':' txt'}" data-w="${w}">${img(w)}${HW[w][0]}</button>`).join('')}</div>
     <img class="hl-rac" id="hlRac" src="img/ui_rac1.webp" alt=""><div class="hl-say" id="hlSay">어디에 숨었을까?</div>
     <span class="hl-cnt">${qi+1} / ${qn}</span></div>`,'hl-screen');
-  const speak=()=>say(c.hun);$('hlSpk').onclick=speak;setTimeout(speak,350); // 문제는 훈음("메 산")을 녹음으로 (exp-line1 음성판과 같음)
+  const speak=()=>say(c.hun),sid=SAYID;$('hlSpk').onclick=speak;preVO(c.hun,...[ans,...bad].map(w=>HW[w][0]));setTimeout(()=>{if(SAYID===sid&&$('hlSpk'))speak()},350); // 그 사이 고르거나 화면이 바뀌면 문제 소리를 내지 않음 // 문제는 훈음("메 산")을 녹음으로 (exp-line1 음성판과 같음)
   $('hlOpts').querySelectorAll('.hl-opt').forEach(b=>b.onclick=()=>{const w=b.dataset.w;
     if(w!==ans){first=false;streak(false);sfx('no');b.classList.add('no');setTimeout(()=>b.className='hl-opt gone',420);$('hlSay').textContent='다시 볼까?';return say(HW[w][0])}
     sfx('ok');burst(b);b.classList.add('hit');$('hlOpts').querySelectorAll('.hl-opt:not(.hit)').forEach(x=>x.classList.add('gone'));
     $('hlSlot').className='hl-slot fill';
     $('hlSlot').innerHTML=`${img(ans)}<div class="w">${rd.replace(hl,`<em>${hl}</em>`)}<span class="hj">${[...ans].map(x=>x===h?`<em>${x}</em>`:x).join('')}</span></div>`;
-    $('hlRac').src='img/ui_rac3.webp';$('hlSay').textContent='잘 찾았어!';if(first)addStar(1);streak(first);sayList([rd,c.hun],250);
+    $('hlRac').src='img/ui_rac3.webp';$('hlSay').textContent='잘 찾았어!';if(first)addStar(1);streak(first);say(rd) /* 정답 땐 낱말만 한 번 (훈음은 문제에서 이미 말함, 2026-12-04) */;
     // 다음 버튼 없이 1.8초 뒤 다음 문제로 (2026-12-02 사용자 요청). 그 사이 홈으로 나가면 넘어가지 않음
     const slot=$('hlSlot');setTimeout(()=>{if(slot.isConnected)NEXT()},1800)})}
 // 소리만 듣고 고르기 (글자 힌트 없음)
