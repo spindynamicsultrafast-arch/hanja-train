@@ -266,7 +266,6 @@ body:has(#app.study){overflow:hidden}
 .route-stop.mx-stn:active{transform:translate(-50%,-76%)}
 .mx-hs{position:relative;display:block;width:9cqw;margin:0 auto}
 .mx-hs img{width:100%;display:block;filter:drop-shadow(0 .5cqw 0 #0002)}
-.mx-hs b{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:3.4cqw;color:#5a3a22}
 .mx-nm{display:inline-block;margin-top:-.3cqw;background:var(--card);border:.3cqw solid #d7b98a;border-radius:1.3cqw;padding:.1cqw 1.1cqw;font-size:2.2cqw;white-space:nowrap}
 .mx-ok{position:absolute;right:-1.3cqw;top:-1cqw;width:3.6cqw;height:3.6cqw;border-radius:50%;background:#5f8a47;color:#fff;font-size:2.2cqw;line-height:3.6cqw;border:.3cqw solid #fff;display:none}
 .mx-stn.done .mx-ok{display:block}
@@ -718,11 +717,14 @@ function goHome(stage){
 let HOME_SEL=null,HOME_AT=null,MX_RAF=0;
 const MX_PATH='M -30 452 C 70 446 190 462 300 455 S 470 440 545 436 S 742 432 716 352 S 640 292 560 288 S 430 280 360 278 S 150 286 150 212 S 225 142 300 138 S 470 122 545 116 S 740 104 840 78';
 const MX_DECO=[['tree',6,30,7],['pine',93,74,6],['bush',38,97,6.5],['tree',57,71,6],['pine',54,45,5],['bush',8,62,6],['tree',89,36,5.5]];
+// 노선마다 다른 배경 (2026-12-04 시험): 1호선 들판(원래 그림), 2호선 마을, 3호선 바닷가, 4호선 동화 숲. 소품은 MX_DECO 자리에 차례로, 역사는 노선 분위기에 맞는 집(img/ui_st*.webp)을 돌아가며
+const MX_THEME={'초급2':['img/map2.jpg','tree2 lamp bench tree2 mailbox kiosk pot',[0,1,2,3,12]],'중급':['img/map3.jpg','palm parasol sandcastle palm shell parasol palm',[4,5,6,7,13]],'고급':['img/map4.jpg','blossom mushroom rainbow blossom tower mushroom blossom',[8,9,10,11,14,15]]};
 function buildMap(groups){const M=$('MXMAP'),T=$('MXTR');if(!M||!T)return;const L=T.getTotalLength(),n=groups.length,
     fr=i=>.085+i*.78/Math.max(1,n-1),pt=l=>{const p=T.getPointAtLength(Math.max(0,Math.min(L,l)));return {x:p.x/8,y:p.y/5.2}},stop=i=>fr(i)-.028;
-  MX_DECO.forEach(([a,x,y,w])=>M.insertAdjacentHTML('beforeend',`<img class="mx-deco" src="ieum/art/${a}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}cqw">`));
+  const th=MX_THEME[groups[0]?.stage];M.style.backgroundImage=th?`url(${th[0]})`:'';
+  MX_DECO.forEach(([a,x,y,w],k)=>M.insertAdjacentHTML('beforeend',`<img class="mx-deco" src="${th?'img/ui_map_'+th[1].split(' ')[k]:'ieum/art/'+a}.webp" alt="" style="left:${x}%;top:${y}%;width:${w*(/lamp|tower|mailbox/.test(th?.[1].split(' ')[k])?.6:1)}cqw">`));
   groups.forEach((x,i)=>{const p=pt(L*fr(i)),done=S.done.includes(x.i),b=el('button',`route-stop mx-stn ${done?'done':'todo'} ${done&&mastered(x)?'gold':''} ${x.i===HOME_SEL?'sel':''}`,
-      `<span class="mx-hs"><img src="ieum/art/house.webp" alt=""><b class="hj">${x.chars[0]}</b><span class="mx-ok">✓</span></span><span class="mx-nm">${x.name}</span>`);
+      `<span class="mx-hs"><img src="${th?`img/ui_st${th[2][i%th[2].length]}.webp`:'ieum/art/house.webp'}" alt=""><span class="mx-ok">✓</span></span><span class="mx-nm">${x.name}</span>`);
     b.style.left=p.x+'%';b.style.top=p.y+'%';b.setAttribute('aria-label',`${x.name} 역${done?', 완료':''}`);b.onclick=()=>{sfx('tap');HOME_SEL=x.i;goHome()};M.append(b)});
   for(let k=0;k<2;k++)M.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC${k}"><img src="ieum/art/${k?'box':'eng'}.webp" alt=""></div>`);
   const place=a=>{for(let k=0;k<2;k++){const l=L*a-k*L*.032,p=pt(l),q=pt(l+3),dx=q.x-p.x,dy=(q.y-p.y)*.65,ang=Math.atan2(dy,dx)*180/Math.PI,c=$('MXC'+k);
