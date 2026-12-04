@@ -340,6 +340,27 @@ body:has(#app.study){overflow:hidden}
 .dm-q{border:4px dashed #e8743b;background:#fff8;font-size:40px;color:#e8743b}.dm-q .hj{color:#e8743b}
 .bins .bin .e{font-size:48px;display:block}.bins .bin .e img.pic{width:56px;height:56px}.bin.hint{animation:hintglow 1s infinite}@keyframes hintglow{50%{box-shadow:0 0 0 6px #ffd27a}}#W .wpic{width:clamp(110px,22dvh,190px)}
 .tgt{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid #e8743b;border-radius:16px;padding:2px 12px;vertical-align:middle}.tgt .pic{width:40px;height:40px}.tgt b{font-size:1.6em;color:var(--ink)}.tgt small{font-size:.7em;color:#8a6a4a}.rac-q{display:flex;align-items:center;justify-content:center;gap:16px}.rac-q .pic{width:clamp(70px,13vw,120px);height:auto}
+/* 지도 움직임·도착 말풍선 (2026-12-04 시험) */
+.home-hint{color:#8a6a4a}
+.rac-talk{display:flex;align-items:center;gap:6px}.rac-talk img{height:min(20dvh,160px);flex-shrink:0;animation:mxfloat2 3s ease-in-out infinite}
+.rac-talk .ribbon{position:relative;background:#fff;border:3px solid var(--line)}.rac-talk .ribbon:before{content:'';position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+@keyframes mxfloat2{50%{transform:translateY(-6px) rotate(-2deg)}}
+.mx-pop{position:absolute;z-index:6;transform:translate(-50%,calc(-100% - 9cqw));background:#fff;border:4px solid #ffb703;border-radius:22px;padding:.8cqw 1.4cqw;display:flex;flex-direction:column;align-items:center;gap:.6cqw;box-shadow:0 6px 0 rgba(0,0,0,.12);animation:pop .4s;white-space:nowrap}
+.mx-pop.below{transform:translate(-50%,4cqw)}
+.mx-pop b{font-size:clamp(14px,1.8cqw,22px)}.mx-pop .hj{font-size:clamp(20px,2.8cqw,36px);color:#b54b2d}.mx-pop .big-btn{font-size:clamp(16px,2cqw,26px);padding:.6cqw 1.6cqw}
+.mx-life{position:absolute;z-index:2;width:6cqw;cursor:pointer;pointer-events:auto}
+.mx-life.bob{transform:translate(-50%,-50%);animation:mxfloat 3s ease-in-out infinite}
+.mx-life.right{left:0;animation:mxright 20s linear infinite}
+.mx-life.left{left:0;animation:mxleft 20s linear infinite}
+.mx-life.rise{bottom:0;width:6cqw;animation:mxrise 24s linear infinite}
+.mx-life.boing{animation:mxboing .5s!important}
+.mx-cloud{position:absolute;left:0;width:12cqw;height:4cqw;background:#fff;border-radius:4cqw;opacity:.85;z-index:1;pointer-events:none;animation:mxfly 60s linear infinite}
+.mx-cloud:before{content:'';position:absolute;left:2.5cqw;top:-2cqw;width:5cqw;height:5cqw;background:#fff;border-radius:50%}
+@keyframes mxfloat{50%{transform:translate(-50%,-62%) rotate(-3deg)}}
+@keyframes mxfly{from{transform:translateX(-15cqw)}to{transform:translateX(110cqw)}}
+@keyframes mxright{from{transform:translate(-15cqw,-100%)}to{transform:translate(110cqw,-100%)}}@keyframes mxleft{from{transform:translate(110cqw,-100%)}to{transform:translate(-15cqw,-100%)}}
+@keyframes mxrise{from{transform:translateY(10cqh)}to{transform:translateY(-110cqh)}}
+@keyframes mxboing{30%{scale:1.35}60%{scale:.9}}
 </style>
 </head>
 <body>
@@ -735,8 +756,8 @@ function goHome(stage){
   const info=[];if(due)info.push(`복습 ${due}개`);if(newOk)info.push(`새 역: ${g.name}`);if(!g)info.push('모든 역 도착!');else if(S.lastNew!==t&&!newOk)info.push('오늘은 복습날');
   const met=learned().slice(-7);
   view(`<header class="home-head"><div class="home-brand">${ico('train')} 한자 기차여행</div><div class="home-tools"><span>${ico('station')} ${S.done.length}/${GROUPS.length} 역</span><span>${ico('star')} ${S.stars||0}</span><button class="soft icon" aria-label="배경음악 ${musicOn()?'끄기':'켜기'}" onclick="toggleMusic()">${musicOn()?'🎵':'🔇'}</button><button class="soft icon" aria-label="부모 화면" onclick="parentView()">⚙</button></div></header>
-  <main class="home-main"><section class="home-lead"><p><span class="five">하루 5분</span> ${sg===g?'다음 역은':'고른 역은'}</p><h1>${sg.name} 역</h1><p class="ribbon">${sgDone?'다시 ':'오늘은 '}${sg.chars.map(h=>`<span class="hj">${h}</span>`).join(' ')}${sgDone?' 만나러 가요':'를 만나요'}</p><button class="big-btn" onclick="goSel()">${ico('train')} 출발하기 ▶</button><p>${info.join(' · ')||'오늘 할 일 끝! 연습은 언제든 좋아요'}</p>${g&&!newOk?'<button class="soft" onclick="startSession(true)">새 역 하나 더 ＋</button>':''}<img src="img/ui_rac1.webp" alt=""></section>
-  <section class="map-shell" aria-label="기차 노선도"><div class="line-tabs" role="group" aria-label="노선 선택">${STAGES.map(([st,lab])=>`<button aria-pressed="${st===HOME_STAGE}" onclick="goHome('${st}')">${lab}</button>`).join('')}</div><div class="mx-map" id="MXMAP" aria-label="역 지도"><svg viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true"><path id="MXTR" d="${MX_PATH}" fill="none" stroke="#8a5a3a" stroke-width="15" stroke-linecap="round"/><path d="${MX_PATH}" fill="none" stroke="#e9cfa6" stroke-width="9" stroke-dasharray="3 13"/></svg>${nextStage?`<button class="mx-next" onclick="goHome('${nextStage[0]}')">${nextStage[1]}으로 ➜</button>`:''}</div></section></main>
+  <main class="home-main"><section class="home-lead"><p><span class="five">하루 5분</span> ${sg===g?'다음 역은':'고른 역은'}</p><h1>${sg.name} 역</h1><div class="rac-talk"><img src="img/ui_rac1.webp" alt=""><p class="ribbon">${sgDone?'다시 ':'오늘은 '}${sg.chars.map(h=>`<span class="hj">${h}</span>`).join(' ')}${sgDone?' 만나러 가요':'를 만나요'}</p></div><p class="home-hint">역을 누르면 기차가 가요</p><p>${info.join(' · ')||'오늘 할 일 끝! 연습은 언제든 좋아요'}</p>${g&&!newOk?'<button class="soft" onclick="startSession(true)">새 역 하나 더 ＋</button>':''}</section>
+  <section class="map-shell" aria-label="기차 노선도"><div class="line-tabs" role="group" aria-label="노선 선택">${STAGES.map(([st,lab])=>`<button aria-pressed="${st===HOME_STAGE}" onclick="goHome('${st}')">${lab}</button>`).join('')}</div><div class="mx-map" id="MXMAP" aria-label="역 지도"><svg viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true"><path id="MXTR" d="${MX_PATH}" fill="none" stroke="#8a5a3a" stroke-width="15" stroke-linecap="round"/><path d="${MX_PATH}" fill="none" stroke="#e9cfa6" stroke-width="9" stroke-dasharray="3 13"/></svg></div></section></main>
   <footer class="home-foot"><div class="met-chars"><small>내가 만난 한자</small>${met.length?met.map(h=>`<span class="hj">${h}</span>`).join(''):'<small>첫 여행을 떠나 볼까요?</small>'}</div><nav class="home-nav" aria-label="메뉴"><button class="current" onclick="goHome()">여행</button><button class="soft" onclick="playground()">놀이터</button><button class="soft" onclick="shop()">내 기차</button><button class="soft" onclick="book()">스티커북</button></nav></footer>`,'home');
   if($('MT'))$('MT').scrollLeft=1e5;
   buildMap(groups);
@@ -754,12 +775,28 @@ function buildMap(groups){const M=$('MXMAP'),T=$('MXTR');if(!M||!T)return;const 
   groups.forEach((x,i)=>{const p=pt(L*fr(i)),done=S.done.includes(x.i),b=el('button',`route-stop mx-stn ${done?'done':'todo'} ${done&&mastered(x)?'gold':''} ${x.i===HOME_SEL?'sel':''}`,
       `<span class="mx-hs"><img src="${th?`img/ui_st${th[2][i%th[2].length]}.webp`:'ieum/art/house.webp'}" alt=""><span class="mx-ok">✓</span></span><span class="mx-nm">${x.name}</span>`);
     b.style.left=p.x+'%';b.style.top=p.y+'%';b.setAttribute('aria-label',`${x.name} 역${done?', 완료':''}`);b.onclick=()=>{sfx('tap');HOME_SEL=x.i;goHome()};M.append(b)});
+  mxLife(M,groups[0]?.stage);
   for(let k=0;k<2;k++)M.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC${k}"><img src="ieum/art/${k?'box':'eng'}.webp" alt=""></div>`);
   const place=a=>{for(let k=0;k<2;k++){const l=L*a-k*L*.032,p=pt(l),q=pt(l+3),dx=q.x-p.x,dy=(q.y-p.y)*.65,ang=Math.atan2(dy,dx)*180/Math.PI,c=$('MXC'+k);
     c.style.left=p.x+'%';c.style.top=p.y+'%';c.style.transform=dx<0?`rotate(${ang-180}deg) scaleX(-1)`:`rotate(${ang}deg)`}};
   const to=stop(groups.findIndex(x=>x.i===HOME_SEL)),from=HOME_AT??Math.max(0,to-.2);cancelAnimationFrame(MX_RAF);place(from);
   const t0=performance.now(),D=Math.min(1600,500+Math.abs(to-from)*5200);
-  (function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;HOME_AT=from+(to-from)*e;place(HOME_AT);if(k<1)MX_RAF=requestAnimationFrame(step)})(t0)}
+  (function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;HOME_AT=from+(to-from)*e;place(HOME_AT);if(k<1)MX_RAF=requestAnimationFrame(step);else mxPop(M,groups.find(x=>x.i===HOME_SEL),pt(L*fr(groups.findIndex(x=>x.i===HOME_SEL))))})(t0)}
+// 기차가 역에 닿으면 그 역 위에 말풍선: 만날 글자 + 출발 버튼 (2026-12-04 시험, 왼쪽 큰 출발하기 버튼 대신)
+function mxPop(M,g,p){M.querySelector('.mx-pop')?.remove();const d=S.done.includes(g.i),b=el('div','mx-pop'+(p.y<60?' below':''),`<b>${g.name} 역</b><span class="hj">${g.chars.join(' ')}</span><button class="big-btn">${ico('train')} ${d?'다시 가기':'출발!'}</button>`);
+  b.style.left=Math.max(14,Math.min(86,p.x))+'%';b.style.top=p.y+'%';b.querySelector('button').onclick=e=>{e.stopPropagation();sfx('tap');goSel()};M.append(b);
+  const r=b.getBoundingClientRect(),m=M.getBoundingClientRect(),dy=r.bottom>m.bottom-6?m.bottom-6-r.bottom:r.top<m.top+6?m.top+6-r.top:0;if(dy)b.style.marginTop=dy+'px'} // 지도 밖으로 잘리지 않게
+// 노선마다 조금씩 움직이는 것들 (지도 친구 그림 img/ui_cr_*.webp, 시트 58. 낱말 그림 w:는 재사용)
+// [그림, 움직임, 위치, 시작 늦춤(초), 한 바퀴(초)]. right/left: 그 쪽으로 가로지름(위치=세로 %), bob: 제자리 둥실(위치=[가로,세로]), rise: 아래에서 떠오름(위치=가로 %). 누르면 통통 튀고 소리
+const MX_LIFE={
+  '초급1':[['butterfly','bob',[24,62]],['butterfly','bob',[66,30]],['sparrow','left',12,3,20],['bee','right',36,9,26],['bunny','right',99,0,18],['w:風船','rise',88,6,26]],
+  '초급2':[['bus','left',99,0,16],['scooter','right',99,5,13],['cat','right',99,11,22],['puppy','left',99,9,24],['w:飛行機','right',9,3,22]],
+  '중급':[['seagull','left',9,0,18],['seagull','left',17,10,22],['sailboat','left',32,4,40],['fish','bob',[58,40]],['crab','bob',[90,92]],['w:白鳥','bob',[30,70]]],
+  '고급':[['fairy','right',22,0,24],['firefly','bob',[26,56]],['firefly','bob',[82,40]],['rainbird','left',10,6,20],['snail','left',99,0,70]]};
+function mxLife(M,st){M.insertAdjacentHTML('beforeend','<i class="mx-cloud" style="top:6%;animation-delay:-8s"></i><i class="mx-cloud" style="top:16%;animation-delay:-30s;scale:.7"></i>');
+  (MX_LIFE[st]||[]).forEach(([n,k,v,d=0,t=20])=>{const e=el('img','mx-life '+k);e.src=n.startsWith('w:')?`img/w${wkey(n.slice(2))}.webp`:`img/ui_cr_${n}.webp`;e.alt='';
+    if(k==='bob'){e.style.left=v[0]+'%';e.style.top=v[1]+'%';e.style.animationDelay=-Math.random()*3+'s'}else{(k==='rise'?e.style.left=v+'%':e.style.top=v+'%');e.style.animationDelay=-d+'s';e.style.animationDuration=t+'s'}
+    e.onclick=()=>{sfx('pop');e.classList.remove('boing');void e.offsetWidth;e.classList.add('boing')};M.append(e)})}
 // 다음 역(아직 안 간 첫 역)을 고른 채면 원래처럼 오늘 수업(복습날 포함), 다른 역을 고르면 그 역
 function goSel(){const g=nextGroup();if(!g||HOME_SEL===g.i)return startSession(false);replay(HOME_SEL)}
 
