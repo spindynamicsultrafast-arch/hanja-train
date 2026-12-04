@@ -332,7 +332,6 @@ body:has(#app.study){overflow:hidden}
 .lab-found i.on{border-style:solid;border-color:#7bb661;background:#fff;animation:pop .5s}.lab-found img{width:46px}
 .lab-cards{display:flex;gap:clamp(10px,2vw,22px);justify-content:center;flex-wrap:wrap}
 .lab-card{width:clamp(110px,22dvh,180px);height:clamp(130px,26dvh,210px);border-radius:22px;background:var(--card);box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
-.game{position:relative}.game-tag{position:absolute;left:8px;top:6px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#e8743b;border-radius:8px;padding:1px 6px}
 .lab-card.used{opacity:.3;transform:scale(.92)}.lab-eq{font-size:44px;color:#b08a5a}.lab-out.hide{opacity:.3;filter:grayscale(1)}.lab-slot .hj,.lab-card .hj{color:var(--ink)}.lab-card.shake{animation:labshake .4s}@keyframes labshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .dm-train{display:flex;gap:10px;overflow-x:auto;padding:10px;max-width:100%;margin:10px auto}
 .dm-car{flex:none;width:clamp(110px,20dvh,160px);height:clamp(140px,26dvh,200px);border-radius:18px;background:var(--card);box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pop .5s}
@@ -456,7 +455,6 @@ const HOMO = [
 {s:'화',bins:[['火','🔥','불',['화산','소화기','화요일']],['花','🌸','꽃',['화분','화단','국화']],['話','☎️','말',['전화','동화','대화']]]},
 {s:'원',bins:[['園','🎠','노는 동산',['유치원','공원','동물원','식물원']],['院','🏥','사람들이 다니는 집',['병원','학원']]]},
 {s:'동',bins:[['動','🤸','움직임',['동물','운동','자동차']],['東','🌅','해 뜨는 쪽',['동쪽','동해','동대문']]]},
-{s:'공',bins:[['公','🏞️','모두의',['공원','공평']],['空','✈️','하늘·빈',['공기','공항','공책']],['工','🏭','만들기',['공장','공사']]]},
 {s:'자',bins:[['子','👶','아이',['왕자','여자','남자']],['自','🚗','스스로',['자동차','자전거']],['字','🔤','글자',['숫자','한자']]]},
 {s:'소',bins:[['小','🐭','작은',['소아과','소고']],['少','🧒','어린',['소년','소녀']],['消','🧯','불 끄기',['소방차','소화기']]]},
 ];
@@ -838,7 +836,9 @@ function reviewSteps(old){let left=[...old];const st=[];
   return [...left.slice(0,5-st.length).map(h=>()=>review(h,true)),...st]}
 function fill(r,n){const extra=shuffle(learned().filter(h=>!r.includes(h))).slice(0,Math.max(0,n-r.length));return [...r,...extra]}
 
-function banner(t,s){view(bar()+`<div class="title" style="font-size:44px;margin-top:40px">${t}</div><div class="sub">${s}</div><button class="big-btn" onclick="NEXT()">시작 ▶</button>`);say(s)}
+// 지도 말풍선에서 이미 「출발!」을 눌렀으니 한 번 더 묻지 않고 2.6초 뒤 저절로 시작 (누르면 바로)
+function banner(t,s){view(bar()+`<div class="title" style="font-size:44px;margin-top:40px">${t}</div><div class="sub">${s}</div><button class="big-btn" id="BNR" onclick="this.id='';NEXT()">시작 ▶</button>`);say(s);
+  setTimeout(()=>{const b=$('BNR');if(b){b.id='';NEXT()}},2600)}
 
 function intro(h){const c=CH[h],ws=shuffle(wordsOf(h)).slice(0,2+(Math.random()<.5));
   view(bar(GROUPS[c.g].name)+`<div class="morph">${c.emoji?`<span class="e">${pic(c.emoji)}</span>`:''}<span class="h hj">${h}</span></div>
@@ -927,13 +927,13 @@ function hiddenQs(chars){S.seen=S.seen||{};
   const qs=chars.flatMap(h=>{const P=HQ[h][1],n=S.seen[h]||0;S.seen[h]=n+2;
     return [0,1].map(k=>{const a=P[(n+k)%P.length],pool=Object.keys(HW).filter(w=>!w.includes(h)&&HW[w][1]===HW[a][1]);return [h,a,...shuffle(pool).slice(0,2)]})});
   save();return qs}
-function hiddenWord([h,ans,...bad],qi=0,qn=1){const c=CH[h],nm=HQ[h][0],ga=(nm.charCodeAt(nm.length-1)-0xAC00)%28?'이':'가',
+function hiddenWord([h,ans,...bad],qi=0,qn=1){const c=CH[h],nm=HQ[h][0],
     img=w=>HW[w][1]?`<img src="img/w${wkey(w)}.webp" alt="">`:'',rd=HW[ans][0],hl=[...rd.replace(/ /g,'')][[...ans].indexOf(h)],
-    badge=c.emoji?(c.emoji.startsWith('img/')?`<img class="hl-badge" src="${c.emoji}" alt="">`:`<span class="hl-badge">${c.emoji}</span>`):'',q=`${nm}${ga} 숨은 말을 찾아요`;
+    badge=c.emoji?(c.emoji.startsWith('img/')?`<img class="hl-badge" src="${c.emoji}" alt="">`:`<span class="hl-badge">${c.emoji}</span>`):'',q=`${nm} 글자가 숨은 말을 찾아요`;
   let first=true;
   view(`<div class="hl"><div class="hl-hd"><button class="hl-round" aria-label="기차역으로" onclick="goHome()">←</button><span class="hl-tag">${GROUPS[c.g].name}</span>
     <div class="hl-segs">${Array.from({length:qn},(_,i)=>`<i class="${i<qi?'d':i===qi?'c':''}"></i>`).join('')}</div><button class="hl-round" id="hlSpk" aria-label="문제 다시 듣기"><img src="img/ui_sound.webp" alt=""></button></div>
-    <div class="hl-q"><b>${nm}</b>${ga} 숨은 말을 찾아요</div>
+    <div class="hl-q"><b>${nm}</b> 글자가 숨은 말을 찾아요</div>
     <div class="hl-work"><div class="hl-tile"><span class="hj">${h}</span>${badge}<small>${c.hun}</small></div><div class="hl-arrow">➜</div><div class="hl-slot" id="hlSlot" aria-live="polite">?</div></div>
     <div class="hl-opts" id="hlOpts">${shuffle([ans,...bad]).map(w=>`<button class="hl-opt${HW[w][1]?'':' txt'}" data-w="${w}">${img(w)}${HW[w][0]}</button>`).join('')}</div>
     <img class="hl-rac" id="hlRac" src="img/ui_rac1.webp" alt=""><div class="hl-say" id="hlSay">어디에 숨었을까?</div>
@@ -1129,8 +1129,8 @@ function seek(chars){const tg=shuffle(chars).slice(0,3);let k=0,left=0;
       sk.append(s)})};
   round()}
 // 놀이터: 배운 글자로 아무 게임이나
-const GAMES=[[ico('flask')+'한자 실험실',c=>lab(c),'개편'],[ico('wagon')+'낱말 도미노',c=>domino(c),'개편'],[ico('rac1')+'너구리 선생님',c=>raccoon(c),'개편'],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c),'개편'],[ico('swipe')+'방향 밀기',c=>swipe(c),'개편'],[ico('loupe')+'숨은 한자 찾기',c=>seek(c),'개편'],['🎯 별 쏘기',c=>shooter(c),'개편'],['🔨 두더지 잡기',c=>mole(c),'개편'],['🚂 기차 달리기',c=>runner(c),'개편'],['🎈 풍선 터뜨리기',c=>balloon(c),'개편'],['📦 기차에 싣기',c=>trainLoad(c)],['✏️ 선 긋기',c=>match(c)],['🃏 카드 뒤집기',c=>memory(c)]];
-function playground(){view(bar('놀이터')+`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[2]?`<i class="game-tag">${g[2]}</i>`:''}${g[0]}</button>`).join('')}<button class="soft game" onclick="detective()">🔍 동음 탐정</button></div>`,'menu')}
+const GAMES=[[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('swipe')+'방향 밀기',c=>swipe(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],['🎯 별 쏘기',c=>shooter(c)],['🔨 두더지 잡기',c=>mole(c)],['🚂 기차 달리기',c=>runner(c)],['🎈 풍선 터뜨리기',c=>balloon(c)],['📦 기차에 싣기',c=>trainLoad(c)],['✏️ 선 긋기',c=>match(c)],['🃏 카드 뒤집기',c=>memory(c)]];
+function playground(){view(bar('놀이터')+`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}<button class="soft game" onclick="detective()">🔍 동음 탐정</button></div>`,'menu')}
 function playFree(i){const L=learned();SES=null;run([()=>GAMES[i][1](shuffle(L.length>=3?L:GROUPS[0].chars).slice(0,4)),()=>finish(null)])}
 // 기차 꾸미기 상점: 모은 별로 칸 색과 굴뚝 연기 바꾸기
 const SHOP={car:[['rainbow','무지개',0],['pink','분홍',10],['blue','바다',10],['green','숲',10],['gold','황금',30]],smoke:[['none','없음',0],['💨','연기',5],['❤️','하트',15],['⭐','별',15],['🌈','무지개',25]]};
