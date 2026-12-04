@@ -623,7 +623,7 @@ function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^ko/i.test(
   const rank=v=>/google/i.test(v.name)?0:/natural|online/i.test(v.name)?1:/yuna|sora|premium|enhanced/i.test(v.name)?2:/heami/i.test(v.name)?9:5;
   VOICE=vs.sort((a,b)=>rank(a)-rank(b))[0]||null}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-// 녹음 목소리: 타입캐스트 "수아" sound/sua/map.json {말: 파일} (2026-12-02, 지금 1호선 훈음·낱말·"잘했어!" 301개).
+// 녹음 목소리: 타입캐스트 "수아" sound/sua/map.json {말: 파일} (2026-12-02 1호선 301개, 2026-12-04 2~4호선 훈음·낱말 463개 더함. 모두 -16 LUFS로 맞춤).
 // 녹음이 있는 말은 녹음을, 없는 말은 브라우저 읽기로
 let VO={},VOA=null;
 fetch('sound/sua/map.json').then(r=>r.json()).then(j=>VO=j).catch(()=>{});
