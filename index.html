@@ -261,7 +261,7 @@ body:has(#app.study){overflow:hidden}
  #app.study.choice-screen{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(100px,23dvh) auto}.choice-work,.choice-screen #O,.choice-actions{grid-column:1}.choice-guide{display:none}.choice-work .prompt{flex-basis:30%}.answer-slot{font-size:48px}.study .grid{max-width:100%}.study .card{font-size:clamp(28px,7vw,64px)}.study .card.txt{font-size:clamp(18px,4vw,30px)}}
 @media(max-height:600px) and (orientation:landscape){.rac-talk img,.home-hint,.home-lead>p:not(:first-child):not(.ribbon){display:none}.home-lead>button.soft{font-size:16px;padding:8px 14px}.home-lead .ribbon{padding:8px 12px;font-size:16px}.home-lead{gap:8px;justify-content:flex-start;overflow:auto}.home-lead h1{font-size:34px}.home-head{gap:8px}.home-brand{font-size:24px}.home-foot{padding-top:6px}.met-chars small{display:none}.home-nav button{font-size:16px;padding:8px 10px}.study .title{font-size:24px}.study .words span{font-size:24px}.study .row .soft{padding:6px 14px}.study .morph{width:20dvh;height:20dvh}.study .morph img.pic{width:20dvh;height:20dvh}.study .morph span{font-size:20dvh}}
 /* 움직임 줄이기 설정이어도 놀이 자체인 움직임(풍선 떠오르기, 표지판 나오기, 두더지, 구름)은 남김. 안 그러면 풍선·표지판이 아예 안 나옴 (2026-12-04) */
-@media(prefers-reduced-motion:reduce){*:not(.hint):not(.r2-t):not(.fd-ani):not(.fd-food):not(.fs-fish):not(.fs-fish img):not(.fs-line):not(.pk-tile):not(.mx-life):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img),*:before,*:after{animation:none!important;transition:none!important}.morph .e{opacity:.15}.morph .h{opacity:1}}
+@media(prefers-reduced-motion:reduce){*:not(.hint):not(.r2-t):not(.fd-ani):not(.fd-food):not(.fs-fish):not(.fs-fish img):not(.fs-line):not(.pk-tile):not(.mx-life):not(.mx-life>img):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img),*:before,*:after{animation:none!important;transition:none!important}.morph .e{opacity:.15}.morph .h{opacity:1}}
 
 
 /* ===== mix/ 시안 옮김 (2026-12-02) ===== */
@@ -354,27 +354,28 @@ body:has(#app.study){overflow:hidden}
 .mx-pop{position:absolute;z-index:6;translate:-50% calc(-100% - 9cqw);background:#fff;border:4px solid #ffb703;border-radius:22px;padding:.8cqw 1.4cqw;display:flex;flex-direction:column;align-items:center;gap:.6cqw;box-shadow:0 6px 0 rgba(0,0,0,.12);animation:pop .4s;white-space:nowrap}
 .mx-pop.below{translate:-50% 4cqw}
 .mx-pop b{font-size:clamp(18px,2.2cqw,24px)}.mx-pop .hj{font-size:clamp(20px,2.8cqw,36px);color:#b54b2d}.mx-pop .big-btn{font-size:clamp(20px,2.3cqw,28px);padding:.6cqw 1.6cqw}
-.mx-life{position:absolute;z-index:2;width:6cqw;cursor:pointer;pointer-events:auto}
-.mx-life.bob{transform:translate(-50%,-50%);animation:mxfloat 3s ease-in-out var(--d,0s) infinite,var(--a,none)}
-.mx-life.right{left:0;animation:mxright var(--t,20s) linear var(--d,0s) infinite,var(--a,none)}
-.mx-life.left{left:0;animation:mxleft var(--t,20s) linear var(--d,0s) infinite,var(--a,none)}
-.mx-life.rise{bottom:0;width:6cqw;animation:mxrise var(--t,24s) linear var(--d,0s) infinite,var(--a,none)}
+.mx-life{position:absolute;z-index:2;width:var(--w,6cqw);cursor:pointer;pointer-events:auto}
+.mx-life.bob{transform:translate(-50%,-50%);animation:mxfloat 3s ease-in-out var(--d,0s) infinite}
+.mx-life.right{left:0;animation:mxright var(--t,20s) linear var(--d,0s) infinite}
+.mx-life.left{left:0;animation:mxleft var(--t,20s) linear var(--d,0s) infinite}
+.mx-life.rise{bottom:0;animation:mxrise var(--t,24s) linear var(--d,0s) infinite}
+.mx-life>img{display:block;width:100%;animation:var(--a,none)}.mx-life>img.flip{transform:scaleX(-1)}.mx-life>img.boing{animation:mxboing .5s!important}
 /* 지도 친구마다 동작: 이동(transform)과 따로 translate·rotate·scale로 얹음 */
-.cr-bunny{--a:crhop .6s ease-in-out infinite}.cr-puppy{--a:crhop .4s ease-in-out infinite;--h:-1.2cqw}.cr-cat{--a:crtrot .5s ease-in-out infinite}
+.cr-bunny{--a:crhop .6s ease-in-out infinite}.cr-puppy{--a:crtrot .45s ease-in-out infinite}.cr-cat{--a:crtrot .5s ease-in-out infinite}
 .cr-sparrow,.cr-seagull,.cr-rainbird{--a:crswoop 3s ease-in-out infinite,crflap .28s ease-in-out infinite}
 .cr-bee{--a:crbuzz 1.1s ease-in-out infinite,crflap .12s linear infinite}
 .cr-butterfly{--a:crwander 7s ease-in-out infinite,crflut .3s ease-in-out infinite}
 .cr-firefly{--a:crwander 9s ease-in-out infinite,crglow 1.4s ease-in-out infinite}
 .cr-fairy{--a:crswoop 4s ease-in-out infinite,crtwirl 2s ease-in-out infinite}
 .cr-bus{--a:crrumble .3s linear infinite}.cr-scooter{--a:crrumble .2s linear infinite,crtilt 1.6s ease-in-out infinite}
-.cr-sailboat,.cr-風船{--a:crrock 2.6s ease-in-out infinite;transform-origin:50% 100%}.cr-飛行機{--a:crswoop 5s ease-in-out infinite}
+.cr-sailboat,.cr-風船{--a:crrock 2.6s ease-in-out infinite}.cr-sailboat>img,.cr-風船>img,.cr-snail>img{transform-origin:50% 100%}.cr-飛行機{--a:crswoop 5s ease-in-out infinite}
 .cr-fish{--a:crjump 4s ease-in-out infinite}.cr-crab{--a:crside 2.4s ease-in-out infinite,crtrot .25s linear infinite}
-.cr-白鳥{--a:crglide 12s ease-in-out infinite}.cr-snail{--a:crinch 1.8s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes crhop{0%,100%{translate:0 0;scale:1.12 .88}15%{scale:.92 1.1}50%{translate:0 var(--h,-2.4cqw);scale:1}85%{scale:1 1}}
+.cr-白鳥{--a:crglide 12s ease-in-out infinite}.cr-snail{--a:crinch 1.8s ease-in-out infinite}
+@keyframes crhop{0%,100%{translate:0 0;scale:1.08 .92}15%{scale:.95 1.06}50%{translate:0 var(--h,-1.3cqw);scale:1}85%{scale:1 1}}
 @keyframes crtrot{0%,100%{rotate:-4deg}50%{rotate:4deg;translate:0 -.3cqw}}
-@keyframes crswoop{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -3cqw;rotate:-8deg}75%{translate:0 2cqw;rotate:8deg}}
+@keyframes crswoop{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -1.5cqw;rotate:-5deg}75%{translate:0 1.2cqw;rotate:5deg}}
 @keyframes crflap{50%{scale:1 .78}}
-@keyframes crflut{50%{scale:.45 1}}
+@keyframes crflut{50%{scale:.75 1}}
 @keyframes crbuzz{0%,100%{translate:0 0;rotate:-10deg}25%{translate:0 -2cqw;rotate:10deg}50%{translate:0 .6cqw}75%{translate:0 -1.4cqw;rotate:12deg}}
 @keyframes crwander{0%,100%{translate:0 0}25%{translate:4cqw -3cqw}50%{translate:7cqw 0}75%{translate:3cqw 3cqw}}
 @keyframes crglow{50%{opacity:.35}}
@@ -386,7 +387,7 @@ body:has(#app.study){overflow:hidden}
 @keyframes crside{0%,100%{translate:-2.5cqw 0}50%{translate:2.5cqw 0}}
 @keyframes crglide{0%{translate:0 0;scale:1 1}49%{translate:8cqw 0;scale:1 1}50%{translate:8cqw 0;scale:-1 1}99%{translate:0 0;scale:-1 1}100%{scale:1 1}}
 @keyframes crinch{50%{scale:1.15 .9}}
-.mx-life.boing{animation:mxboing .5s!important}
+
 .mx-cloud{position:absolute;left:0;width:12cqw;height:4cqw;background:#fff;border-radius:4cqw;opacity:.85;z-index:1;pointer-events:none;animation:mxfly 60s linear infinite}
 .mx-cloud:before{content:'';position:absolute;left:2.5cqw;top:-2cqw;width:5cqw;height:5cqw;background:#fff;border-radius:50%}
 @keyframes mxfloat{50%{transform:translate(-50%,-62%) rotate(-3deg)}}
@@ -404,6 +405,10 @@ body:has(#app.study){overflow:hidden}
 #app .nav-back{font-size:36px;font-weight:700;line-height:1;width:60px;height:60px;padding:0;border-radius:50%;background:#fffdf7;border:2px solid #e6d6b8;box-shadow:none;display:grid;place-items:center;flex-shrink:0}#app .nav-back img.pic{width:34px;height:34px} /* 역 수업 화면의 둥근 단추(.hl-round)와 같은 모양 */
 .lesson-head .crumb{font-size:.8em;opacity:.85;margin-right:2px}
 .game .svgpic{display:block;width:64px;height:64px;margin:0 auto}.game .svgpic svg{width:100%;height:100%}
+.mx-deco.still{animation:none} /* 가로등·의자·우체통·가게·모래성·조개·파라솔·탑·버섯·무지개는 안 흔들림 */
+/* 지도 친구 크기(지도 너비 대비): 실제 크기 순서대로 버스 > 비행기 > 돛단배 > 아이와 강아지 > 오토바이 > 고양이 > 토끼 > 새 > 나비·벌 > 반딧불이 */
+.cr-bus{--w:10cqw}.cr-飛行機{--w:8cqw}.cr-sailboat{--w:7.5cqw}.cr-puppy{--w:6.5cqw}.cr-scooter{--w:6cqw}.cr-白鳥{--w:5.5cqw}.cr-風船{--w:5.5cqw}.cr-fairy{--w:5cqw}.cr-seagull{--w:5cqw}
+.cr-cat{--w:4cqw}.cr-bunny{--w:4cqw}.cr-fish{--w:4.5cqw}.cr-crab{--w:4cqw}.cr-sparrow{--w:4cqw}.cr-rainbird{--w:4.5cqw}.cr-snail{--w:3.5cqw}.cr-butterfly{--w:3.5cqw}.cr-bee{--w:3.5cqw}.cr-firefly{--w:3cqw}
 </style>
 </head>
 <body>
@@ -819,7 +824,7 @@ const MX_THEME={'초급2':['img/map2.jpg','tree2 lamp bench tree2 mailbox kiosk 
 function buildMap(groups){const M=$('MXMAP'),T=$('MXTR');if(!M||!T)return;const L=T.getTotalLength(),n=groups.length,
     fr=i=>.085+i*.78/Math.max(1,n-1),pt=l=>{const p=T.getPointAtLength(Math.max(0,Math.min(L,l)));return {x:p.x/8,y:p.y/5.2}},stop=i=>fr(i)-.028;
   const th=MX_THEME[groups[0]?.stage];M.style.backgroundImage=th?`url(${th[0]})`:'';
-  MX_DECO.forEach(([a,x,y,w],k)=>M.insertAdjacentHTML('beforeend',`<img class="mx-deco" src="${th?'img/ui_map_'+th[1].split(' ')[k]:'ieum/art/'+a}.webp" alt="" style="left:${x}%;top:${y}%;width:${w*(/lamp|tower|mailbox/.test(th?.[1].split(' ')[k])?.6:1)}cqw">`));
+  MX_DECO.forEach(([a,x,y,w],k)=>M.insertAdjacentHTML('beforeend',`<img class="mx-deco${/tree|pine|bush|palm|blossom/.test(th?th[1].split(' ')[k]:a)?'':' still'}" src="${th?'img/ui_map_'+th[1].split(' ')[k]:'ieum/art/'+a}.webp" alt="" style="left:${x}%;top:${y}%;width:${w*(/lamp|tower|mailbox/.test(th?.[1].split(' ')[k])?.6:1)}cqw">`));
   groups.forEach((x,i)=>{const p=pt(L*fr(i)),done=S.done.includes(x.i),b=el('button',`route-stop mx-stn ${done?'done':'todo'} ${done&&mastered(x)?'gold':''} ${x.i===HOME_SEL?'sel':''}`,
       `<span class="mx-hs"><img src="${th?`img/ui_st${th[2][i%th[2].length]}.webp`:'ieum/art/house.webp'}" alt=""><span class="mx-ok">✓</span></span><span class="mx-nm">${x.name}</span>`);
     b.style.left=p.x+'%';b.style.top=p.y+'%';b.setAttribute('aria-label',`${x.name} 역${done?', 완료':''}`);b.onclick=()=>{sfx('tap');HOME_SEL=x.i;goHome()};M.append(b)});
@@ -836,15 +841,19 @@ function mxPop(M,g,p){M.querySelector('.mx-pop')?.remove();const d=S.done.includ
   const r=b.getBoundingClientRect(),m=M.getBoundingClientRect(),dy=r.bottom>m.bottom-6?m.bottom-6-r.bottom:r.top<m.top+6?m.top+6-r.top:0;if(dy)b.style.marginTop=dy+'px';b.style.animation=''} // 효과 없이 실제 크기로 재고 나서 튀어나오게 // 지도 밖으로 잘리지 않게
 // 노선마다 조금씩 움직이는 것들 (지도 친구 그림 img/ui_cr_*.webp, 시트 58. 낱말 그림 w:는 재사용)
 // [그림, 움직임, 위치, 시작 늦춤(초), 한 바퀴(초)]. right/left: 그 쪽으로 가로지름(위치=세로 %), bob: 제자리 둥실(위치=[가로,세로]), rise: 아래에서 떠오름(위치=가로 %). 누르면 통통 튀고 소리
-const MX_LIFE={
-  '초급1':[['butterfly','bob',[24,62]],['butterfly','bob',[66,30]],['sparrow','left',12,3,20],['bee','right',36,9,26],['bunny','right',99,0,18],['w:風船','rise',88,6,26]],
-  '초급2':[['bus','left',99,0,16],['scooter','right',99,5,13],['cat','right',99,11,22],['puppy','left',99,9,24],['w:飛行機','right',9,3,22]],
-  '중급':[['seagull','left',9,0,18],['seagull','left',17,10,22],['sailboat','left',32,4,40],['fish','bob',[58,40]],['crab','bob',[90,92]],['w:白鳥','bob',[30,70]]],
-  '고급':[['fairy','right',22,0,24],['firefly','bob',[26,56]],['firefly','bob',[82,40]],['rainbird','left',10,6,20],['snail','left',99,0,70]]};
+const MX_LIFE={  // 2026-12-06 정리: 땅 동물은 땅(아래)으로, 새·비행기는 지도 안쪽 하늘로. 머리 방향과 가는 방향이 다르면 그림을 뒤집음(MX_FACE)
+  '초급1':[['butterfly','bob',[24,62]],['butterfly','bob',[66,30]],['sparrow','left',24,3,20],['bee','right',40,9,26],['bunny','right',98,0,18],['w:風船','rise',88,6,26]],
+  '초급2':[['bus','left',98,0,16],['scooter','right',98,5,13],['cat','right',98,11,22],['puppy','left',98,9,24],['w:飛行機','right',22,3,22]],
+  '중급':[['seagull','left',22,0,18],['seagull','left',30,10,22],['sailboat','left',40,4,40],['fish','bob',[58,40]],['crab','bob',[90,92]],['w:白鳥','bob',[30,70]]],
+  '고급':[['fairy','right',26,0,24],['firefly','bob',[26,56]],['firefly','bob',[82,40]],['rainbird','left',22,6,20],['snail','left',98,0,70]]};
+// 그림이 보는 쪽(L 왼쪽, R 오른쪽). 없으면 앞을 봄(나비·게·풍선 등)
+const MX_FACE={bee:'L',bunny:'L',cat:'L',fish:'L',puppy:'L',rainbird:'L',seagull:'L',snail:'L',sparrow:'L','飛行機':'L','白鳥':'L',scooter:'L',bus:'L',fairy:'R'};
 function mxLife(M,st){M.insertAdjacentHTML('beforeend','<i class="mx-cloud" style="top:6%;animation-delay:-8s"></i><i class="mx-cloud" style="top:16%;animation-delay:-30s;scale:.7"></i><i class="mx-cloud" style="top:3%;animation-delay:-48s;animation-duration:80s;scale:.55;opacity:.7"></i>');
-  (MX_LIFE[st]||[]).forEach(([n,k,v,d=0,t=20])=>{const e=el('img',`mx-life ${k} cr-${n.replace('w:','')}`);e.src=n.startsWith('w:')?`img/w${wkey(n.slice(2))}.webp`:`img/ui_cr_${n}.webp`;e.alt='';
+  // 바깥 span = 지도 위 이동(가로지르기·제자리·떠오르기), 안쪽 img = 그 동물 몸짓(뛰기·날갯짓 등). 몸짓을 이동과 같은 요소에 걸면 기울기·크기가 이동 경로 전체에 걸려 출렁였음
+  (MX_LIFE[st]||[]).forEach(([n,k,v,d=0,t=20])=>{const nm=n.replace('w:',''),f=MX_FACE[nm],flip=(k==='right'&&f==='L')||(k==='left'&&f==='R');
+    const e=el('span',`mx-life ${k} cr-${nm}`,''),im=el('img',flip?'flip':'','');im.src=n.startsWith('w:')?`img/w${wkey(nm)}.webp`:`img/ui_cr_${n}.webp`;im.alt='';e.append(im);
     if(k==='bob'){e.style.left=v[0]+'%';e.style.top=v[1]+'%';e.style.setProperty('--d',-Math.random()*3+'s')}else{(k==='rise'?e.style.left=v+'%':e.style.top=v+'%');e.style.setProperty('--d',-d+'s');e.style.setProperty('--t',t+'s')}
-    e.onclick=()=>{sfx('pop');e.classList.remove('boing');void e.offsetWidth;e.classList.add('boing')};M.append(e)})}
+    e.onclick=()=>{sfx('pop');im.classList.remove('boing');void im.offsetWidth;im.classList.add('boing')};M.append(e)})}
 // 다음 역(아직 안 간 첫 역)을 고른 채면 원래처럼 오늘 수업(복습날 포함), 다른 역을 고르면 그 역
 function goSel(){const g=nextGroup();if(!g||HOME_SEL===g.i)return startSession(false);replay(HOME_SEL)}
 
