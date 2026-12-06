@@ -415,6 +415,7 @@ body:has(#app.study){overflow:hidden}
 .route-table summary{cursor:pointer;list-style:none;border-bottom:2px solid var(--line)}.route-table summary::-webkit-details-marker{display:none}
 .route-table summary h3{display:inline-block}.route-table summary h3::before{content:'▸ ';color:var(--accent,#e4572e)}.route-table details[open] summary h3::before{content:'▾ '}.route-table summary small{font-size:16px;font-weight:400}
 .book-line{width:100%}.book-line h3{margin:14px 0 8px;font-size:24px}.book-line h3 small{font-size:18px;font-weight:400;opacity:.7}
+.lesson-head .lp-segs{gap:8px}.lesson-head .lp-segs i{height:14px}
 </style>
 </head>
 <body>
@@ -797,15 +798,15 @@ function shakeEl(x){x.classList.remove('shake');void x.offsetWidth;x.classList.a
 // 그 안쪽 화면은 ← 한 단계 위로(놀이 → 놀이터, 수업 → 홈, 노선표 → 부모 화면). 단추 모양과 가는 곳을 맞춘다
 const upOf=()=>FREE?['놀이터','playground()']:['홈','goHome()'];
 const HOME=['홈','goHome()'];
-const bar=(t='',up=upOf())=>`<header class="lesson-head">${up===HOME?`<button class="soft icon nav-back" aria-label="홈으로" onclick="goHome()">${ico('home')}</button><span>`:`<button class="soft icon nav-back" aria-label="${up[0]}(으)로 돌아가기" onclick="${up[1]}">←</button><span><small class="crumb">${up[0]} ›</small> `}${t||SES?.g?.name||'한자 기차여행'}</span><div class="lesson-progress"${FREE?' style="visibility:hidden"':''} role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${Q.length||1}" aria-valuenow="${K}"><i style="width:${Q.length?Math.min(100,K/Q.length*100):0}%"></i></div></header>`;
+const bar=(t='',up=upOf())=>`<header class="lesson-head">${up===HOME?`<button class="soft icon nav-back" aria-label="홈으로" onclick="goHome()">${ico('home')}</button><span>`:`<button class="soft icon nav-back" aria-label="${up[0]}(으)로 돌아가기" onclick="${up[1]}">←</button><span><small class="crumb">${up[0]} ›</small> `}${SEG&&SES?.g&&t?`${SES.g.name} · ${t}`:t||SES?.g?.name||'한자 기차여행'}</span>${SEG?`<div class="hl-segs lp-segs" role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${SEG[1]}" aria-valuenow="${SEG[0]}">${Array.from({length:SEG[1]},(_,i)=>`<i class="${i<SEG[0]?'d':i===SEG[0]?'c':''}"></i>`).join('')}</div>`:''}<div class="lesson-progress"${FREE||SEG?' style="display:none"':''} role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${Q.length||1}" aria-valuenow="${K}"><i style="width:${Q.length?Math.min(100,K/Q.length*100):0}%"></i></div></header>`;
 // 단계 진행 큐
 let Q=[],K=0;
 function run(steps){Q=steps;K=0;NEXT()}
 function NEXT(){if(K<Q.length)Q[K++]()}
 function insert(fns){Q.splice(K,0,...fns);NEXT()}
 
-let HOME_STAGE=null;
-function goHome(stage){FREE=false;
+let HOME_STAGE=null,SEG=null;  // SEG=[지금, 전체]: 숨은 말 역의 놀이 단계도 문제 화면처럼 칸 막대로
+function goHome(stage){FREE=false;SEG=null;
   const t=today(),due=learned().filter(h=>S.cards[h].due<=t).length,g=nextGroup(),newOk=g&&newDay();
   if(stage)HOME_STAGE=stage;else HOME_STAGE=HOME_STAGE||g?.stage||STAGES[0][0];
     const groups=GROUPS.filter(x=>x.stage===HOME_STAGE),si=STAGES.findIndex(x=>x[0]===HOME_STAGE),nextStage=STAGES[si+1];
@@ -884,7 +885,8 @@ const PLAY=[memory,feed,raccoon,lab,fishing,seek,peek,domino,seesaw].map(f=>c=>[
 function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].chars.filter(h=>S.cards[h]):[],prev=pv.length?pick(pv):null,mix=prev?[...set,prev]:set;
   const hid=hidden(g); // 숨은 말 찾기 역(1~4호선 전부): 소개·선 긋기·그림/소리 고르기·복습·놀이 대신 6문제 (exp-line1 방식)
   if(first&&g){if(!hid)st.push(()=>banner(`${ico('station')} ${g.name} 역`,hid?`글자 ${g.chars.length}개가 숨은 말을 찾아요!`:`새 글자 ${g.chars.length}개를 만나요!`));if(!hid)g.chars.forEach(h=>st.push(()=>intro(h)));st.push(()=>{g.chars.forEach(learnInit);save();NEXT()})}
-  if(hid)st.push(...hiddenQs(g.chars).map((q,i,a)=>()=>hiddenWord(q,i,a.length)));
+  // 학습 역 8개 (2026-12-06 사용자 결정): 숨은 말 찾기 6문제 → 선 긋기 → 숨은 한자 찾기, 두 놀이는 그 역의 3자로. 윗줄은 8칸 막대(SEG)로 이어 보임
+  if(hid){const qs=hiddenQs(g.chars),n=qs.length+2;st.push(...qs.map((q,i)=>()=>hiddenWord(q,i,n)),()=>{SEG=[n-2,n];match(g.chars)},()=>{SEG=[n-1,n];seek(g.chars)},()=>{SEG=null;NEXT()})}
   else{st.push(...LEARN[SES.n%LEARN.length](mix));
     if(g)shuffle(set).forEach(h=>st.push(()=>(SES.n%2?meanPick:picPick)(h,null)));
     if(first&&g)shuffle(set).forEach(h=>st.push(()=>soundPick(h,null)))}
@@ -1244,7 +1246,7 @@ const svgIco=k=>`<span class="pic svgpic">${R2TH[k][4]}</span>`;
 const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
 function playground(){FREE=false;view(topPage('놀이터',`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}</div>`),'menu')}
 let LASTG=0;
-function playFree(i){SES=null;FREE=true;LASTG=i;RUN=0;run([()=>GAMES[i][1](shuffle(lvWin()).slice(0,4)),()=>finish(null)])}
+function playFree(i){SES=null;FREE=true;SEG=null;LASTG=i;RUN=0;run([()=>GAMES[i][1](shuffle(lvWin()).slice(0,4)),()=>finish(null)])}
 // 기차 꾸미기 상점: 모은 별로 칸 색과 굴뚝 연기 바꾸기
 const SHOP={car:[['rainbow','무지개',0],['pink','분홍',10],['blue','바다',10],['green','숲',10],['gold','황금',30]],smoke:[['none','없음',0],['💨','연기',5],['❤️','하트',15],['⭐','별',15],['🌈','무지개',25]]};
 const carColor=(j,t=S.deco?.car||'rainbow')=>t==='pink'?`hsl(${330+j*9%30} 80% 85%)`:t==='blue'?`hsl(${195+j*9%30} 75% 80%)`:t==='green'?`hsl(${100+j*9%40} 55% 78%)`:t==='gold'?`hsl(45 90% ${62+j%2*10}%)`:`hsl(${j*47%360} 70% 80%)`;
