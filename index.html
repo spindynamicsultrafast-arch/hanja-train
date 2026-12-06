@@ -6,6 +6,16 @@
 <meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>한자 기차여행</title>
+<!-- 카톡 등 링크 미리보기 (2026-12-06): 시작 그림. og:image는 절대 주소여야 함 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="한자 기차여행">
+<meta property="og:description" content="기차를 타고 역마다 한자가 숨은 말을 찾는 아이 한자 놀이">
+<meta property="og:image" content="https://spindynamicsultrafast-arch.github.io/hanja-train/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<!-- 아이패드 「홈 화면에 추가」: 너구리 아이콘, 주소창 없이 전체 화면 -->
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한자 기차여행"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=LXGW+WenKai+TC:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{--w:760px;--card-h:clamp(110px,17vh,150px);--t-title:34px;--t-sub:22px;--bg:#fff7e6;--card:#fff;--ink:#4a3b2a;--sel:#ffb703;--ok:#8ac926;--accent:#ff6b6b;--line:#e8d5b5;--soft:#f3e6cc}
@@ -423,6 +433,10 @@ body:has(#app.study){overflow:hidden}
 .mx-stn.k-r .mx-hs{width:6.5cqw}.mx-rv{position:absolute;left:50%;top:22%;translate:-50% 0;font-size:2.6cqw;font-weight:400}
 .mx-stn.k-f .mx-hs{width:12cqw}.mx-tro{position:absolute;right:-1.5cqw;top:-2.5cqw;width:5cqw!important;filter:none!important}.mx-stn.k-f .mx-nm{background:#ffe08a}
 .mx-pop-sub{font-size:clamp(18px,2.2cqw,26px);color:#b54b2d}.mx-pop .big-btn[disabled]{opacity:.55;filter:grayscale(.5)}
+.intro{position:fixed;inset:0;z-index:100;background:#bfe3f2;transition:opacity .5s}.intro.out{opacity:0;pointer-events:none}
+.intro img{width:100%;height:100%;object-fit:cover;object-position:85% 50%;display:block} /* 4:3 화면에서 잘리는 쪽을 왼쪽(기차 문)으로: 오른쪽 위 제목 간판이 다 보이게 */
+.intro-go{position:absolute;left:61%;top:74%;translate:-50% -50%;font-size:clamp(28px,4.4vw,46px);padding:.5em 1.4em;border-radius:999px;box-shadow:0 8px 0 #a8461f,0 12px 30px #0004;animation:introbob 1.6s ease-in-out infinite}
+@keyframes introbob{50%{translate:-50% calc(-50% - 6px)}}
 /* 종점 「한자 기차 완성」 */
 .ft-rail{width:100%;overflow:hidden;padding:6px 0 14px;border-bottom:8px solid #8a5a3a}
 .ft-train{display:flex;align-items:flex-end;justify-content:center;gap:6px;transition:translate 2.6s cubic-bezier(.5,0,.9,.6)}.ft-train.go{translate:130vw 0}
@@ -1409,6 +1423,9 @@ function routeTable(){
   view(bar('노선표',['부모 화면','parentView()'])+`<div class="panel route-table">글자 ${Object.keys(CH).length}자 · ${GROUPS.length}역 · 기본 낱말 ${nw}개 · 조합 낱말 ${nc}개 (문제 ${nq} · <span class="opq">흐린 글씨 = 보여주기만 ${nc-nq}</span>)<br><small>✓ = 아이가 끝낸 역. 지금 게임에 든 내용을 데이터에서 바로 만든 표. 노선 이름을 누르면 펼치고 접어요.</small>${body}</div>
   `,'menu')}
 
+// 시작 화면 (2026-12-06): 그림 위 「출발하기」를 누르면 홈. 이 첫 누름으로 아이패드 소리가 켜져(unlock) 홈에서 바로 소리·음악이 남. 홈은 뒤에 미리 그려 둠
+function intro(){const d=el('div','intro','<img src="img/intro.webp" alt="한자 기차여행: 너구리가 기차에서 내려 역으로 가요"><button class="big-btn intro-go">출발하기 ▶</button>');d.id='INTRO';document.body.append(d);
+  d.querySelector('button').onclick=()=>{sfx('tap');say('출발');d.classList.add('out');setTimeout(()=>d.remove(),600)}}
 function parentView(){FREE=false;const t=today();
   const rows=STAGES.map(([s,lab])=>{const gs=GROUPS.filter(g=>g.stage===s),d=gs.filter(g=>S.done.includes(g.i)),m=d.filter(mastered).length;
     return `<tr><td>${lab}</td><td style="width:45%"><div class="bar"><i style="width:${d.length/gs.length*100}%"></i></div></td><td>${d.length}/${gs.length}역 · 완벽 ${m}</td></tr>`}).join('');
@@ -1419,7 +1436,7 @@ function parentView(){FREE=false;const t=today();
   <div class="row"><button class="soft" onclick="routeTable()">📋 노선표 (교육 내용)</button><button class="soft" onclick="S.off++;save();parentView()">⏩ 하루 지나기 (테스트)</button><button class="soft" id="rs">처음부터 다시</button></div>`,'menu');
   const rs=$('rs');rs.onclick=()=>{if(rs.dataset.k){S=fresh();save();goHome()}else{rs.dataset.k=1;rs.textContent='정말요? 한 번 더 누르면 지워져요'}}}
 
-load();loadSfx();goHome();
+load();loadSfx();goHome();intro();
 </script>
 </body>
 </html>
