@@ -68,8 +68,8 @@ button.icon{padding:8px 14px;font-size:24px}
 /* 별·콤보 알림 */
 .toast{position:fixed;top:14px;right:24px;font-size:34px;z-index:20;pointer-events:none;animation:toast 1.1s forwards}
 @keyframes toast{0%{opacity:0;transform:translateY(10px)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
-.combo{position:fixed;top:28%;left:50%;font-size:60px;color:var(--accent);z-index:20;pointer-events:none;text-shadow:0 4px 0 #fff;animation:combo 1.1s forwards}
-@keyframes combo{0%{opacity:0;transform:translate(-50%,0) scale(.5)}25%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
+.combo{position:fixed;top:clamp(84px,13dvh,130px);right:28px;left:auto;font-size:clamp(34px,4.4vw,52px);color:var(--accent);z-index:20;pointer-events:none;text-shadow:0 4px 0 #fff;animation:combo 1.1s forwards}
+@keyframes combo{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-20px)}}
 /* 배고픈 친구 밥 주기 */
 .feed{position:relative;width:100%;height:56dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-radius:24px;background:linear-gradient(#dff3ff,#fff6dc 70%,#e9d3a6);padding:10px;touch-action:none}
 .fd-pal{display:flex;align-items:flex-end;gap:14px}
@@ -298,7 +298,7 @@ body:has(#app.study){overflow:hidden}
 .mx-stn.sel .mx-nm{background:#ffb703;border-color:#d99a00}
 .mx-stn.sel .mx-hs{animation:mxbob 1.1s ease-in-out infinite}
 @keyframes mxbob{50%{transform:translateY(-.8cqw)}}
-.mx-car{position:absolute;width:7.6cqw;margin:-5.7cqw 0 0 -3.8cqw;z-index:2;pointer-events:none}
+.mx-car{position:absolute;width:5.6cqw;margin:-4.2cqw 0 0 -2.8cqw;z-index:2;pointer-events:none} /* 2026-12-06: 작게, 고른 역 바로 앞(왼쪽) 선로에 서서 역·옆 역 ✓와 겹치지 않게 */
 .mx-car img{width:100%;display:block;animation:mxchug .7s ease-in-out infinite}.mx-car img+img{animation-delay:-.35s}@keyframes mxchug{50%{translate:0 -.3cqw}}
 .mx-next{position:absolute;right:2cqw;top:2cqw;background:#ffffffcc;color:#8a7461;box-shadow:none;border-radius:999px;padding:.4cqw 1.8cqw;font-size:2.3cqw;min-height:0;z-index:5}
 
@@ -342,7 +342,7 @@ body:has(#app.study){overflow:hidden}
 .hl .hl-opt.hit{border-color:#8fb573;background:#f1f8e8;pointer-events:none}
 @keyframes hlshake{25%{transform:translateX(-.8cqw)}75%{transform:translateX(.8cqw)}}
 .hl-rac{position:absolute;left:2.6cqw;bottom:1.2cqw;width:12.5cqw}
-.hl-say{position:absolute;left:1.6cqw;bottom:14.6cqw;background:#fffdf7;border:.25cqw solid #e6d6b8;border-radius:2cqw 2cqw 2cqw .4cqw;padding:.6cqw 1.2cqw;font-size:1.9cqw;white-space:nowrap}
+.hl-say.hot{color:var(--accent);font-weight:700;font-size:2.5cqw;border-color:var(--accent);animation:pop .4s}.hl-say{position:absolute;left:1.6cqw;bottom:14.6cqw;background:#fffdf7;border:.25cqw solid #e6d6b8;border-radius:2cqw 2cqw 2cqw .4cqw;padding:.6cqw 1.2cqw;font-size:1.9cqw;white-space:nowrap}
 .hl-cnt{position:absolute;left:21%;bottom:3.2cqw;font-size:1.8cqw;color:#8a7461}
 /* 한자 실험실 (유아용, 2026-12-04) */
 .lab-bench{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,40px);flex-wrap:wrap}
@@ -366,9 +366,8 @@ body:has(#app.study){overflow:hidden}
 .rac-talk{display:flex;align-items:center;gap:6px}.rac-talk img{height:min(20dvh,160px);flex-shrink:0;animation:mxfloat2 3s ease-in-out infinite}
 .rac-talk .ribbon{position:relative;background:#fff;border:3px solid var(--line)}.rac-talk .ribbon:before{content:'';position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
 @keyframes mxfloat2{50%{transform:translateY(-6px) rotate(-2deg)}}
-.mx-pop{position:absolute;z-index:6;translate:-50% calc(-100% - 9cqw);background:#fff;border:4px solid #ffb703;border-radius:22px;padding:.8cqw 1.4cqw;display:flex;flex-direction:column;align-items:center;gap:.6cqw;box-shadow:0 6px 0 rgba(0,0,0,.12);animation:pop .4s;white-space:nowrap}
-.mx-pop.below{translate:-50% 4cqw}
-.mx-pop b{font-size:clamp(18px,2.2cqw,24px)}.mx-pop .hj{font-size:clamp(20px,2.8cqw,36px);color:#b54b2d}.mx-pop .big-btn{font-size:clamp(20px,2.3cqw,28px);padding:.6cqw 1.6cqw}
+.mx-pop{position:absolute;z-index:6;translate:-50% calc(-100% - 10.5cqw);animation:pop .4s;white-space:nowrap} /* 2026-12-06: 큰 말풍선이 옆 역 이름을 가려서 지붕 위 출발 단추 하나로. 역 이름·글자는 왼쪽 판과 이름표에 있음 */
+.mx-pop .big-btn{position:relative;font-size:clamp(20px,2.4cqw,30px);padding:.5cqw 1.8cqw;border-radius:999px}.mx-pop .big-btn::after{content:'';position:absolute;left:50%;bottom:-1.1cqw;translate:-50% 0;border:.9cqw solid transparent;border-top-color:var(--accent);border-bottom:0}.mx-pop .big-btn[disabled]::after{display:none}
 .mx-life{position:absolute;z-index:2;width:var(--w,6cqw);cursor:pointer;pointer-events:auto}
 .mx-life.bob{transform:translate(-50%,-50%);animation:mxfloat 3s ease-in-out var(--d,0s) infinite}
 .mx-life.right{left:0;animation:mxright var(--t,20s) linear var(--d,0s) infinite}
@@ -853,7 +852,7 @@ function shakeEl(x){x.classList.remove('shake');void x.offsetWidth;x.classList.a
 // 그 안쪽 화면은 ← 한 단계 위로(놀이 → 놀이터, 수업 → 홈, 노선표 → 부모 화면). 단추 모양과 가는 곳을 맞춘다
 const upOf=()=>FREE?['놀이터','playground()']:['홈','goHome()'];
 const HOME=['홈','goHome()'];
-const bar=(t='',up=upOf())=>`<header class="lesson-head">${up===HOME?`<button class="soft icon nav-back" aria-label="홈으로" onclick="goHome()">${ico('home')}</button><span>`:`<button class="soft icon nav-back" aria-label="${up[0]}(으)로 돌아가기" onclick="${up[1]}">←</button><span><small class="crumb">${up[0]} ›</small> `}${SEG&&(SES?.g||SES?.stop)&&t?`${SES.g?SES.g.name:stopLabel(SES.stop)} · ${t}`:t||SES?.g?.name||'한자 기차여행'}</span>${SEG?`<div class="hl-segs lp-segs" role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${SEG[1]}" aria-valuenow="${SEG[0]}">${Array.from({length:SEG[1]},(_,i)=>`<i class="${i<SEG[0]?'d':i===SEG[0]?'c':''}"></i>`).join('')}</div>`:''}<div class="lesson-progress"${FREE||SEG?' style="display:none"':''} role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${Q.length||1}" aria-valuenow="${K}"><i style="width:${Q.length?Math.min(100,K/Q.length*100):0}%"></i></div></header>`;
+const bar=(t='',up=upOf())=>`<header class="lesson-head">${up===HOME?`<button class="soft icon nav-back" aria-label="홈으로" onclick="goHome()">${ico('home')}</button><span>`:`<button class="soft icon nav-back" aria-label="${up[0]}(으)로 돌아가기" onclick="${up[1]}">←</button><span><small class="crumb">${up[0]} ›</small> `}${SEG&&(SES?.g||SES?.stop)&&t?`${SES.g?SES.g.name:stopLabel(SES.stop)} · ${t}`:t||SES?.g?.name||(SES?.stop?stopLabel(SES.stop):'한자 기차여행')}</span>${SEG?`<div class="hl-segs lp-segs" role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${SEG[1]}" aria-valuenow="${SEG[0]}">${Array.from({length:SEG[1]},(_,i)=>`<i class="${i<SEG[0]?'d':i===SEG[0]?'c':''}"></i>`).join('')}</div>`:''}<div class="lesson-progress"${FREE||SEG?' style="display:none"':''} role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${Q.length||1}" aria-valuenow="${K}"><i style="width:${Q.length?Math.min(100,K/Q.length*100):0}%"></i></div></header>`;
 // 단계 진행 큐
 let Q=[],K=0;
 function run(steps){Q=steps;K=0;NEXT()}
@@ -901,9 +900,9 @@ function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)ret
     b.style.left=cx+'cqw';b.style.top=cy+'%';b.setAttribute('aria-label',`${stopLabel(x)}${done?', 완료':''}`);b.onclick=()=>{if(MX_DRAG)return;sfx('tap');HOME_SEL=x.id;goHome()};W.append(b)});
   mxLife(M,st);
   for(let k=0;k<2;k++)W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC${k}"><img src="ieum/art/${k?'box':'eng'}.webp" alt=""></div>`);
-  const place=a=>{const mw=M.clientWidth/100,mh=M.clientHeight/100;for(let k=0;k<2;k++){const x=a-k*4.2,c=$('MXC'+k),ang=Math.atan2(mxDY(x)*mh,mw)*180/Math.PI;
+  const place=a=>{const mw=M.clientWidth/100,mh=M.clientHeight/100;for(let k=0;k<2;k++){const x=a-k*3.1,c=$('MXC'+k),ang=Math.atan2(mxDY(x)*mh,mw)*180/Math.PI;
     c.style.left=x+'cqw';c.style.top=mxY(x)+'%';c.style.transform=`rotate(${ang}deg)`}};
-  const si=stops.findIndex(x=>x.id===HOME_SEL),to=mxX(si)-3,from=HOME_AT??Math.max(MX_PAD-6,to-8);cancelAnimationFrame(MX_RAF);place(from);
+  const si=stops.findIndex(x=>x.id===HOME_SEL),to=mxX(si)-6.2,from=HOME_AT??Math.max(MX_PAD-6,to-8);cancelAnimationFrame(MX_RAF);place(from);
   // 스크롤: 이 노선에서 보던 자리 그대로, 처음이면 고른 정거장이 가운데
   const vw=M.clientWidth,px=c=>c*vw/100;SC.scrollLeft=MX_SCR[st]??px(mxX(si))-vw/2;
   const arr=()=>{$('MXL').hidden=SC.scrollLeft<4;$('MXR').hidden=SC.scrollLeft>SC.scrollWidth-SC.clientWidth-4};arr();
@@ -920,7 +919,7 @@ function mxDragScroll(SC){let x0=null,s0=0;
   SC.onpointerup=SC.onpointerleave=()=>{x0=null;setTimeout(()=>MX_DRAG=false,0)}}
 // 기차가 정거장에 닿으면 그 위에 말풍선: 만날 글자 + 출발 버튼
 function mxPop(M,W,x,cx,cy,WW){W.querySelector('.mx-pop')?.remove();const d=stopDone(x),op=stopOpen(x),fin=x.t==='f';
-  const b=el('div','mx-pop'+(cy<60?' below':''),`<b>${stopLabel(x)}</b>${fin?'<span class="mx-pop-sub">한자 기차 완성</span>':`<span class="hj">${x.chars.join(' ')}</span>`}<button class="big-btn"${!op?' disabled':''}>${!op?(fin?'역을 다 끝내면 열려요':'앞 역을 먼저 해요'):`${ico('train')} ${d?'다시 가기':'출발!'}`}</button>`);
+  const b=el('div','mx-pop',`<button class="big-btn"${!op?' disabled':''} aria-label="${stopLabel(x)} ${!op?'아직 안 열림':'출발'}">${!op?(fin?'역을 다 끝내면 열려요':'앞 역을 먼저 해요'):`${ico('train')} ${d?'다시 가기':'출발!'}`}</button>`);
   b.style.left=Math.max(14,Math.min(WW-14,cx))+'cqw';b.style.top=cy+'%';b.querySelector('button').onclick=e=>{e.stopPropagation();sfx('tap');goSel()};b.style.animation='none';W.append(b);
   const r=b.getBoundingClientRect(),m=M.getBoundingClientRect(),dy=r.bottom>m.bottom-6?m.bottom-6-r.bottom:r.top<m.top+6?m.top+6-r.top:0;if(dy)b.style.marginTop=dy+'px';b.style.animation=''} // 효과 없이 실제 크기로 재고 나서 튀어나오게 // 지도 밖으로 잘리지 않게
 // 노선마다 조금씩 움직이는 것들 (지도 친구 그림 img/ui_cr_*.webp, 시트 58. 낱말 그림 w:는 재사용)
@@ -1071,7 +1070,10 @@ function memory(chars){const L=learned(),pool=shuffle(chars||(L.length>=3?L:GROU
 let STREAK=0;
 function toast(t,cls='toast'){const d=el('div',cls,t);document.body.append(d);setTimeout(()=>d.remove(),1200)}
 function addStar(n){adapt(true);S.stars=(S.stars||0)+n;save();toast(`+${n} ⭐`);setTimeout(()=>sfx('star'),120)}
-function streak(ok){if(!ok){STREAK=0;return}if(++STREAK>=3){toast(`${STREAK}연속! 🔥`,'combo');sfx('combo')}}
+// 2026-12-06: 화면 가운데 위(문제·답 칸 위)에 떠서 가리고 겹쳐 쌓이던 것 → 숨은 말 찾기는 너구리 말풍선에, 다른 화면은 오른쪽 위 구석에 하나만
+function streak(ok){if(!ok){STREAK=0;return}if(++STREAK<3)return;sfx('combo');const t=`${STREAK}연속! 🔥`,sy=$('hlSay');
+  if(sy){sy.textContent=t;sy.classList.remove('hot');void sy.offsetWidth;sy.classList.add('hot');return}
+  document.querySelectorAll('.combo').forEach(e=>e.remove());toast(t,'combo')}
 // 고르기 공용: 틀리면 그 보기를 흐리게 → 남은 것 중 다시 고르기
 function choice(o){let first=true,done=false;
   view(bar(o.head)+`<div class="title">${o.title}${o.speak?'<button class="soft icon" id="spk" aria-label="문제 다시 듣기">🔊</button>':''}</div><div class="choice-work"><div class="prompt ${o.bigCls||''}">${o.big}</div><span class="choice-arrow" aria-hidden="true">➜</span><div class="answer-slot" id="answer" aria-live="polite">?</div></div><aside class="choice-guide"><p id="guide">어디에 숨었을까?</p><img id="guidePic" src="img/ui_rac1.webp" alt=""></aside><div class="grid" id="O" style="--n:${o.opts.length}"></div><div class="choice-actions"></div>`,'study choice-screen');
