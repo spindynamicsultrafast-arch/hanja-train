@@ -94,6 +94,9 @@ button.icon{padding:8px 14px;font-size:24px}
 .r2.pk{background:linear-gradient(#2b1748,#4a2a6e 70%,#6b3f2a)}.r2.pk i{aspect-ratio:1;width:max(48px,calc(var(--sz)*.75))}
 .r2 svg{width:100%;height:100%;pointer-events:none}#app>.r2-t{width:90%;height:10px;border-radius:5px;background:#ffca3a;margin:0 0 10px;animation:r2t var(--s) linear forwards}
 @keyframes r2t{to{width:0}}.r2-lv{font-size:26px;font-weight:700;margin:-6px 0 6px}.r2-lv b{font-size:40px;color:#e4572e}.r2-lv span{color:#ffb703;letter-spacing:2px;margin-left:6px}
+.r2.st{background:linear-gradient(#131f4a,#2d3f8f 75%,#4d5fae)}.r2.st i{aspect-ratio:1;z-index:1}.r2.st i.st-h{z-index:0;pointer-events:none}.r2.st i.st-h path{pointer-events:auto}  /* 별이 하트 위, 하트는 빨간 모양만 눌림(모서리 눌러 억울한 벌칙 없게) */
+.st-c{position:absolute;top:0;font-size:clamp(70px,14vw,130px);line-height:1;pointer-events:none;z-index:1}
+.r2.st.zz::after{content:'💤';position:absolute;inset:0;display:grid;place-items:center;font-size:110px;background:#0005;pointer-events:none;z-index:2}
 .r2-n{font-size:72px;min-height:1.2em;text-align:center}
 /* 한자 낚시 */
 .fishing{position:relative;width:100%;height:56dvh;border-radius:24px;overflow:hidden;container-type:size;background:linear-gradient(#bfe9ff 0 20%,#5cbcec 20%,#1f78b8)}
@@ -1335,6 +1338,30 @@ function rainbow2(lv=0,th='rainbow'){const [N,SEC,SZ,SP,ZZ]=R2LV[lv],[NAME,TITLE
     if(n>=N&&lv+1<R2LV.length){sayList(['다 잡았어!','멋져!']);return setTimeout(()=>$('R2')&&rainbow2(lv+1,th),2600)}  // 다음 단계: 더 많이, 더 작게
     n>=N?sayList(['다 잡았어!','최고야!']):n?sayList([...[...HNUM(n)].map(h=>CH[h]?.hun||h),'멋져!'],150):say('멋져!');  // 二十三 -> "두 이", "열 십", "석 삼", "멋져"
     setTimeout(()=>$('R2')&&NEXT(),3600)}}
+// 별 잡기 (2026-12-06): 밤하늘 구름에서 별과 하트가 떨어짐. 별을 톡 누르면 잡고(수는 한자로), 하트를 누르면 1.5초 동안 💤 — 별이 안 잡힘. 잡은 수는 안 깎음
+//   단계마다 더 빨리·더 많이·더 작게(110 → 48px), 구름 2 → 5개, 하트 비율 15% → 45%, 4단계부터 옆으로 흔들리며 떨어짐. 별·하트는 SVG(이모지는 기기마다 기울기·모양이 다름)
+const STLV=[  // [목표 별, 초, 크기, 떨어지는 빠르기(높이%/초), 하트 비율, 쏟아지는 간격(초), 옆 흔들림]
+  [15,20,'clamp(72px,12vw,110px)',18,.15,.75,0],[20,22,'clamp(68px,11vw,100px)',22,.2,.65,0],[25,22,'clamp(64px,10vw,90px)',27,.25,.55,0],[25,20,'clamp(60px,9vw,80px)',32,.28,.48,4],
+  [30,22,'clamp(56px,8vw,70px)',37,.32,.42,6],[30,20,'clamp(52px,7vw,62px)',42,.36,.38,8],[40,26,'clamp(48px,6vw,54px)',47,.4,.34,10],[50,30,'48px',52,.45,.3,12]];
+const STCL=[2,3,3,4,4,5,5,5];  // 단계별 구름 수: 많을수록 넓은 곳에서 쏟아짐
+const STAR='<svg viewBox="0 0 100 100"><path d="M50 6l13 27 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#ffd23f" stroke="#f4a300" stroke-width="5" stroke-linejoin="round"/></svg>',
+  HEART='<svg viewBox="0 0 100 100"><path d="M50 88C20 66 6 48 6 32 6 18 17 8 30 8c9 0 16 5 20 13 4-8 11-13 20-13 13 0 24 10 24 24 0 16-14 34-44 56z" fill="#ff4d6d" stroke="#d62850" stroke-width="4"/></svg>';
+function starCatch(lv=0){const [N,SEC,SZ,SP,HR,IV,WX]=STLV[lv];let n=0,end=false,zz=0,acc=IV;
+  view(bar('별 잡기')+`<div class="title">별을 잡아요! <small>❤️는 쉿</small></div><div class="r2-lv"><b class="hj">${HNUM(lv+1)}</b> 단계 <span>${STLV.map((_,i)=>i<=lv?'●':'○').join('')}</span></div><div class="r2-t" style="--s:${SEC}s"></div><div class="r2-n hj" id="RN"></div><div class="r2 st" id="R2" style="--sz:${SZ}"></div>`);lv?sayList([CH[HNUM(lv+1)]?.hun||'','잡아!'],150):say('잡아!');
+  const box=$('R2'),cl=Array.from({length:STCL[lv]},(_,k,)=>{const e=el('b','st-c','☁️');box.append(e);return {e,x:k*78/(STCL[lv]-1),v:(k%2?-1:1)*(5+k*2)}}),fs=[];
+  const drop=()=>{const c=cl[Math.random()*cl.length|0],h=Math.random()<HR,e=el('i',h?'st-h':'',h?HEART:STAR),f={e,x:Math.max(0,Math.min(85,c.x+Math.random()*12)),y:4,vx:(Math.random()-.5)*2*WX};
+    e.onpointerdown=()=>{if(end||e.classList.contains('got'))return;const now=performance.now();
+      if(h){if(now<zz)return;e.classList.add('got');sfx('bonk');shakeEl(box);zz=now+1500;box.classList.add('zz');return setTimeout(()=>box.classList.remove('zz'),1500)}
+      if(now<zz)return;e.classList.add('got');sfx('pop');burst(e,'⭐✨');$('RN').textContent=HNUM(++n);n<=10&&say(CH[HNUM(n)]?.hun||'');if(n>=N)stop()};box.append(e);fs.push(f)};
+  let t0=performance.now();const tick=t=>{if(!$('R2')||end)return;const d=Math.min(.1,(t-t0)/1000);t0=t;
+    cl.forEach(c=>{c.x+=c.v*d;if(c.x<0)c.v=Math.abs(c.v);if(c.x>78)c.v=-Math.abs(c.v);c.e.style.left=c.x+'%'});
+    if((acc+=d)>=IV){acc=0;drop()}
+    for(let i=fs.length;i--;){const f=fs[i];f.y+=SP*d;f.x+=f.vx*d;if(f.x<0||f.x>88)f.vx*=-1,f.x=Math.max(0,Math.min(88,f.x));if(f.y>100){f.e.remove();fs.splice(i,1);continue}f.e.style.left=f.x+'%';f.e.style.top=f.y+'%'}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);const tm=setTimeout(stop,SEC*1000);
+  function stop(){if(end||!$('R2'))return;end=true;clearTimeout(tm);box.classList.remove('zz');sfx('win');addStar(Math.max(1,Math.ceil(n/5)));$('RN').textContent=n?HNUM(n):'';
+    if(n>=N&&lv+1<STLV.length){sayList(['다 잡았어!','멋져!']);return setTimeout(()=>$('R2')&&starCatch(lv+1),2600)}
+    n>=N?sayList(['다 잡았어!','최고야!']):n?sayList([...[...HNUM(n)].map(h=>CH[h]?.hun||h),'멋져!'],150):say('멋져!');
+    setTimeout(()=>$('R2')&&NEXT(),3600)}}
 // 가변 난이도 (2026-12-06): 놀이터 놀이는 노선 순서(쉬운 글자 먼저)로 6자 창을 씀. 처음엔 맨 앞(가장 쉬운 글자)
 //   연달아 3번 맞히면 창을 한 칸 어려운 쪽으로, 연달아 2번 틀리면 한 칸 쉬운 쪽으로. 보기(others)도 같은 창에서 골라 놀이 중에도 바로 바뀜. S.lv에 저장
 const ORDER=GROUPS.flatMap(g=>g.chars),LVW=6;let RUN=0;
@@ -1345,7 +1372,7 @@ function adapt(ok){if(!FREE)return;RUN=ok?Math.max(RUN,0)+1:Math.min(RUN,0)-1;
   else if(RUN<=-2){S.lv=Math.max((S.lv|0)-1,0);RUN=0;save()}}
 // 놀이터: 배운 글자로 아무 게임이나
 const svgIco=k=>`<span class="pic svgpic">${R2TH[k][4]}</span>`;
-const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
+const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[`<span class="pic svgpic">${STAR}</span>별 잡기`,c=>starCatch(0)],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
 function playground(){FREE=false;view(topPage('놀이터',`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}</div>`),'menu')}
 let LASTG=0;
 function playFree(i){SES=null;FREE=true;SEG=null;LASTG=i;RUN=0;run([()=>GAMES[i][1](shuffle(lvWin()).slice(0,4)),()=>finish(null)])}
