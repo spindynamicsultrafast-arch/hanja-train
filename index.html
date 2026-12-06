@@ -409,6 +409,12 @@ body:has(#app.study){overflow:hidden}
 /* 지도 친구 크기(지도 너비 대비): 실제 크기 순서대로 버스 > 비행기 > 돛단배 > 아이와 강아지 > 오토바이 > 고양이 > 토끼 > 새 > 나비·벌 > 반딧불이 */
 .cr-bus{--w:10cqw}.cr-飛行機{--w:8cqw}.cr-sailboat{--w:7.5cqw}.cr-puppy{--w:6.5cqw}.cr-scooter{--w:6cqw}.cr-白鳥{--w:5.5cqw}.cr-風船{--w:5.5cqw}.cr-fairy{--w:5cqw}.cr-seagull{--w:5cqw}
 .cr-cat{--w:4cqw}.cr-bunny{--w:4cqw}.cr-fish{--w:4.5cqw}.cr-crab{--w:4cqw}.cr-sparrow{--w:4cqw}.cr-rainbird{--w:4.5cqw}.cr-snail{--w:3.5cqw}.cr-butterfly{--w:3.5cqw}.cr-bee{--w:3.5cqw}.cr-firefly{--w:3cqw}
+/* E2 (2026-12-06): 선 긋기·기차에 싣기 그림이 칸에 비해 작던 것. #app>* 의 max-width가 .lines 폭을 이겨 칸이 389px로 넓고 그림은 69px였음 */
+#app .lines{max-width:820px}.study .lines .card{--ch:clamp(80px,15dvh,140px)}.study .lines .card img.pic{height:calc(var(--ch)*.86)}.study .lines .card.hj{font-size:calc(var(--ch)*.62)}
+.study .train .car{width:clamp(150px,17vw,200px);height:calc(var(--card-h)*1.35)}.study .train .car img.pic{width:auto;height:calc(var(--card-h)*.8)}
+.route-table summary{cursor:pointer;list-style:none;border-bottom:2px solid var(--line)}.route-table summary::-webkit-details-marker{display:none}
+.route-table summary h3{display:inline-block}.route-table summary h3::before{content:'▸ ';color:var(--accent,#e4572e)}.route-table details[open] summary h3::before{content:'▾ '}.route-table summary small{font-size:16px;font-weight:400}
+.book-line{width:100%}.book-line h3{margin:14px 0 8px;font-size:24px}.book-line h3 small{font-size:18px;font-weight:400;opacity:.7}
 </style>
 </head>
 <body>
@@ -1210,10 +1216,16 @@ const R2TH={  // 무지개 잡기 그림 테마: 이름, 제목, 터질 때 모�
   pumpkin:['호박 잡기','호박을 잡아요!','🎃✨',' pk',`<svg viewBox="0 0 100 100"><path d="M48 22c0-8 2-14 9-17l3 4c-5 3-6 7-6 13z" fill="#5b8c2a"/><ellipse cx="30" cy="60" rx="24" ry="34" fill="#f28c28"/><ellipse cx="70" cy="60" rx="24" ry="34" fill="#f28c28"/><ellipse cx="50" cy="60" rx="24" ry="36" fill="#ff9f1c"/><path d="M28 50l9-12 9 12zM54 50l9-12 9 12z" fill="#3b1f0b"/><path d="M26 66q24 22 48 0l-6 4-5-5-6 6-7-6-7 6-6-6-5 5z" fill="#3b1f0b"/></svg>`]};
 function rainbow2(lv=0,th='rainbow'){const [N,SEC,SZ,SP,ZZ]=R2LV[lv],[NAME,TITLE,BURST,CLS,mini]=R2TH[th];let n=0,end=false;
   view(bar(NAME)+`<div class="title">${TITLE}</div><div class="r2-lv"><b class="hj">${HNUM(lv+1)}</b> 단계 <span>${R2LV.map((_,i)=>i<=lv?'●':'○').join('')}</span></div><div class="r2-t" style="--s:${SEC}s"></div><div class="r2-n hj" id="RN"></div><div class="r2${CLS}" id="R2" style="--sz:${SZ}"></div>`);lv?sayList([CH[HNUM(lv+1)]?.hun||'','잡아!'],150):say('잡아!');
-  const box=$('R2'),rs=Array.from({length:N},()=>{const e=el('i','',mini),r={e,x:Math.random()*80,y:Math.random()*80,vx:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP,vy:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP};
+  const box=$('R2'),gc=Math.ceil(Math.sqrt(N*2)),gr=Math.ceil(N/gc),cells=shuffle([...Array(gc*gr).keys()]),rs=Array.from({length:N},(_,k)=>{const e=el('i','',mini),c=cells[k],r={e,x:(c%gc+.15+Math.random()*.4)/gc*85,y:(Math.floor(c/gc)+.15+Math.random()*.4)/gr*80,vx:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP,vy:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP};
     e.onpointerdown=()=>{if(end||e.classList.contains('got'))return;e.classList.add('got');sfx('pop');burst(e,BURST);$('RN').textContent=HNUM(++n);n<=10&&say(CH[HNUM(n)]?.hun||'');if(n>=N)stop()};box.append(e);return r});
   let t0=performance.now();const tick=t=>{if(!$('R2')||end)return;const d=(t-t0)/1000;t0=t;
-    const W=box.clientWidth||1,H=box.clientHeight||1;rs.forEach(r=>{if(ZZ&&Math.random()<d*.6)Math.random()<.5?r.vx*=-1:r.vy*=-1;const mx=100-r.e.offsetWidth/W*100,my=100-r.e.offsetHeight/H*100;r.x+=r.vx*d;r.y+=r.vy*d;if(r.x<0)r.vx=Math.abs(r.vx);if(r.x>mx)r.vx=-Math.abs(r.vx);if(r.y<0)r.vy=Math.abs(r.vy);if(r.y>my)r.vy=-Math.abs(r.vy);r.x=Math.max(0,Math.min(mx,r.x));r.y=Math.max(0,Math.min(my,r.y));r.e.style.left=r.x+'%';r.e.style.top=r.y+'%'});requestAnimationFrame(tick)};
+    const W=box.clientWidth||1,H=box.clientHeight||1;rs.forEach(r=>{if(ZZ&&Math.random()<d*.6)Math.random()<.5?r.vx*=-1:r.vy*=-1;const mx=100-r.e.offsetWidth/W*100,my=100-r.e.offsetHeight/H*100;r.x+=r.vx*d;r.y+=r.vy*d;if(r.x<0)r.vx=Math.abs(r.vx);if(r.x>mx)r.vx=-Math.abs(r.vx);if(r.y<0)r.vy=Math.abs(r.vy);if(r.y>my)r.vy=-Math.abs(r.vy);r.x=Math.max(0,Math.min(mx,r.x));r.y=Math.max(0,Math.min(my,r.y))});
+    // 서로 겹치면 덜 겹친 쪽(가로/세로)으로 밀어내고 그쪽 속도를 맞바꿈(같은 무게 공처럼). 잡힌 것은 빼고, 그림 상자의 85%를 몸으로 봄(무지개는 가로로 길어 원 대신 상자)
+    const L=rs.filter(r=>!r.e.classList.contains('got'));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],aw=a.e.offsetWidth,ah=a.e.offsetHeight,bw=b.e.offsetWidth,bh=b.e.offsetHeight;
+      const dx=(b.x/100*W+bw/2)-(a.x/100*W+aw/2),dy=(b.y/100*H+bh/2)-(a.y/100*H+ah/2),ox=(aw+bw)/2*.85-Math.abs(dx),oy=(ah+bh)/2*.85-Math.abs(dy);if(ox<=0||oy<=0)continue;
+      if(ox/W<oy/H){const sx=Math.sign(dx)||1,p=ox/2/W*100;a.x-=sx*p;b.x+=sx*p;if((b.vx-a.vx)*sx<0)[a.vx,b.vx]=[b.vx,a.vx]}
+      else{const sy=Math.sign(dy)||1,p=oy/2/H*100;a.y-=sy*p;b.y+=sy*p;if((b.vy-a.vy)*sy<0)[a.vy,b.vy]=[b.vy,a.vy]}}
+    rs.forEach(r=>{r.e.style.left=r.x+'%';r.e.style.top=r.y+'%'});requestAnimationFrame(tick)};
   requestAnimationFrame(tick);const tm=setTimeout(stop,SEC*1000);
   function stop(){if(end||!$('R2'))return;end=true;clearTimeout(tm);sfx('win');addStar(Math.max(1,Math.ceil(n/5)));$('RN').textContent=n?HNUM(n):'';
     if(n>=N&&lv+1<R2LV.length){sayList(['다 잡았어!','멋져!']);return setTimeout(()=>$('R2')&&rainbow2(lv+1,th),2600)}  // 다음 단계: 더 많이, 더 작게
@@ -1229,8 +1241,8 @@ function adapt(ok){if(!FREE)return;RUN=ok?Math.max(RUN,0)+1:Math.min(RUN,0)-1;
   else if(RUN<=-2){S.lv=Math.max((S.lv|0)-1,0);RUN=0;save()}}
 // 놀이터: 배운 글자로 아무 게임이나
 const svgIco=k=>`<span class="pic svgpic">${R2TH[k][4]}</span>`;
-const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)]];
-function playground(){FREE=false;view(topPage('놀이터',`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}<button class="soft game" onclick="FREE=true;detective()">${ico('find')}동음 탐정</button></div>`),'menu')}
+const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
+function playground(){FREE=false;view(topPage('놀이터',`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}</div>`),'menu')}
 let LASTG=0;
 function playFree(i){SES=null;FREE=true;LASTG=i;RUN=0;run([()=>GAMES[i][1](shuffle(lvWin()).slice(0,4)),()=>finish(null)])}
 // 기차 꾸미기 상점: 모은 별로 칸 색과 굴뚝 연기 바꾸기
@@ -1287,21 +1299,24 @@ function detective(){const set=pick(HOMO),items=shuffle(set.bins.flatMap((b,bi)=
     if(items[k].bi===i){busy=true;sfx('ok');document.querySelectorAll('.bin.hint').forEach(y=>y.classList.remove('hint'));const got=x.querySelector('.got');got.textContent+=(got.textContent?' · ':'')+items[k].w;say(`맞아! ${items[k].w}의 ${set.s}는 ${b[2]}`);k++;setTimeout(show,1800)}
     else{sfx('no');shakeEl(x);say('음, 다른 뜻일까?');$('b'+items[k].bi).classList.add('hint')}});
   function end(){sfx('win');$('W').textContent='🎉 소리는 같아도 글자는 달라요!';set.bins.forEach((b,i)=>$('b'+i).querySelector('.e').innerHTML=`<span class="hj">${b[0]}</span>`);
-    say('소리는 같아도 글자는 달라요!');$('end').innerHTML='<div class="row"><button onclick="detective()">한 번 더</button><button class="soft" onclick="goBack()">'+(FREE?'놀이터로':'기차역으로')+'</button></div>'}
+    say('소리는 같아도 글자는 달라요!');setTimeout(()=>$('W')&&NEXT(),3200)}
   show()}
 
-function book(){view(topPage('스티커북',`<div class="book">${GROUPS.map(g=>{const d=S.done.includes(g.i);
-  return `<div class="${d?(mastered(g)?'gold':''):'no'}"><b>${d?pic(firstEmoji(g)):'❔'}</b><span class="hj">${d?g.chars.join(''):''}</span><br>${g.name}</div>`}).join('')}</div><div class="sub">⭐ 금테두리 = 복습까지 완벽!</div>`),'menu')}
+function book(){const n=S.done.length,cell=g=>{const d=S.done.includes(g.i);
+    return `<div class="${d?(mastered(g)?'gold':''):'no'}"><b>${d?pic(firstEmoji(g)):'❔'}</b><span class="hj">${d?g.chars.join(''):''}</span><br>${g.name}</div>`};
+  // F1 (2026-12-06): 받은 게 없으면 흐린 "?" 46칸뿐이라 무슨 화면인지 몰랐음 → 모은 수·받는 법을 위에, 칸은 노선별로
+  view(topPage('스티커북',`<div class="title">${ico('star')} 스티커 ${n} / ${GROUPS.length}</div><div class="sub">${n?'역을 끝낼 때마다 스티커가 한 장씩 붙어요':'역을 하나 끝내면 여기에 첫 스티커가 붙어요!'}</div>${n?'':'<button class="big-btn" onclick="goHome()">여행 가기 ▶</button>'}
+  ${STAGES.map(([st,lab])=>{const gs=GROUPS.filter(g=>g.stage===st);return `<div class="book-line"><h3>${lab} <small>${gs.filter(g=>S.done.includes(g.i)).length} / ${gs.length}</small></h3><div class="book">${gs.map(cell).join('')}</div></div>`}).join('')}${n?'<div class="sub">⭐ 금테두리 = 복습까지 완벽!</div>':''}`),'menu')}
 
 // 노선표: ROUTE·RAW·COMBO·OPAQUE에서 바로 만든다. 교육 내용 목록은 문서에 따로 적지 않고 이 화면으로 본다
 function routeTable(){
   const at=c=>Math.max(...[...c[0]].map(h=>CH[h]?CH[h].g:Infinity)); // 조합 낱말은 마지막 글자를 배우는 역에서 열림
   const opens=GROUPS.map(()=>[]);COMBO.forEach(c=>opens[at(c)]?.push(c));
   const hi=w=>w.replace(/\[(.+?)\]/g,'<b>$1</b>'),done=g=>S.done.includes(g.i);
-  const nw=Object.values(CH).reduce((n,c)=>n+c.words.length,0),nc=opens.flat().length,nq=opens.flat().filter(c=>!OPAQUE.has(c[0])).length;
+  const nowSt=(GROUPS.find(g=>!S.done.includes(g.i))||GROUPS[0]).stage,nw=Object.values(CH).reduce((n,c)=>n+c.words.length,0),nc=opens.flat().length,nq=opens.flat().filter(c=>!OPAQUE.has(c[0])).length;
   const body=STAGES.map(([s,lab])=>{const gs=GROUPS.filter(g=>g.stage===s);
-    return `<h3>${lab} · ${gs.length}역 ${gs.reduce((n,g)=>n+g.chars.length,0)}자</h3><table><tr><th>역</th><th>글자 · 훈음 · 기본 낱말</th><th>이 역에서 열리는 조합 낱말</th></tr>${gs.map(g=>`<tr class="${done(g)?'done':''}"><td>${g.i+1}. ${g.name}${done(g)?' ✓':''}</td><td>${g.chars.map(h=>`<div><span class="hj">${h}</span> ${CH[h].hun} <small>${CH[h].words.map(hi).join(', ')}</small></div>`).join('')}</td><td>${opens[g.i].map(c=>`<span class="${OPAQUE.has(c[0])?'opq':''}"><span class="hj">${c[0]}</span> ${c[1]}</span>`).join(', ')||'-'}</td></tr>`).join('')}</table>`}).join('');
-  view(bar('노선표',['부모 화면','parentView()'])+`<div class="panel route-table">글자 ${Object.keys(CH).length}자 · ${GROUPS.length}역 · 기본 낱말 ${nw}개 · 조합 낱말 ${nc}개 (문제 ${nq} · <span class="opq">흐린 글씨 = 보여주기만 ${nc-nq}</span>)<br><small>✓ = 아이가 끝낸 역. 지금 게임에 든 내용을 데이터에서 바로 만든 표.</small>${body}</div>
+    return `<details${s===nowSt?' open':''}><summary><h3>${lab} · ${gs.length}역 ${gs.reduce((n,g)=>n+g.chars.length,0)}자 <small>끝낸 역 ${gs.filter(done).length}</small></h3></summary><table><tr><th>역</th><th>글자 · 훈음 · 기본 낱말</th><th>이 역에서 열리는 조합 낱말</th></tr>${gs.map(g=>`<tr class="${done(g)?'done':''}"><td>${g.i+1}. ${g.name}${done(g)?' ✓':''}</td><td>${g.chars.map(h=>`<div><span class="hj">${h}</span> ${CH[h].hun} <small>${CH[h].words.map(hi).join(', ')}</small></div>`).join('')}</td><td>${opens[g.i].map(c=>`<span class="${OPAQUE.has(c[0])?'opq':''}"><span class="hj">${c[0]}</span> ${c[1]}</span>`).join(', ')||'-'}</td></tr>`).join('')}</table></details>`}).join('');
+  view(bar('노선표',['부모 화면','parentView()'])+`<div class="panel route-table">글자 ${Object.keys(CH).length}자 · ${GROUPS.length}역 · 기본 낱말 ${nw}개 · 조합 낱말 ${nc}개 (문제 ${nq} · <span class="opq">흐린 글씨 = 보여주기만 ${nc-nq}</span>)<br><small>✓ = 아이가 끝낸 역. 지금 게임에 든 내용을 데이터에서 바로 만든 표. 노선 이름을 누르면 펼치고 접어요.</small>${body}</div>
   `,'menu')}
 
 function parentView(){FREE=false;const t=today();
