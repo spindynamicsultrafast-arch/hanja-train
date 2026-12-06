@@ -185,6 +185,8 @@ b.k{color:var(--accent)}
 .book div b{display:block;font-size:44px;font-weight:normal}
 .book div.no{opacity:.35}
 .book div.gold{box-shadow:0 0 0 4px #f4c430}
+.book .bk-rv b,.book .bk-fin b{position:relative;height:52px;display:flex;align-items:center;justify-content:center}.book .bk-rv img,.book .bk-fin img{height:52px;width:auto}.book .bk-rv{background:#fff6dc}.book .bk-fin{background:#ffe9b0;font-weight:700}.book .bk-rv .hj{font-size:16px;letter-spacing:.05em}
+.bk-stamp{position:absolute;right:6px;top:-4px;width:30px;height:30px;border-radius:50%;border:3px solid #d8342a;color:#d8342a;background:#fffbe9;font-size:20px;line-height:25px;font-style:normal;rotate:-14deg}
 .panel{width:100%;background:#fff;border-radius:22px;padding:16px 22px;font-size:22px;box-shadow:0 4px 0 var(--line);line-height:1.6}
 .panel table{width:100%;border-collapse:collapse}
 .panel td{padding:4px 6px;border-bottom:1px solid var(--soft)}
@@ -869,7 +871,7 @@ function goHome(stage){FREE=false;SEG=null;
   const sel=stops.find(x=>x.id===HOME_SEL),selDone=stopDone(sel),chs=sel.t==='f'?[]:sel.chars;
   const info=[];if(due)info.push(`복습 ${due}개`);if(newOk&&g.stage===HOME_STAGE)info.push(`새 역: ${g.name}`);if(!g)info.push('모든 역 도착!');else if(S.lastNew!==t&&!newOk)info.push('오늘은 복습날');
   const met=learned().slice(-7);
-  view(`<header class="home-head"><div class="home-brand">${ico('train')} 한자 기차여행</div><div class="home-tools"><span>${ico('station')} ${S.done.length}/${GROUPS.length} 역</span><span>${ico('star')} ${S.stars||0}</span><button class="soft icon" aria-label="배경음악 ${musicOn()?'끄기':'켜기'}" onclick="toggleMusic()">${musicOn()?'🎵':'🔇'}</button><button class="soft icon" aria-label="부모 화면" onclick="parentView()">⚙</button></div></header>
+  view(`<header class="home-head"><div class="home-brand">${ico('train')} 한자 기차여행</div><div class="home-tools"><span>${ico('station')} ${S.done.length}/${GROUPS.length} 역</span><span title="노선 클리어">${ico('trophy')} ${(S.cleared||[]).filter(st=>STAGES.some(a=>a[0]===st)).length}/${STAGES.length}</span><span>${ico('star')} ${S.stars||0}</span><button class="soft icon" aria-label="배경음악 ${musicOn()?'끄기':'켜기'}" onclick="toggleMusic()">${musicOn()?'🎵':'🔇'}</button><button class="soft icon" aria-label="부모 화면" onclick="parentView()">⚙</button></div></header>
   <main class="home-main"><section class="home-lead"><p><span class="five">하루 5분</span> ${sel===nx?'다음 역은':'고른 역은'}</p><h1>${stopLabel(sel)}</h1><div class="rac-talk"><img src="img/ui_rac1.webp" alt=""><p class="ribbon">${sel.t==='f'?'노선 한자를 모두 모아요':`${selDone||sel.t==='r'?'다시 ':'오늘은 '}${chs.map(h=>`<span class="hj">${h}</span>`).join(' ')}${selDone||sel.t==='r'?' 만나러 가요':'를 만나요'}`}</p></div><p class="home-hint">역을 누르면 기차가 가요 · 지도를 옆으로 밀어요</p><p>${info.join(' · ')||(newOk?'':'오늘 할 일 끝! 연습은 언제든 좋아요')}</p>${g&&!newOk?'<button class="soft" onclick="startSession(true)">새 역 하나 더 ＋</button>':''}</section>
   <section class="map-shell" aria-label="기차 노선도"><div class="line-tabs" role="group" aria-label="노선 선택">${STAGES.map(([st,lab])=>`<button aria-pressed="${st===HOME_STAGE}" onclick="goHome('${st}')">${lab}</button>`).join('')}</div><div class="mx-map" id="MXMAP" aria-label="역 지도"><div class="mx-scroll" id="MXS"><div class="mx-world" id="MXW"></div></div><button class="mx-arr l" id="MXL" aria-label="지도 왼쪽으로">‹</button><button class="mx-arr r" id="MXR" aria-label="지도 오른쪽으로">›</button></div></section></main>
   <footer class="home-foot"><div class="met-chars"><small>내가 만난 한자</small>${met.length?met.map(h=>`<span class="hj">${h}</span>`).join(''):'<small>첫 여행을 떠나 볼까요?</small>'}</div>${tabs('여행')}</footer>`,'home');
@@ -1440,7 +1442,11 @@ function book(){const n=S.done.length,cell=g=>{const d=S.done.includes(g.i);
     return `<div class="${d?(mastered(g)?'gold':''):'no'}"><b>${d?pic(firstEmoji(g)):'❔'}</b><span class="hj">${d?g.chars.join(''):''}</span><br>${g.name}</div>`};
   // F1 (2026-12-06): 받은 게 없으면 흐린 "?" 46칸뿐이라 무슨 화면인지 몰랐음 → 모은 수·받는 법을 위에, 칸은 노선별로
   view(topPage('스티커북',`<div class="title">${ico('star')} 스티커 ${n} / ${GROUPS.length}</div><div class="sub">${n?'역을 끝낼 때마다 스티커가 한 장씩 붙어요':'역을 하나 끝내면 여기에 첫 스티커가 붙어요!'}</div>${n?'':'<button class="big-btn" onclick="goHome()">여행 가기 ▶</button>'}
-  ${STAGES.map(([st,lab])=>{const gs=GROUPS.filter(g=>g.stage===st);return `<div class="book-line"><h3>${lab} <small>${gs.filter(g=>S.done.includes(g.i)).length} / ${gs.length}</small></h3><div class="book">${gs.map(cell).join('')}</div></div>`}).join('')}${n?'<div class="sub">⭐ 금테두리 = 복습까지 완벽!</div>':''}`),'menu')}
+  ${STAGES.map(([st,lab])=>{const gs=GROUPS.filter(g=>g.stage===st),stops=STOPS[st],rv=stops.filter(x=>x.t==='r'),cl=(S.cleared||[]).includes(st);
+    // 5-2 (2026-12-06): 지도와 같은 순서로 학습 역 스티커 사이에 복습 역 도장(칠판 교실), 끝에 노선 트로피
+    const sp=x=>x.t==='g'?cell(x.g):x.t==='r'?(d=>`<div class="bk-rv ${d?'':'no'}"><b><img src="img/ui_review.webp" alt="">${d?'<i class="bk-stamp">✿</i>':''}</b>${d?`<span class="hj">${x.chars.join('')}</span><br>`:''}복습 역</div>`)(stopDone(x))
+      :`<div class="bk-fin ${cl?'':'no'}"><b>${cl?`<img src="img/ui_trophy.webp" alt="">`:'❔'}</b>${lab} 클리어</div>`;
+    return `<div class="book-line"><h3>${lab} <small>역 ${gs.filter(g=>S.done.includes(g.i)).length}/${gs.length} · 복습 ${rv.filter(stopDone).length}/${rv.length}${cl?' · 🏆':''}</small></h3><div class="book">${stops.map(sp).join('')}</div></div>`}).join('')}${n?'<div class="sub">⭐ 금테두리 = 복습까지 완벽!</div>':''}`),'menu')}
 
 // 노선표: STOPS(역·복습 역·종점)와 숨은 말 찾기 낱말(HQ·HW)에서 바로 만든다. 교육 내용 목록은 문서에 따로 적지 않고 이 화면으로 본다
 // 2026-12-06 개편: 예전 RAW 기본 낱말·COMBO 조합 낱말 대신 실제로 내는 숨은 말 낱말. 아이가 본 낱말은 굵게
