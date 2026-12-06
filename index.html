@@ -433,7 +433,10 @@ body:has(#app.study){overflow:hidden}
 .mx-scroll{position:absolute;inset:0;z-index:3;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab}.mx-scroll::-webkit-scrollbar{display:none}
 .mx-world{position:relative;height:100%}.mx-world>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mx-arr{position:absolute;top:50%;z-index:5;translate:0 -50%;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;font-size:40px;line-height:1;background:#fffdf7e6;border:2px solid #e6d6b8;box-shadow:0 4px 0 #0001;color:var(--ink)}.mx-arr.l{left:8px}.mx-arr.r{right:8px}.mx-arr[hidden]{display:none}
-.mx-stn.k-r .mx-hs{width:6.5cqw}.mx-rv{position:absolute;left:50%;top:22%;translate:-50% 0;font-size:2.6cqw;font-weight:400}
+/* 복습 역 (2026-12-06): 종 달린 칠판 교실(img/ui_review.webp, 정면). 칠판에 앞 역들 한자를 한 줄씩 분필로, 끝내면 꽃 도장 */
+.mx-cb{position:absolute;left:21.7%;top:47.7%;width:56.4%;height:32.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15cqw;color:#f6f2e2;text-shadow:0 0 .25cqw #fff8;font-size:1.45cqw;line-height:1;letter-spacing:.12em;white-space:nowrap;font-weight:400}.mx-cb.r3{font-size:1.05cqw;gap:.05cqw}.mx-cb i{font-style:normal}
+.mx-stn.k-r.done .mx-ok{display:none}.mx-stamp{position:absolute;right:-1.6cqw;top:-1.4cqw;width:4cqw;height:4cqw;border-radius:50%;border:.28cqw solid #d8342a;color:#d8342a;font-size:2.6cqw;line-height:3.45cqw;text-align:center;rotate:-14deg;background:#fffbe9;display:none}.mx-stn.done .mx-stamp{display:block;animation:mxstamp .45s ease-out}
+@keyframes mxstamp{0%{scale:2.2;opacity:0}70%{scale:.9;opacity:1}}
 .mx-stn.k-f .mx-hs{width:12cqw}.mx-tro{position:absolute;right:-1.5cqw;top:-2.5cqw;width:5cqw!important;filter:none!important}.mx-stn.k-f .mx-nm{background:#ffe08a}
 .mx-pop-sub{font-size:clamp(18px,2.2cqw,26px);color:#b54b2d}.mx-pop .big-btn[disabled]{opacity:.55;filter:grayscale(.5)}
 .intro{position:fixed;inset:0;z-index:100;background:#bfe3f2;transition:opacity .5s}.intro.out{opacity:0;pointer-events:none}
@@ -890,9 +893,9 @@ function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)ret
   const dk=th?th[1].split(' '):MX_DECO.map(a=>a[0]);
   for(let i=0;i<n-1;i++){const a=dk[i%dk.length],x=mxX(i)+MX_STEP/2+(i%3-1)*1.5,up=i%4<2,y=up?22+(i%3)*3:93-(i%2)*3,w=(/lamp|tower|mailbox/.test(a)?3.6:6)*(up?.85:1);
     W.insertAdjacentHTML('beforeend',`<img class="mx-deco${/tree|pine|bush|palm|blossom/.test(a)?'':' still'}" src="${th?'img/ui_map_'+a:'ieum/art/'+a}.webp" alt="" style="left:${x}cqw;top:${y}%;width:${w}cqw">`)}
-  stops.forEach((x,i)=>{const done=stopDone(x),cx=mxX(i),cy=mxY(cx),img=x.t==='r'?'img/ui_sign.webp':x.t==='f'?'img/ui_station.webp':th?`img/ui_st${th[2][x.g.i%th[2].length]}.webp`:'ieum/art/house.webp';
+  stops.forEach((x,i)=>{const done=stopDone(x),cx=mxX(i),cy=mxY(cx),img=x.t==='r'?'img/ui_review.webp':x.t==='f'?'img/ui_station.webp':th?`img/ui_st${th[2][x.g.i%th[2].length]}.webp`:'ieum/art/house.webp';
     const b=el('button',`route-stop mx-stn k-${x.t} ${done?'done':'todo'} ${x.t==='g'&&done&&mastered(x.g)?'gold':''} ${x.id===HOME_SEL?'sel':''}`,
-      `<span class="mx-hs"><img src="${img}" alt="">${x.t==='r'?'<b class="mx-rv">🔁</b>':x.t==='f'?`<img class="mx-tro" src="img/ui_trophy.webp" alt="">`:''}<span class="mx-ok">✓</span></span><span class="mx-nm">${x.t==='f'?'종점':x.name}</span>`);
+      `<span class="mx-hs"><img src="${img}" alt="">${x.t==='r'?`<span class="mx-cb hj${x.gs.length>2?' r3':''}">${x.gs.map(g=>`<i>${g.chars.join('')}</i>`).join('')}</span><span class="mx-stamp">✿</span>`:x.t==='f'?`<img class="mx-tro" src="img/ui_trophy.webp" alt="">`:''}<span class="mx-ok">✓</span></span><span class="mx-nm">${x.t==='f'?'종점':x.name}</span>`);
     b.style.left=cx+'cqw';b.style.top=cy+'%';b.setAttribute('aria-label',`${stopLabel(x)}${done?', 완료':''}`);b.onclick=()=>{if(MX_DRAG)return;sfx('tap');HOME_SEL=x.id;goHome()};W.append(b)});
   mxLife(M,st);
   for(let k=0;k<2;k++)W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC${k}"><img src="ieum/art/${k?'box':'eng'}.webp" alt=""></div>`);
