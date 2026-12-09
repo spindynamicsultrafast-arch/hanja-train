@@ -91,13 +91,28 @@ button.icon{padding:8px 14px;font-size:24px}
 /* 무지개 잡기 */
 .r2{position:relative;width:100%;height:56dvh;border-radius:24px;overflow:hidden;background:linear-gradient(#bfe6ff,#eaf7ff);touch-action:none;user-select:none;-webkit-user-select:none}
 .r2 i{position:absolute;width:var(--sz);-webkit-tap-highlight-color:transparent;aspect-ratio:2/1;cursor:pointer;transition:scale .3s,opacity .3s}.r2 i.got{scale:1.6;opacity:0;pointer-events:none}
-.r2.pk{background:linear-gradient(#2b1748,#4a2a6e 70%,#6b3f2a)}.r2.pk i{aspect-ratio:1;width:max(48px,calc(var(--sz)*.75))}
+.r2.pk{background:radial-gradient(circle at 86% 13%,#fff6c4 0 34px,#fff6c440 37px,transparent 60px),radial-gradient(ellipse 60% 14% at 25% 102%,#120a2a 98%,transparent),radial-gradient(ellipse 55% 11% at 80% 102%,#1a0f36 98%,transparent),linear-gradient(#0a1038,#16246a 70%,#24205a)}
+.r2.pk::before,.r2.pk::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;animation:pktw 1.8s ease-in-out infinite alternate;
+  background-image:radial-gradient(2.5px 2.5px at 8% 12%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 22% 34%,#fff 50%,#0000 60%),radial-gradient(3px 3px at 37% 8%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 51% 27%,#fff 50%,#0000 60%),radial-gradient(2.5px 2.5px at 66% 46%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 74% 6%,#fff 50%,#0000 60%),radial-gradient(3px 3px at 93% 38%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 14% 58%,#fff 50%,#0000 60%),radial-gradient(2.5px 2.5px at 45% 62%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 84% 70%,#fff 50%,#0000 60%)}
+.r2.pk::after{animation-duration:2.6s;animation-delay:-1.3s;background-image:radial-gradient(2px 2px at 4% 40%,#ffe9a8 50%,#0000 60%),radial-gradient(3px 3px at 18% 6%,#ffe9a8 50%,#0000 60%),radial-gradient(2px 2px at 30% 52%,#fff 50%,#0000 60%),radial-gradient(2.5px 2.5px at 43% 22%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 58% 10%,#ffe9a8 50%,#0000 60%),radial-gradient(3px 3px at 61% 66%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 78% 28%,#fff 50%,#0000 60%),radial-gradient(2.5px 2.5px at 97% 8%,#ffe9a8 50%,#0000 60%),radial-gradient(2px 2px at 90% 56%,#fff 50%,#0000 60%),radial-gradient(2px 2px at 28% 74%,#fff 50%,#0000 60%)}
+body:has(.r2.pk){background:linear-gradient(#070b2a,#15123a);color:#f3eaff}body:has(.r2.pk) .r2-lv b{color:#ff9f1c}body:has(.r2.pk) .r2-n{color:#ffd23f}body:has(.r2.pk) .pk-key .bad{color:#b8c4ff}  /* 호박 잡기는 화면 전체를 밤으로 */
+@keyframes pktw{from{opacity:.15}to{opacity:1}}
+.r2.pk i{aspect-ratio:1;z-index:1;width:max(48px,calc(var(--sz)*.75))}
+.pk-pt{position:fixed;z-index:50;translate:-50% -50%;font-size:46px;font-weight:900;color:#ffd23f;text-shadow:0 3px 0 #0009;pointer-events:none;animation:pkpt 1s ease-out forwards}.pk-pt.bad{color:#b8c4ff}
+@keyframes pkpt{to{translate:-50% -160%;opacity:0}}
+.pk-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:-4px 0 8px;font-size:24px;font-weight:800}.pk-key span{display:flex;align-items:center;gap:2px}.pk-key svg{width:34px;height:34px}.pk-key .bad{color:#6a5acd}
 .r2 svg{width:100%;height:100%;pointer-events:none}#app>.r2-t{width:90%;height:10px;border-radius:5px;background:#ffca3a;margin:0 0 10px;animation:r2t var(--s) linear forwards}
 @keyframes r2t{to{width:0}}.r2-lv{font-size:26px;font-weight:700;margin:-6px 0 6px}.r2-lv b{font-size:40px;color:#e4572e}.r2-lv span{color:#ffb703;letter-spacing:2px;margin-left:6px}
 .r2.st{background:linear-gradient(#131f4a,#2d3f8f 75%,#4d5fae)}.r2.st i{aspect-ratio:1;z-index:1}.r2.st i.st-h{z-index:0;pointer-events:none}.r2.st i.st-h path{pointer-events:auto}  /* 별이 하트 위, 하트는 빨간 모양만 눌림(모서리 눌러 억울한 벌칙 없게) */
 .st-c{position:absolute;top:0;font-size:clamp(70px,14vw,130px);line-height:1;pointer-events:none;z-index:1}
 .r2.st.zz::after{content:'💤';position:absolute;inset:0;display:grid;place-items:center;font-size:110px;background:#0005;pointer-events:none;z-index:2}
 .r2-n{font-size:72px;min-height:1.2em;text-align:center}
+/* 눈사람 만들기: 왼쪽에 눈사람(목표 크기는 흐린 그림자), 오른쪽에 눈송이·빗방울이 떨어짐 */
+.r2.sn{background:linear-gradient(#a9d3f5,#e8f4ff 85%)}.r2.sn::after{content:'';position:absolute;left:-5%;right:-5%;bottom:0;height:9%;background:#fff;border-radius:50% 50% 0 0/40% 40% 0 0}
+.r2.sn i{aspect-ratio:1;z-index:2}.r2.sn i.sn-r{z-index:1;pointer-events:none}.r2.sn i.sn-r path{pointer-events:auto}  /* 빗방울은 물방울 모양만 눌림 */
+.sn-man{position:absolute;left:3%;bottom:4%;height:90%;aspect-ratio:100/160;transform-origin:50% 100%;z-index:1;pointer-events:none;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
+.sn-man.sn-g{opacity:.22;filter:grayscale(1);z-index:0}.sn-man.melt{animation:snmelt .5s}.sn-man.yay{animation:snyay .6s 3}
+@keyframes snmelt{30%{filter:hue-rotate(160deg) saturate(3);translate:0 3%}}@keyframes snyay{50%{translate:0 -6%}}
 /* 한자 낚시 */
 .fishing{position:relative;width:100%;height:56dvh;border-radius:24px;overflow:hidden;container-type:size;background:linear-gradient(#bfe9ff 0 20%,#5cbcec 20%,#1f78b8)}
 .fs-boat{position:absolute;top:1%;left:50%;width:24cqh;translate:-50% 0;z-index:2;transition:left .25s}
@@ -1325,13 +1340,28 @@ const HNUM=n=>{const D=[...'一二三四五六七八九'],t=n/10|0,u=n%10;return
 const R2LV=[  // [개수, 초, 크기, 빠르기 배수, 방향 바꾸기]
   [10,15,'clamp(76px,15%,170px)',1,0],[15,17,'clamp(70px,13%,150px)',1.3,0],[20,20,'clamp(64px,11%,130px)',1.6,0],[20,18,'clamp(60px,10%,120px)',2,0],
   [25,22,'clamp(56px,9%,110px)',2.3,0],[25,20,'clamp(52px,8%,100px)',2.6,1],[30,24,'clamp(48px,7%,90px)',3,1],[40,30,'clamp(48px,6%,80px)',3.5,1]];
+// 호박 잡기 (2026-12-07 할로윈): 남색 밤하늘에 별이 반짝. 캐릭터마다 점수(한자로 뜸): 호박 1, 뱀파이어 2, 해골 3, 마녀 4, 유령 -1, 박쥐 -2
+//   빼기 캐릭터는 단계마다 15% → 36%로 늘어남. 점수는 0 아래로 안 내려감. 더하기 캐릭터를 다 잡으면 다음 단계
+const PKK=[  // [그림, 점수, 나올 무게(더하기끼리 / 빼기끼리)]
+  [`<svg viewBox="0 0 100 100"><path d="M48 22c0-8 2-14 9-17l3 4c-5 3-6 7-6 13z" fill="#5b8c2a"/><ellipse cx="30" cy="60" rx="24" ry="34" fill="#f28c28"/><ellipse cx="70" cy="60" rx="24" ry="34" fill="#f28c28"/><ellipse cx="50" cy="60" rx="24" ry="36" fill="#ff9f1c"/><path d="M28 50l9-12 9 12zM54 50l9-12 9 12z" fill="#3b1f0b"/><path d="M26 66q24 22 48 0l-6 4-5-5-6 6-7-6-7 6-6-6-5 5z" fill="#3b1f0b"/></svg>`,1,50],
+  ['<svg viewBox="0 0 100 100"><path d="M14 97l12-25 24 15 24-15 12 25z" fill="#9b111e"/><path d="M34 97l16-10 16 10z" fill="#1a1a2e"/><circle cx="50" cy="52" r="27" fill="#ece4f4"/><path d="M22 52q0-30 28-30t28 30q-8-12-17-9l-11 13-11-13q-9-3-17 9z" fill="#1a1a2e"/><circle cx="40" cy="55" r="4" fill="#c1121f"/><circle cx="60" cy="55" r="4" fill="#c1121f"/><path d="M39 67q11 7 22 0" stroke="#5a0a14" stroke-width="3" fill="none"/><path d="M43 69l2 8 3-7zM52 70l3 7 2-8z" fill="#fff"/></svg>',2,30],
+  ['<svg viewBox="0 0 100 100"><path d="M50 10c-23 0-37 16-37 35 0 12 6 20 15 25v16h44V70c9-5 15-13 15-25 0-19-14-35-37-35z" fill="#f7f5ea" stroke="#c9c6b4" stroke-width="3"/><ellipse cx="36" cy="47" rx="9" ry="10" fill="#222"/><ellipse cx="64" cy="47" rx="9" ry="10" fill="#222"/><path d="M50 57l-5 10h10z" fill="#222"/><path d="M40 75v10M50 75v10M60 75v10" stroke="#8a877a" stroke-width="3"/></svg>',3,14],
+  ['<svg viewBox="0 0 100 100"><circle cx="50" cy="64" r="24" fill="#8fd16a"/><path d="M50 63l7 9h-7z" fill="#5f9e3c"/><circle cx="41" cy="61" r="3.5" fill="#222"/><circle cx="60" cy="61" r="3.5" fill="#222"/><path d="M39 76q11 8 22 0" stroke="#222" stroke-width="3" fill="none"/><path d="M26 44Q44 30 54 3q2 24 20 41z" fill="#3d2470"/><ellipse cx="50" cy="45" rx="41" ry="8" fill="#2d1b4e"/><path d="M31 37h38l3 5H28z" fill="#ff9f1c"/></svg>',4,8],
+  ['<svg viewBox="0 0 100 100"><path d="M20 90V46a30 30 0 0 1 60 0v44l-10-8-10 8-10-8-10 8-10-8z" fill="#f4f1ff" stroke="#b9b3e0" stroke-width="3"/><ellipse cx="40" cy="46" rx="5" ry="7" fill="#2a2440"/><ellipse cx="60" cy="46" rx="5" ry="7" fill="#2a2440"/><ellipse cx="50" cy="63" rx="6" ry="8" fill="#2a2440"/></svg>',-1,60],
+  ['<svg viewBox="0 0 100 100"><path d="M50 38c-6 0-8 4-9 8-7-10-20-14-36-6 9 4 11 12 9 21 6-4 13-4 17 2 2-6 8-8 11-4 2 7 5 12 8 12s6-5 8-12c3-4 9-2 11 4 4-6 11-6 17-2-2-9 0-17 9-21-16-8-29-4-36 6-1-4-3-8-9-8z" fill="#3a2350" stroke="#6b4a8c" stroke-width="2"/><path d="M42 41l-3-11 8 7zM58 41l3-11-8 7z" fill="#3a2350"/><circle cx="45" cy="48" r="3" fill="#ffd23f"/><circle cx="55" cy="48" r="3" fill="#ffd23f"/></svg>',-2,40]];
+const pkKind=lv=>{const L=PKK.filter(k=>Math.random()<.15+lv*.03?k[1]<0:k[1]>0);let r=Math.random()*L.reduce((a,k)=>a+k[2],0);return L.find(k=>(r-=k[2])<0)||L[0]};
+const pkNum=p=>(p<0?'−':'+')+HNUM(Math.abs(p));
 const R2TH={  // 무지개 잡기 그림 테마: 이름, 제목, 터질 때 모양, 판 class, 작은 그림
   rainbow:['무지개 잡기','무지개를 잡아요!','🌈✨','',`<svg viewBox="0 0 100 50">${['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'].map((c,i)=>`<path d="M${8+i*8} 48A${42-i*8} ${42-i*8} 0 0 1 ${92-i*8} 48" fill="none" stroke="${c}" stroke-width="8"/>`).join('')}</svg>`],
-  pumpkin:['호박 잡기','호박을 잡아요!','🎃✨',' pk',`<svg viewBox="0 0 100 100"><path d="M48 22c0-8 2-14 9-17l3 4c-5 3-6 7-6 13z" fill="#5b8c2a"/><ellipse cx="30" cy="60" rx="24" ry="34" fill="#f28c28"/><ellipse cx="70" cy="60" rx="24" ry="34" fill="#f28c28"/><ellipse cx="50" cy="60" rx="24" ry="36" fill="#ff9f1c"/><path d="M28 50l9-12 9 12zM54 50l9-12 9 12z" fill="#3b1f0b"/><path d="M26 66q24 22 48 0l-6 4-5-5-6 6-7-6-7 6-6-6-5 5z" fill="#3b1f0b"/></svg>`]};
-function rainbow2(lv=0,th='rainbow'){const [N,SEC,SZ,SP,ZZ]=R2LV[lv],[NAME,TITLE,BURST,CLS,mini]=R2TH[th];let n=0,end=false;
-  view(bar(NAME)+`<div class="title">${TITLE}</div><div class="r2-lv"><b class="hj">${HNUM(lv+1)}</b> 단계 <span>${R2LV.map((_,i)=>i<=lv?'●':'○').join('')}</span></div><div class="r2-t" style="--s:${SEC}s"></div><div class="r2-n hj" id="RN"></div><div class="r2${CLS}" id="R2" style="--sz:${SZ}"></div>`);lv?sayList([CH[HNUM(lv+1)]?.hun||'','잡아!'],150):say('잡아!');
-  const box=$('R2'),gc=Math.ceil(Math.sqrt(N*2)),gr=Math.ceil(N/gc),cells=shuffle([...Array(gc*gr).keys()]),rs=Array.from({length:N},(_,k)=>{const e=el('i','',mini),c=cells[k],r={e,x:(c%gc+.15+Math.random()*.4)/gc*85,y:(Math.floor(c/gc)+.15+Math.random()*.4)/gr*80,vx:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP,vy:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP};
-    e.onpointerdown=()=>{if(end||e.classList.contains('got'))return;e.classList.add('got');sfx('pop');burst(e,BURST);$('RN').textContent=HNUM(++n);n<=10&&say(CH[HNUM(n)]?.hun||'');if(n>=N)stop()};box.append(e);return r});
+  pumpkin:['호박 잡기','호박을 잡아요!','🎃✨',' pk',PKK[0][0],PKK]};
+function rainbow2(lv=0,th='rainbow'){const [N,SEC,SZ,SP,ZZ]=R2LV[lv],[NAME,TITLE,BURST,CLS,mini,KD]=R2TH[th];let n=0,end=false,left=0;  // n: 잡은 수(호박 잡기는 점수), left: 남은 더하기 캐릭터
+  view(bar(NAME)+`<div class="title">${TITLE}</div><div class="r2-lv"><b class="hj">${HNUM(lv+1)}</b> 단계 <span>${R2LV.map((_,i)=>i<=lv?'●':'○').join('')}</span></div>${KD?`<div class="pk-key hj">${KD.map(k=>`<span class="${k[1]<0?'bad':''}">${k[0]}${pkNum(k[1])}</span>`).join('')}</div>`:''}<div class="r2-t" style="--s:${SEC}s"></div><div class="r2-n hj" id="RN"></div><div class="r2${CLS}" id="R2" style="--sz:${SZ}"></div>`);lv?sayList([CH[HNUM(lv+1)]?.hun||'','잡아!'],150):say('잡아!');
+  const box=$('R2'),gc=Math.ceil(Math.sqrt(N*2)),gr=Math.ceil(N/gc),cells=shuffle([...Array(gc*gr).keys()]),rs=Array.from({length:N},(_,k)=>{const kd=KD?(k?pkKind(lv):KD[0]):null,pt=kd?kd[1]:1,e=el('i','',kd?kd[0]:mini),c=cells[k],r={e,x:(c%gc+.15+Math.random()*.4)/gc*85,y:(Math.floor(c/gc)+.15+Math.random()*.4)/gr*80,vx:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP,vy:(Math.random()<.5?-1:1)*(6+Math.random()*8)*SP};
+    if(pt>0)left++;
+    e.onpointerdown=()=>{if(end||e.classList.contains('got'))return;e.classList.add('got');n=Math.max(0,n+pt);
+      if(pt<0){sfx('bonk');shakeEl(box);burst(e,'💨')}else{sfx('pop');burst(e,BURST);left--;n<=10&&say(CH[HNUM(n)]?.hun||'')}
+      if(KD){const r=e.getBoundingClientRect(),p=el('b','pk-pt hj'+(pt<0?' bad':''),pkNum(pt));p.style.left=r.left+r.width/2+'px';p.style.top=r.top+r.height/2+'px';document.body.append(p);setTimeout(()=>p.remove(),1000)}
+      $('RN').textContent=HNUM(n)||(KD?'零':'');if(!left)stop()};box.append(e);return r});
   let t0=performance.now();const tick=t=>{if(!$('R2')||end)return;const d=(t-t0)/1000;t0=t;
     const W=box.clientWidth||1,H=box.clientHeight||1;rs.forEach(r=>{if(ZZ&&Math.random()<d*.6)Math.random()<.5?r.vx*=-1:r.vy*=-1;const mx=100-r.e.offsetWidth/W*100,my=100-r.e.offsetHeight/H*100;r.x+=r.vx*d;r.y+=r.vy*d;if(r.x<0)r.vx=Math.abs(r.vx);if(r.x>mx)r.vx=-Math.abs(r.vx);if(r.y<0)r.vy=Math.abs(r.vy);if(r.y>my)r.vy=-Math.abs(r.vy);r.x=Math.max(0,Math.min(mx,r.x));r.y=Math.max(0,Math.min(my,r.y))});
     // 서로 겹치면 덜 겹친 쪽(가로/세로)으로 밀어내고 그쪽 속도를 맞바꿈(같은 무게 공처럼). 잡힌 것은 빼고, 그림 상자의 85%를 몸으로 봄(무지개는 가로로 길어 원 대신 상자)
@@ -1342,8 +1372,8 @@ function rainbow2(lv=0,th='rainbow'){const [N,SEC,SZ,SP,ZZ]=R2LV[lv],[NAME,TITLE
     rs.forEach(r=>{r.e.style.left=r.x+'%';r.e.style.top=r.y+'%'});requestAnimationFrame(tick)};
   requestAnimationFrame(tick);const tm=setTimeout(stop,SEC*1000);
   function stop(){if(end||!$('R2'))return;end=true;clearTimeout(tm);sfx('win');addStar(Math.max(1,Math.ceil(n/5)));$('RN').textContent=n?HNUM(n):'';
-    if(n>=N&&lv+1<R2LV.length){sayList(['다 잡았어!','멋져!']);return setTimeout(()=>$('R2')&&rainbow2(lv+1,th),2600)}  // 다음 단계: 더 많이, 더 작게
-    n>=N?sayList(['다 잡았어!','최고야!']):n?sayList([...[...HNUM(n)].map(h=>CH[h]?.hun||h),'멋져!'],150):say('멋져!');  // 二十三 -> "두 이", "열 십", "석 삼", "멋져"
+    if(!left&&lv+1<R2LV.length){sayList(['다 잡았어!','멋져!']);return setTimeout(()=>$('R2')&&rainbow2(lv+1,th),2600)}  // 다음 단계: 더 많이, 더 작게
+    !left?sayList(['다 잡았어!','최고야!']):n?sayList([...[...HNUM(n)].map(h=>CH[h]?.hun||h),'멋져!'],150):say('멋져!');  // 二十三 -> "두 이", "열 십", "석 삼", "멋져"
     setTimeout(()=>$('R2')&&NEXT(),3600)}}
 // 별 잡기 (2026-12-06): 밤하늘 구름에서 별과 하트가 떨어짐. 별을 톡 누르면 잡고(수는 한자로), 하트를 누르면 1.5초 동안 💤 — 별이 안 잡힘. 잡은 수는 안 깎음
 //   단계마다 더 빨리·더 많이·더 작게(110 → 48px), 구름 2 → 5개, 하트 비율 15% → 45%, 4단계부터 옆으로 흔들리며 떨어짐. 별·하트는 SVG(이모지는 기기마다 기울기·모양이 다름)
@@ -1369,6 +1399,30 @@ function starCatch(lv=0){const [N,SEC,SZ,SP,HR,IV,WX]=STLV[lv];let n=0,end=false
     if(n>=N&&lv+1<STLV.length){sayList(['다 잡았어!','멋져!']);return setTimeout(()=>$('R2')&&starCatch(lv+1),2600)}
     n>=N?sayList(['다 잡았어!','최고야!']):n?sayList([...[...HNUM(n)].map(h=>CH[h]?.hun||h),'멋져!'],150):say('멋져!');
     setTimeout(()=>$('R2')&&NEXT(),3600)}}
+// 눈사람 만들기 (2026-12-09): 눈송이·빗방울이 섞여 떨어짐. 눈송이를 누르면 왼쪽 눈사람이 커지고, 빗방울을 누르면 작아짐
+//   제한 시간 안에 목표 크기(흐린 그림자)까지 키우면 다음 단계. 단계마다 목표↑, 더 빨리·작게, 비↑, 4단계부터 흔들림, 5단계부터 빗방울 하나에 2칸 줄어듦
+//   ponytail: 난이도는 계산으로 맞춤(목표 = 나오는 눈송이의 54% → 70%, 1단계부터 예전 5~6단계 빠르기, 단계마다 가파르게). 2026-12-09 사용자 "쉬움, 30개 이상, 더 가파르게"로 올림. 아이가 해 보고 조정
+const SNLV=[  // [목표, 초, 그림 크기, 떨어지는 빠르기(높이%/초), 비 비율, 간격(초), 옆 흔들림, 빗방울 하나에 줄어듦]
+  [30,30,'clamp(56px,8vw,70px)',37,.35,.35,6,2],[36,30,'clamp(50px,6.5vw,58px)',45,.4,.3,10,2],[42,32,'48px',53,.45,.27,13,3],
+  [46,32,'48px',61,.5,.24,16,3],[52,34,'48px',69,.53,.21,19,4],[56,34,'48px',77,.55,.19,22,4]];
+const SNOWMAN='<svg viewBox="0 0 100 160"><path d="M20 104L5 86M80 104l15-18" stroke="#7a4a24" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="114" r="34" fill="#fff" stroke="#c6def3" stroke-width="3"/><circle cx="50" cy="100" r="3.5" fill="#2b2d42"/><circle cx="50" cy="114" r="3.5" fill="#2b2d42"/><circle cx="50" cy="128" r="3.5" fill="#2b2d42"/><circle cx="50" cy="54" r="22" fill="#fff" stroke="#c6def3" stroke-width="3"/><circle cx="42" cy="50" r="3.2" fill="#2b2d42"/><circle cx="58" cy="50" r="3.2" fill="#2b2d42"/><ellipse cx="37" cy="59" rx="4.5" ry="3" fill="#ffb3c1"/><ellipse cx="63" cy="59" rx="4.5" ry="3" fill="#ffb3c1"/><path d="M50 54l13 3-13 3z" fill="#ff8c1a"/><path d="M44 64q6 5 12 0" stroke="#2b2d42" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="30" y="72" width="40" height="9" rx="4.5" fill="#e63946"/><rect x="55" y="76" width="9" height="18" rx="3" fill="#e63946"/><rect x="27" y="31" width="46" height="7" rx="3.5" fill="#2b2d42"/><rect x="36" y="6" width="28" height="28" rx="4" fill="#2b2d42"/><rect x="36" y="24" width="28" height="6" fill="#e63946"/></svg>',
+  FLAKE=`<svg viewBox="0 0 100 100">${['#7fb6e6',11,'#fff',6].reduce((a,_,i,A)=>i%2?a:a+`<g stroke="${A[i]}" stroke-width="${A[i+1]}" stroke-linecap="round" fill="none">${[0,60,120].map(d=>`<path transform="rotate(${d} 50 50)" d="M50 8v84M40 14l10 10 10-10M40 86l10-10 10 10"/>`).join('')}</g>`,'')}</svg>`,
+  RAIN='<svg viewBox="0 0 100 100"><path d="M50 4C38 26 20 46 20 64a30 30 0 0 0 60 0C80 46 62 26 50 4z" fill="#3a86ff" stroke="#1d5fd1" stroke-width="4"/><ellipse cx="38" cy="64" rx="6" ry="11" fill="#fff9"/></svg>';
+function snowman(lv=0){const [G,SEC,SZ,SP,HR,IV,WX,PEN]=SNLV[lv];let s=0,end=false,acc=IV;
+  view(bar('눈사람 만들기')+`<div class="title">눈송이를 잡아요! <small>💧는 쉿</small></div><div class="r2-lv"><b class="hj">${HNUM(lv+1)}</b> 단계 <span>${SNLV.map((_,i)=>i<=lv?'●':'○').join('')}</span></div><div class="r2-t" style="--s:${SEC}s"></div><div class="r2-n hj" id="RN"></div><div class="r2 sn" id="R2" style="--sz:${SZ}"><div class="sn-man sn-g">${SNOWMAN}</div><div class="sn-man" id="SM">${SNOWMAN}</div></div>`);lv?sayList([CH[HNUM(lv+1)]?.hun||'','잡아!'],150):say('잡아!');
+  const box=$('R2'),man=$('SM'),X0=Math.min(60,(man.offsetLeft+man.offsetWidth)/(box.clientWidth||1)*100+2),fs=[],grow=()=>{man.style.scale=.3+.7*Math.min(1,s/G);$('RN').textContent=(HNUM(s)||'零')+' / '+HNUM(G)};grow();
+  const drop=()=>{const r=Math.random()<HR,e=el('i',r?'sn-r':'',r?RAIN:FLAKE),f={e,x:X0+Math.random()*(90-X0),y:-12,vx:(Math.random()-.5)*2*WX};
+    e.onpointerdown=()=>{if(end||e.classList.contains('got'))return;e.classList.add('got');
+      if(r){sfx('bonk');burst(e,'💧');s=Math.max(0,s-PEN);man.classList.remove('melt');void man.offsetWidth;man.classList.add('melt')}
+      else{sfx('pop');burst(e,'❄️✨');s++;s<=10&&say(CH[HNUM(s)]?.hun||'')}
+      grow();if(s>=G)stop()};box.append(e);fs.push(f)};
+  let t0=performance.now();const tick=t=>{if(!$('R2')||end)return;const d=Math.min(.1,(t-t0)/1000);t0=t;
+    if((acc+=d)>=IV){acc=0;drop()}
+    for(let i=fs.length;i--;){const f=fs[i];f.y+=SP*d;f.x+=f.vx*d;if(f.x<X0||f.x>90)f.vx*=-1,f.x=Math.max(X0,Math.min(90,f.x));if(f.y>100){f.e.remove();fs.splice(i,1);continue}f.e.style.left=f.x+'%';f.e.style.top=f.y+'%'}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);const tm=setTimeout(stop,SEC*1000);
+  function stop(){if(end||!$('R2'))return;end=true;clearTimeout(tm);sfx('win');addStar(Math.max(1,Math.ceil(s/5)));const ok=s>=G;ok&&man.classList.add('yay');
+    if(ok&&lv+1<SNLV.length){sayList(['멋져!']);return setTimeout(()=>$('R2')&&snowman(lv+1),2600)}
+    sayList([ok?'최고야!':'멋져!']);setTimeout(()=>$('R2')&&NEXT(),3600)}}
 // 가변 난이도 (2026-12-06): 놀이터 놀이는 노선 순서(쉬운 글자 먼저)로 6자 창을 씀. 처음엔 맨 앞(가장 쉬운 글자)
 //   연달아 3번 맞히면 창을 한 칸 어려운 쪽으로, 연달아 2번 틀리면 한 칸 쉬운 쪽으로. 보기(others)도 같은 창에서 골라 놀이 중에도 바로 바뀜. S.lv에 저장
 const ORDER=GROUPS.flatMap(g=>g.chars),LVW=6;let RUN=0;
@@ -1379,7 +1433,7 @@ function adapt(ok){if(!FREE)return;RUN=ok?Math.max(RUN,0)+1:Math.min(RUN,0)-1;
   else if(RUN<=-2){S.lv=Math.max((S.lv|0)-1,0);RUN=0;save()}}
 // 놀이터: 배운 글자로 아무 게임이나
 const svgIco=k=>`<span class="pic svgpic">${R2TH[k][4]}</span>`;
-const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[`<span class="pic svgpic">${STAR}</span>별 잡기`,c=>starCatch(0)],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
+const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[`<span class="pic svgpic">${STAR}</span>별 잡기`,c=>starCatch(0)],[`<span class="pic svgpic">${SNOWMAN}</span>눈사람 만들기`,c=>snowman(0)],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
 function playground(){FREE=false;view(topPage('놀이터',`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}</div>`),'menu')}
 let LASTG=0;
 function playFree(i){SES=null;FREE=true;SEG=null;LASTG=i;RUN=0;run([()=>GAMES[i][1](shuffle(lvWin()).slice(0,4)),()=>finish(null)])}
