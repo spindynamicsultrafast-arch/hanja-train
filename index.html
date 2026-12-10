@@ -1027,8 +1027,8 @@ function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].char
   if(first&&g){if(!hid)st.push(()=>banner(`${ico('station')} ${g.name} 역`,hid?`글자 ${g.chars.length}개가 숨은 말을 찾아요!`:`새 글자 ${g.chars.length}개를 만나요!`));if(!hid)g.chars.forEach(h=>st.push(()=>meet(h)));st.push(()=>{g.chars.forEach(learnInit);save();NEXT()})}
   // 학습 역 8개 (2026-12-06 사용자 결정): 숨은 말 찾기 6문제 → 선 긋기 → 숨은 한자 찾기, 두 놀이는 그 역의 3자로. 윗줄은 8칸 막대(SEG)로 이어 보임
   // 1호선 배우는 날 (2026-12-10 사용자 결정): 만나기 → 그림 고르기 → 소리 고르기 → 숨은 말 3 → 선 긋기 → 숨은 한자 찾기. 하루 한 역, 5~6분
-  if(hid&&g.stage==='초급1'){const qs=hiddenQs(g.chars,1),ds=h=>l1opts(h,g),N=14;let k=0;const sg=f=>{const i=k++;return ()=>{SEG=[i,N];f()}};
-    st.push(...g.chars.map(h=>sg(()=>meet(h))),...shuffle(g.chars).map(h=>sg(()=>picPick(h,null,ds(h)))),...shuffle(g.chars).map(h=>sg(()=>soundPick(h,null,ds(h)))),
+  if(hid&&g.stage==='초급1'){const qs=hiddenQs(g.chars,1),ds=l1opts(g),N=11;let k=0;const sg=f=>{const i=k++;return ()=>{SEG=[i,N];f()}};
+    st.push(...g.chars.map(h=>sg(()=>meet(h))),...shuffle(g.chars).map(h=>sg(()=>picPick(h,null,ds(h)))),
       ...qs.map(q=>{const i=k++;return ()=>{SEG=[i,N];hiddenWord(q,i,N)}}),sg(()=>match(g.chars)),sg(()=>seek(g.chars)),()=>{SEG=null;NEXT()})}
   else if(hid){const qs=hiddenQs(g.chars),n=qs.length+2;st.push(...qs.map((q,i)=>()=>hiddenWord(q,i,n)),()=>{SEG=[n-2,n];match(g.chars)},()=>{SEG=[n-1,n];seek(g.chars)},()=>{SEG=null;NEXT()})}
   else{st.push(...LEARN[SES.n%LEARN.length](mix));
@@ -1141,7 +1141,11 @@ function review(h,graded){const b=S.cards[h]?.box||0,on=graded?ok=>grade(h,ok):n
 function picPick(h,on,ds){const c=CH[h];
   choice({head:'그림 보고 고르기',title:'이 그림은 어떤 한자일까?',big:c.emoji?pic(c.emoji):c.hun,bigCls:c.emoji?'':'txt',speak:c.hun,opts:[{html:h,cls:'hj',ok:true},...(ds||others(h,2)).map(x=>({html:x,cls:'hj'}))],onAnswer:on,okSay:c.hun})}
 // 1호선 보기: 같은 역의 다른 두 글자, 둘째 역부터는 하나를 앞 역 글자로 (자연스러운 복습)
-const l1opts=(h,g)=>{const o=shuffle(g.chars.filter(x=>x!==h));if(g.i>0&&Math.random()<.5)o[1]=pick(GROUPS[g.i-1].chars);return o}
+// 1호선 그림 고르기 보기 (2026-12-10 사용자: 보기는 계속 다르게): 문제마다 다른 두 글자. 같은 역 글자 + 앞 역들 글자에서 돌려 쓰고,
+// 앞 역이 없으면(1역) 다음 역 글자로 채움. 소거법으로 풀리지 않게
+const l1opts=g=>{const L1=GROUPS.filter(x=>x.stage==='초급1'),prev=L1.filter(x=>x.i<g.i).flatMap(x=>x.chars),next=L1.filter(x=>x.i>g.i).flatMap(x=>x.chars);
+  const pool=shuffle([...prev.slice(-6),...(prev.length<3?next.slice(0,6-prev.length):[])]);let k=0;
+  return h=>{const own=g.chars.filter(x=>x!==h),a=pick(own),b=pool[k++%pool.length];return shuffle([a,b])}}
 // 숨은 말 찾기 (exp-line1 방식): 글자 하나에 낱말 2개씩, 한 역 6문제. 다시 오면 안 본 낱말부터(S.seen: 글자별 낸 횟수)
 // 오답 보기는 그 글자가 없는 낱말 중 정답과 그림 유무가 같은 것 (그림 유무로 정답이 티 나지 않게). 틀려도 깎이는 것 없음
 const hidden=g=>!!g&&g.chars.every(h=>HQ[h]);
