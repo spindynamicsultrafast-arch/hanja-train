@@ -523,7 +523,7 @@ const RAW = [
 ['사람1',['人|사람 인|img/u4eba.webp|[인]형,거[인],외계[인],[인]어,주[인],군[인],노[인]','大|큰 대|img/u5927.webp|[대]문,[대]장,[대]왕,[대]학교,[대]회,[대]한민국','小|작을 소|img/u5c0f.webp|[소]아과,[소]문자,[소]고']],
 ['사람2',['子|아들 자|img/u5b50.webp|왕[자],여[자],남[자],의[자],과[자],손[자]','女|여자 녀|img/u5973.webp|[여]자,[여]왕,소[녀],선[녀],[여]동생,손[녀]','男|사내 남|img/u7537.webp|[남]자,[남]동생,[남]학생,[남]편']],
 ['드나들기',['口|입 구|img/u53e3.webp|입[구],출[구],식[구],비상[구],항[구]','入|들 입|img/u5165.webp|[입]구,[입]학,[입]장,[입]원','出|날 출|img/u51fa.webp|[출]구,[출]발,외[출],[출]근,일[출],[출]석','門|문 문|img/u9580.webp|대[문],정[문],교[문],창[문],후[문],현관[문]']],
-['밖에서',['山|메 산|img/u5c71.webp|등[산],화[산],한라[산],[산]길,[산]불,[산]꼭대기','雨|비 우|img/u96e8.webp|[우]산,[우]비,폭[우],[우]박','車|수레 차|img/u8eca.webp|자동[차],기[차],소방[차],구급[차],주[차]장,[차]도,자전[거]','休|쉴 휴|img/u4f11.webp|[휴]일,[휴]게소,[휴]가,[휴]식,[휴]지']],
+['밖에서',['山|뫼 산|img/u5c71.webp|등[산],화[산],한라[산],[산]길,[산]불,[산]꼭대기','雨|비 우|img/u96e8.webp|[우]산,[우]비,폭[우],[우]박','車|수레 차|img/u8eca.webp|자동[차],기[차],소방[차],구급[차],주[차]장,[차]도,자전[거]','休|쉴 휴|img/u4f11.webp|[휴]일,[휴]게소,[휴]가,[휴]식,[휴]지']],
 ['몸·마음',['手|손 수|img/u624b.webp|박[수],가[수],[수]건,악[수],선[수],목[수],[수]화','心|마음 심|img/u5fc3.webp|[심]장,조[심],안[심],욕[심],열[심],[심]술']],
 ['가족',['父|아버지 부|img/u7236.webp|[부]모,학[부]모,조[부]모,[부]모님','母|어머니 모|img/u6bcd.webp|부[모],이[모],고[모],유[모]차,조부[모]','兄|형 형|img/u5144.webp|[형],[형]제,[형]님,친[형]','弟|아우 제|img/u5f1f.webp|형[제],[제]자,형[제]자매']],
 ['동화·인사',['王|임금 왕|img/u738b.webp|[왕]자,여[왕],[왕]관,대[왕],[왕]국,세종대[왕],[왕]비','白|흰 백|img/u767d.webp|[백]설공주,[백]조,[백]마,[백]두산,[백]곰','安|편안 안|img/u5b89.webp|[안]녕,[안]전,[안]심,편[안],불[안]']],
@@ -1040,6 +1040,8 @@ function reviewDay(x){S.seen=S.seen||{};const ch=x.chars.filter(h=>HQ[h]),bx=h=>
 // 하루 = 소개 → 선 긋기 → 그림 보고 고르기 → 소리 듣고 고르기 → 복습 → 놀이 (2026-11-30 사용자 확정, 짧게 유지).
 // 오늘 글자가 모든 단계에 나오고, 지난 역 1자를 섞음. 「한 번 더」는 기차에 싣기·뜻 고르기 등 다른 활동
 const LEARN=[c=>[()=>match(c)],c=>[()=>trainLoad(c)],c=>shuffle(c).map(h=>()=>soundPick(h,null))];
+// 학습 역 마지막 칸: 노선 안 역 순서로 돌림, 같은 역은 늘 같은 놀이 (2026-12-12 사용자). 1호선은 역마다 장면 그림이 있어 숨은 한자 찾기를 반은 남김
+const lastGame=g=>{const k=GROUPS.filter(x=>x.stage===g.stage).indexOf(g),L=g.stage==='초급1'?[seek,memory]:[memory,fishing,seek,feed];return L[k%L.length]};
 const PLAY=[memory,feed,raccoon,lab,fishing,seek,peek,domino,seesaw].map(f=>c=>[()=>f(c)]);
 function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].chars.filter(h=>S.cards[h]):[],prev=pv.length?pick(pv):null,mix=prev?[...set,prev]:set;
   const hid=hidden(g); // 숨은 말 찾기 역(1~4호선 전부): 소개·선 긋기·그림/소리 고르기·복습·놀이 대신 6문제 (exp-line1 방식)
@@ -1047,8 +1049,8 @@ function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].char
   // 1호선 배우는 날 (2026-12-10 사용자 결정): 만나기 → 그림 고르기 → 소리 고르기 → 숨은 말 3 → 선 긋기 → 숨은 한자 찾기. 하루 한 역, 5~6분
   // 2026-12-12 사용자: 2~4호선도 1호선과 같은 11칸 흐름
   if(hid){const qs=hiddenQs(g.chars,1),ds=l1opts(g),N=11;let k=0;const sg=f=>{const i=k++,s=()=>{SEG=[i,N];f(i)};s.seg=i;return s}; // s.seg: 진행 막대 칸을 눌러 그 단계로 (jumpSeg)
-    st.push(...g.chars.map(h=>sg(()=>meet(h))),...shuffle(g.chars).map(h=>sg(()=>picPick(h,null,ds(h)))),
-      ...qs.map(q=>sg(i=>hiddenWord(q,i,N))),sg(()=>match(g.chars)),sg(()=>seek(g.chars)),()=>{SEG=null;NEXT()})}
+    st.push(...g.chars.map(h=>sg(()=>meet(h))),...qs.map(q=>sg(i=>hiddenWord(q,i,N))), // 숨은 말이 그림 고르기보다 쉬워 앞으로 (2026-12-12 사용자)
+      ...shuffle(g.chars).map(h=>sg(()=>picPick(h,null,ds(h)))),sg(()=>match(g.chars)),sg(()=>lastGame(g)(g.chars)),()=>{SEG=null;NEXT()})}
   else{st.push(...LEARN[SES.n%LEARN.length](mix));
     if(g)shuffle(set).forEach(h=>st.push(()=>(SES.n%2?meanPick:picPick)(h,null)));
     if(first&&g)shuffle(set).forEach(h=>st.push(()=>soundPick(h,null)))}
@@ -1127,8 +1129,11 @@ function lineGame(){const L=learned();SES=null;run([()=>match(shuffle(L.length>=
 
 // 카드 뒤집기: 그림 카드와 한자 카드 짝 찾기 (자유 놀이, 채점 안 함)
 // 카드 4쌍(8장)까지만 — 더 많으면 6살에겐 위치 기억이 너무 어려움. chars 주면 수업 중(끝나면 NEXT)
-function memory(chars){const L=learned(),pool=shuffle(chars||(L.length>=3?L:GROUPS[0].chars)).slice(0,4);let open=[],left=pool.length,busy=false;
-  view(bar('카드 뒤집기')+`<div class="title">그림과 한자 짝을 찾아요!</div><div class="grid mem" id="G" style="--n:4"></div><div id="end"></div>`);
+function memory(chars){const L=learned(),g=SEG&&SES?.g,pv=g?GROUPS.filter(x=>x.stage===g.stage&&x.i<g.i).flatMap(x=>x.chars).filter(h=>!g.chars.includes(h)&&!g.chars.some(y=>CH[y].emoji===CH[h].emoji)):[];
+  const pl=pv.filter(h=>S.cards[h]); // 아이가 실제로 배운 글자 먼저 (역은 아무 순서로나 하니까)
+  if(g&&chars?.length===3&&pv.length)chars=[...chars,pick(pl.length?pl:pv)]; // 학습 역: 노선 첫 역은 3×2, 둘째 역부터 앞 역 글자 하나 섞어 4×2 (2026-12-12 사용자)
+  const pool=shuffle(chars||(L.length>=3?L:GROUPS[0].chars)).slice(0,4);let open=[],left=pool.length,busy=false;
+  view(bar('카드 뒤집기')+`<div class="title">그림과 한자 짝을 찾아요!</div><div class="grid mem" id="G" style="--n:${pool.length===3?3:4}"></div><div id="end"></div>`);
   shuffle(pool.flatMap(h=>[[h,true],[h,false]])).forEach(([h,isH])=>{const [html,cls]=isH?[h,' hj']:label(h,pool);
     const c=el('div','card'+cls,`<span class="back">${ico('train')}</span><span class="face">${html}</span>`);c.h=h;c.isH=isH;c.onclick=()=>flip(c);$('G').append(c)});
   function flip(c){if(busy||c.classList.contains('up'))return;c.classList.add('up');sfx('tap');open.push(c);if(open.length<2)return;
