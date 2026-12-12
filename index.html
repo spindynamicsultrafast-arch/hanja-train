@@ -125,6 +125,26 @@ body:has(.r2.pk){background:linear-gradient(#070b2a,#15123a);color:#f3eaff}body:
 .fs-fish.r b{left:auto;right:22%}
 .fs-fish.got{animation:none;transition:top .6s ease-in}.fs-fish.miss{filter:grayscale(1)}
 @keyframes fsL{from{translate:110cqw 0}to{translate:-30cqh 0}}@keyframes fsR{from{translate:-30cqh 0}to{translate:110cqw 0}}
+/* 두더지 잡기 (2026-12-12 되살림): 풀밭 구멍 9개, 두더지(힉스필드 그림 ui_mole_up/hit)가 한자 팻말을 이고 쏙. 맞히면 눈이 빙글 */
+.mole-field{position:relative;width:100%;height:62dvh;border-radius:24px;overflow:hidden;container-type:size;background:radial-gradient(circle at 85% 8%,#fff7c2 0 5cqh,transparent 5.5cqh),linear-gradient(#cdefff 0 16%,#b5e48c 16%,#8fd16a 60%,#74bd55)}
+.ml-deco{position:absolute;pointer-events:none;width:13cqh}
+.ml-grid{position:absolute;inset:9% 3% 1%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0 2cqw}
+.ml-cell{position:relative}
+.ml-hole{position:absolute;left:50%;bottom:6%;width:min(30cqh,92%);height:7cqh;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#3b2414 0 55%,#6b4426 56% 100%)}
+.ml-clip{position:absolute;left:50%;bottom:10%;width:min(30cqh,92%);height:34cqh;translate:-50% 0;pointer-events:none}
+.ml-mole{position:absolute;left:6%;right:6%;bottom:0;scale:0;transform-origin:50% 100%;transition:scale .3s cubic-bezier(.3,1.6,.5,1);pointer-events:auto;cursor:pointer}
+.ml-mole.up{scale:1}
+.ml-mole.down{scale:0;transition:scale .2s ease-in}
+.ml-mole img{display:block;width:100%;margin-top:8cqh;pointer-events:none}
+.ml-mole b{position:absolute;z-index:1;left:50%;top:-1%;translate:-50% 0;width:12cqh;height:12cqh;display:grid;place-items:center;font-size:8cqh;color:var(--ink);background:#fff;border:.8cqh solid #8a5a33;border-radius:30%;box-shadow:0 .6cqh 0 rgba(0,0,0,.15)}
+.ml-mole .mh{position:absolute;left:0;bottom:0;margin:0;display:none}.ml-mole.hit .mu{visibility:hidden}.ml-mole.hit .mh{display:block}
+.ml-mole.no{animation:mlno .4s}
+.ml-mole.hint b{animation:hintglow 1s infinite}
+@keyframes mlno{25%{rotate:-8deg}75%{rotate:8deg}}
+.ml-ham{position:fixed;font-size:56px;pointer-events:none;z-index:50;translate:-30% -80%;transform-origin:80% 90%;animation:mlham .3s ease-out forwards}
+@keyframes mlham{from{rotate:-50deg}60%{rotate:15deg}to{rotate:0;opacity:0}}
+.ml-hand{position:absolute;font-size:9cqh;pointer-events:none;z-index:3;animation:mlhand 1s ease-in-out infinite}
+@keyframes mlhand{50%{translate:0 2cqh}}
 @keyframes fswig{from{rotate:-6deg}to{rotate:6deg}}
 /* 가려진 그림 */
 .peek{position:relative;width:min(40dvh,300px);aspect-ratio:1;border-radius:24px;overflow:hidden;background:#fff;border:5px solid var(--line)}
@@ -306,7 +326,7 @@ body:has(#app.study){overflow:hidden}
  #app.study.choice-screen{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(100px,23dvh) auto}.choice-work,.choice-screen #O,.choice-actions{grid-column:1}.choice-guide{display:none}.choice-work .prompt{flex-basis:30%}.answer-slot{font-size:48px}.study .grid{max-width:100%}.study .card{font-size:clamp(28px,7vw,64px)}.study .card.txt{font-size:clamp(18px,4vw,30px)}}
 @media(max-height:600px) and (orientation:landscape){.rac-talk img,.home-hint,.home-lead>p:not(:first-child):not(.ribbon){display:none}.home-lead>button.soft{font-size:16px;padding:8px 14px}.home-lead .ribbon{padding:8px 12px;font-size:16px}.home-lead{gap:8px;justify-content:flex-start;overflow:auto}.home-lead h1{font-size:34px}.home-head{gap:8px}.home-brand{font-size:24px}.home-foot{padding-top:6px}.met-chars small{display:none}.home-nav button{font-size:16px;padding:8px 10px}.study .title{font-size:24px}.study .words span{font-size:24px}.study .row .soft{padding:6px 14px}.study .morph{width:20dvh;height:20dvh}.study .morph img.pic{width:20dvh;height:20dvh}.study .morph span{font-size:20dvh}}
 /* 움직임 줄이기 설정이어도 놀이 자체인 움직임(풍선 떠오르기, 표지판 나오기, 두더지, 구름)은 남김. 안 그러면 풍선·표지판이 아예 안 나옴 (2026-12-04) */
-@media(prefers-reduced-motion:reduce){*:not(.hint):not(.toast):not(.r2-t):not(.fd-ani):not(.fd-food):not(.fs-fish):not(.fs-fish img):not(.fs-line):not(.pk-tile):not(.mx-life):not(.mx-life>img):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img),*:before,*:after{animation:none!important;transition:none!important}.morph .e{opacity:1;transform:translate(62%,-52%) scale(.38)}.morph .h{opacity:1}}
+@media(prefers-reduced-motion:reduce){*:not(.hint):not(.toast):not(.r2-t):not(.fd-ani):not(.fd-food):not(.fs-fish):not(.fs-fish img):not(.fs-line):not(.pk-tile):not(.mx-life):not(.mx-life>img):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img):not(.ml-mole):not(.ml-ham):not(.ml-hand),*:before,*:after{animation:none!important;transition:none!important}.morph .e{opacity:1;transform:translate(62%,-52%) scale(.38)}.morph .h{opacity:1}}
 
 
 /* ===== mix/ 시안 옮김 (2026-12-02) ===== */
@@ -1040,9 +1060,9 @@ function reviewDay(x){S.seen=S.seen||{};const ch=x.chars.filter(h=>HQ[h]),bx=h=>
 // 하루 = 소개 → 선 긋기 → 그림 보고 고르기 → 소리 듣고 고르기 → 복습 → 놀이 (2026-11-30 사용자 확정, 짧게 유지).
 // 오늘 글자가 모든 단계에 나오고, 지난 역 1자를 섞음. 「한 번 더」는 기차에 싣기·뜻 고르기 등 다른 활동
 const LEARN=[c=>[()=>match(c)],c=>[()=>trainLoad(c)],c=>shuffle(c).map(h=>()=>soundPick(h,null))];
-// 학습 역 마지막 칸: 노선 안 역 순서로 돌림, 같은 역은 늘 같은 놀이 (2026-12-12 사용자). 1호선은 역마다 장면 그림이 있어 숨은 한자 찾기를 반은 남김
-const lastGame=g=>{const k=GROUPS.filter(x=>x.stage===g.stage).indexOf(g),L=g.stage==='초급1'?[seek,memory]:[memory,fishing,seek,feed];return L[k%L.length]};
-const PLAY=[memory,feed,raccoon,lab,fishing,seek,peek,domino,seesaw].map(f=>c=>[()=>f(c)]);
+// 학습 역 마지막 칸: 노선 안 역 순서로 돌림, 같은 역은 늘 같은 놀이 (2026-12-12 사용자, 2~4호선 숨은 한자 찾기 자리는 두더지 잡기로). 1호선은 역마다 장면 그림이 있어 숨은 한자 찾기를 반은 남김
+const lastGame=g=>{const k=GROUPS.filter(x=>x.stage===g.stage).indexOf(g),L=g.stage==='초급1'?[seek,memory]:[memory,fishing,mole,feed];return L[k%L.length]};
+const PLAY=[memory,feed,raccoon,lab,fishing,mole,seek,peek,domino,seesaw].map(f=>c=>[()=>f(c)]);
 function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].chars.filter(h=>S.cards[h]):[],prev=pv.length?pick(pv):null,mix=prev?[...set,prev]:set;
   const hid=hidden(g); // 숨은 말 찾기 역(1~4호선 전부): 소개·선 긋기·그림/소리 고르기·복습·놀이 대신 6문제 (exp-line1 방식)
   if(first&&g){if(!hid)st.push(()=>banner(`${ico('station')} ${g.name} 역`,hid?`글자 ${g.chars.length}개가 숨은 말을 찾아요!`:`새 글자 ${g.chars.length}개를 만나요!`));if(!hid)g.chars.forEach(h=>st.push(()=>meet(h)));st.push(()=>{g.chars.forEach(learnInit);save();NEXT()})}
@@ -1417,6 +1437,32 @@ function fishing(chars){const tg=shuffle([...chars,...chars]).slice(0,5);let k=0
     setTimeout(()=>{if(!$('SEA'))return;ln.style.height='0';f.style.top='4%';sfx('pop');addStar(1);burst(f,'🐟⭐✨');say(`${CH[h].hun}!`)},450);
     setTimeout(()=>{if(!$('SEA'))return;if(++k>=tg.length){sfx('win');say('다 낚았어!');return setTimeout(NEXT,1300)}ask()},1700)}
   ask()}
+// 두더지 잡기 (2026-12-12 되살림): 말한 뜻의 한자 팻말을 든 두더지만 톡. 틀려도 감점 없음, 두 번 틀리면 정답 팻말이 반짝
+// 처음 하는 판(S.ml 없음)은 두더지가 오래 머물고 세 마리씩(평소 네 마리), 첫 문제에 손가락이 정답 두더지를 가리킴
+function mole(chars){const tg=[];while(tg.length<10)tg.push(...shuffle(chars).filter(h=>h!==tg.at(-1)||chars.length<2));tg.length=10;const first=!S.ml,STAY=first?6000:4500,N=first?3:4;let k=0,busy=true,miss=0;
+  const DECO=[['cv_flowers','left:1%;bottom:0'],['map_mushroom','right:1%;bottom:1%;width:10cqh'],['cv_grass','left:30%;top:9%;width:10cqh'],['cv_bush','right:22%;top:7%;width:12cqh']];
+  view(bar('두더지 잡기')+`<div class="title" id="BT"></div><div class="mole-field" id="ML">${DECO.map(([k,s])=>`<img class="ml-deco" src="img/ui_${k}.webp" style="${s}" alt="">`).join('')}<div class="ml-grid">${Array.from({length:9},(_,i)=>`<div class="ml-cell" id="mh${i}"><i class="ml-hole"></i><div class="ml-clip"></div></div>`).join('')}</div></div>`);
+  const live=()=>[...document.querySelectorAll('.ml-mole:not(.down)')];
+  const hide=m=>{m.classList.remove('up');m.classList.add('down');setTimeout(()=>m.remove(),260)};
+  const hand=()=>{document.querySelector('.ml-hand')?.remove();if(!first||k)return;const m=live().find(x=>x.h===tg[k]);if(!m)return;
+    const F=$('ML').getBoundingClientRect(),r=m.getBoundingClientRect(),i=el('div','ml-hand','👆');i.style.left=(r.left-F.left+r.width*.55)+'px';i.style.top=(r.bottom-F.top-r.height*.25)+'px';$('ML').append(i)};
+  // 한 판(물결)에 여러 마리가 한꺼번에 올라옴, 그중 정답은 한 마리 (2026-12-12 사용자). 시간이 지나면 다른 구멍으로 다시
+  let wid=0;
+  const wave=()=>{if(!$('ML')||busy)return;const id=++wid;live().forEach(hide);
+    const L=shuffle([tg[k],...others(tg[k],N-1)]),H=shuffle([...Array(9).keys()]).slice(0,L.length);
+    L.forEach((h,j)=>setTimeout(()=>{if(id!==wid||busy||!$('ML'))return;
+      const m=el('div','ml-mole'+(miss>=2&&h===tg[k]?' hint':''),`<b class="hj">${h}</b><img class="mu" src="img/ui_mole_up.webp" alt=""><img class="mh" src="img/ui_mole_hit.webp" alt="">`);m.h=h;
+      m.onpointerdown=e=>whack(m,e);$('mh'+H[j]).querySelector('.ml-clip').append(m);void m.offsetWidth;m.classList.add('up');if(h===tg[k])setTimeout(hand,300)},300+j*180));
+    setTimeout(()=>{if(id===wid)wave()},STAY)};
+  function whack(m,e){if(busy||m.classList.contains('down'))return;const ham=el('div','ml-ham','🔨');ham.style.left=e.clientX+'px';ham.style.top=e.clientY+'px';document.body.append(ham);setTimeout(()=>ham.remove(),350);
+    if(m.h!==tg[k]){miss++;sfx('no');m.classList.add('no');say('이건 아니야');setTimeout(()=>hide(m),450);
+      if(miss>=2)live().filter(x=>x.h===tg[k]).forEach(x=>x.classList.add('hint'));return}
+    busy=true;document.querySelector('.ml-hand')?.remove();sfx('bonk');m.classList.add('hit');burst(m,'💫⭐✨');addStar(1);say(`${CH[tg[k]].hun}!`);
+    setTimeout(()=>{if(!$('ML'))return;live().forEach(hide)},700);
+    setTimeout(()=>{if(!$('ML'))return;if(++k>=tg.length){S.ml=(S.ml|0)+1;save();sfx('win');say('다 잡았어!');return setTimeout(NEXT,1300)}ask()},1500)}
+  const ask=()=>{const h=tg[k],c=CH[h];miss=0;
+    $('BT').innerHTML=`${pic(c.emoji)}<small>${c.hun}</small> 잡아요! <small>${k+1}/${tg.length}</small>`;say(`${c.hun}, 잡아!`);setTimeout(()=>{busy=false;wave()},400)};
+  ask()}
 // 가려진 그림 (2026-12-04): 색 타일이 조금씩(또는 눌러서) 벗겨지며 그림이 드러남. 다 드러나기 전에 그 뜻의 한자를 고름
 function peek(chars){const tg=shuffle(chars.filter(h=>CH[h].emoji)).slice(0,4);if(tg.length<2)return raccoon(chars);let k=0,tm=0;
   view(bar('가려진 그림')+`<div class="title" id="BT">무슨 그림일까?</div><div class="peek" id="PK"></div><div class="pk-opts" id="PO"></div>`);
@@ -1546,7 +1592,7 @@ function adapt(ok){if(!FREE)return;RUN=ok?Math.max(RUN,0)+1:Math.min(RUN,0)-1;
   else if(RUN<=-2){S.lv=Math.max((S.lv|0)-1,0);RUN=0;save()}}
 // 놀이터: 배운 글자로 아무 게임이나
 const svgIco=k=>`<span class="pic svgpic">${R2TH[k][4]}</span>`;
-const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[`<span class="pic svgpic">${STAR}</span>별 잡기`,c=>starCatch(0)],[`<span class="pic svgpic">${SNOWMAN}</span>눈사람 만들기`,c=>snowman(0)],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
+const GAMES=[[ico('cr_bunny')+'배고픈 친구',c=>feed(c)],[ico('mole_up')+'두더지 잡기',c=>mole(c)],[ico('cr_fish')+'한자 낚시',c=>fishing(c)],[ico('puff')+'가려진 그림',c=>peek(c)],[ico('map_rainbow')+'무지개 다리',c=>rainbow(c)],[svgIco('rainbow')+'무지개 잡기',c=>rainbow2(0)],[svgIco('pumpkin')+'호박 잡기',c=>rainbow2(0,'pumpkin')],[`<span class="pic svgpic">${STAR}</span>별 잡기`,c=>starCatch(0)],[`<span class="pic svgpic">${SNOWMAN}</span>눈사람 만들기`,c=>snowman(0)],[ico('flask')+'한자 실험실',c=>lab(c)],[ico('wagon')+'낱말 도미노',c=>domino(c)],[ico('rac1')+'너구리 선생님',c=>raccoon(c)],[ico('seesaw')+'짝꿍 시소',c=>seesaw(c)],[ico('loupe')+'숨은 한자 찾기',c=>seek(c)],[ico('train')+'기차에 싣기',c=>trainLoad(c)],[ico('swipe')+'선 긋기',c=>match(c)],[ico('book')+'카드 뒤집기',c=>memory(c)],[ico('find')+'동음 탐정',c=>detective()]];  // 동음 탐정도 다른 놀이처럼 playFree → 끝나면 finish(한 번 더·놀이터) (2026-12-06, 전엔 놀이 목록 밖의 단추로 따로 들어가고 끝 화면도 달랐음)
 function playground(){FREE=false;view(topPage('놀이터',`<div class="title">무엇을 하고 놀까?</div><div class="grid" style="--n:3">${GAMES.map((g,i)=>`<button class="soft game" onclick="playFree(${i})">${g[0]}</button>`).join('')}</div>`),'menu')}
 let LASTG=0;
 function playFree(i){SES=null;FREE=true;SEG=null;LASTG=i;RUN=0;run([()=>GAMES[i][1](shuffle(lvWin()).slice(0,4)),()=>finish(null)])}
@@ -1634,7 +1680,8 @@ function routeTable(){
 
 // 시작 화면 (2026-12-06): 그림 위 「출발하기」를 누르면 홈. 이 첫 누름으로 아이패드 소리가 켜져(unlock) 홈에서 바로 소리·음악이 남. 홈은 뒤에 미리 그려 둠
 function intro(){const d=el('div','intro','<img src="img/intro.webp" alt="한자 기차여행: 너구리가 기차에서 내려 역으로 가요"><button class="big-btn intro-go">출발하기 ▶</button>');d.id='INTRO';document.body.append(d);
-  d.querySelector('button').onclick=()=>{sfx('tap');say('출발');d.classList.add('out');setTimeout(()=>d.remove(),600)}}
+  d.querySelector('button').onclick=()=>{sfx('tap');say('출발');d.classList.add('out');setTimeout(()=>d.remove(),600);
+    if(location.hash==='#mole')playFree(GAMES.findIndex(g=>g[0].includes('두더지')))}}  // 주소 끝 #mole: 출발하면 두더지 잡기로 바로 (2026-12-12 사용자)
 function parentView(){FREE=false;const t=today();
   const rows=STAGES.map(([s,lab])=>{const gs=GROUPS.filter(g=>g.stage===s),d=gs.filter(g=>S.done.includes(g.i)),m=d.filter(mastered).length,rv=STOPS[s].filter(x=>x.t==='r');
     return `<tr><td>${lab}</td><td style="width:40%"><div class="bar"><i style="width:${d.length/gs.length*100}%"></i></div></td><td>${d.length}/${gs.length}역 · 복습 ${rv.filter(stopDone).length}/${rv.length} · ${(S.cleared||[]).includes(s)?'🏆 클리어':'종점 전'} · 완벽 ${m}</td></tr>`}).join('');
