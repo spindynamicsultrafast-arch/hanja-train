@@ -873,7 +873,7 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function sfx(k){if(k==='no')adapt(false);try{if(!play(k))SFX[k]&&SFX[k]()}catch(e){}if(k==='ok'||k==='pop'||k==='bonk')buzz(15);if(k==='combo')buzz([20,40,20])}
 // 맞힌 자리에서 별 가루가 터짐
 let BURST=null; // 1호선 학습 역: 별을 터뜨리지 않고 자리만 기억 → addStar가 그 카드에서 별 하나를 뿅 솟게 (2026-12-10 사용자)
-function burst(t,em='⭐✨'){if(!t||!t.getBoundingClientRect)return;if(SEG&&SES?.g?.stage==='초급1'){const r=t.getBoundingClientRect();BURST=[r.left+r.width/2,r.top+r.height/3];return}
+function burst(t,em='⭐✨'){if(!t||!t.getBoundingClientRect)return;if(SEG&&SES?.g){const r=t.getBoundingClientRect();BURST=[r.left+r.width/2,r.top+r.height/3];return}
   const r=t.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,e=[...em];
   for(let i=0;i<10;i++){const a=Math.random()*6.28,d=50+Math.random()*70,p=el('span','particle',pick(e));
     p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.append(p);setTimeout(()=>p.remove(),750)}}
@@ -894,7 +894,7 @@ const say0=(k,t)=>k?say(t):sayList(['똑같은 글자를 찾아!',t],250);
 const tgt=h=>`<span class="tgt">${pic(CH[h].emoji)}<b class="hj">${h}</b><small>${CH[h].hun}</small></span>`;
 const pic=e=>e&&e.startsWith('img/')?`<img class="pic" src="${e}" alt="">`:(e||'');
 addEventListener('click',()=>document.documentElement.requestFullscreen?.().catch(()=>{}),{once:true});
-const view=(html,screen='study')=>{BURST=null;document.querySelectorAll('.ghost').forEach(g=>g.remove());$app.className=screen+(SEG&&SES?.g?.stage==='초급1'&&!/hl-screen/.test(screen)?' l1x':'');$app.innerHTML=html;scrollTo(0,0)};
+const view=(html,screen='study')=>{BURST=null;document.querySelectorAll('.ghost').forEach(g=>g.remove());$app.className=screen+(SEG&&SES?.g&&!/hl-screen/.test(screen)?' l1x':'');$app.innerHTML=html;scrollTo(0,0)};
 const $=id=>document.getElementById(id);
 function el(tag,cls,html){const d=document.createElement(tag);d.className=cls;d.innerHTML=html;return d}
 function shakeEl(x){x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')}
@@ -1044,12 +1044,11 @@ const PLAY=[memory,feed,raccoon,lab,fishing,seek,peek,domino,seesaw].map(f=>c=>[
 function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].chars.filter(h=>S.cards[h]):[],prev=pv.length?pick(pv):null,mix=prev?[...set,prev]:set;
   const hid=hidden(g); // 숨은 말 찾기 역(1~4호선 전부): 소개·선 긋기·그림/소리 고르기·복습·놀이 대신 6문제 (exp-line1 방식)
   if(first&&g){if(!hid)st.push(()=>banner(`${ico('station')} ${g.name} 역`,hid?`글자 ${g.chars.length}개가 숨은 말을 찾아요!`:`새 글자 ${g.chars.length}개를 만나요!`));if(!hid)g.chars.forEach(h=>st.push(()=>meet(h)));st.push(()=>{g.chars.forEach(learnInit);save();NEXT()})}
-  // 학습 역 8개 (2026-12-06 사용자 결정): 숨은 말 찾기 6문제 → 선 긋기 → 숨은 한자 찾기, 두 놀이는 그 역의 3자로. 윗줄은 8칸 막대(SEG)로 이어 보임
   // 1호선 배우는 날 (2026-12-10 사용자 결정): 만나기 → 그림 고르기 → 소리 고르기 → 숨은 말 3 → 선 긋기 → 숨은 한자 찾기. 하루 한 역, 5~6분
-  if(hid&&g.stage==='초급1'){const qs=hiddenQs(g.chars,1),ds=l1opts(g),N=11;let k=0;const sg=f=>{const i=k++,s=()=>{SEG=[i,N];f(i)};s.seg=i;return s}; // s.seg: 진행 막대 칸을 눌러 그 단계로 (jumpSeg)
+  // 2026-12-12 사용자: 2~4호선도 1호선과 같은 11칸 흐름
+  if(hid){const qs=hiddenQs(g.chars,1),ds=l1opts(g),N=11;let k=0;const sg=f=>{const i=k++,s=()=>{SEG=[i,N];f(i)};s.seg=i;return s}; // s.seg: 진행 막대 칸을 눌러 그 단계로 (jumpSeg)
     st.push(...g.chars.map(h=>sg(()=>meet(h))),...shuffle(g.chars).map(h=>sg(()=>picPick(h,null,ds(h)))),
       ...qs.map(q=>sg(i=>hiddenWord(q,i,N))),sg(()=>match(g.chars)),sg(()=>seek(g.chars)),()=>{SEG=null;NEXT()})}
-  else if(hid){const qs=hiddenQs(g.chars),n=qs.length+2;st.push(...qs.map((q,i)=>()=>hiddenWord(q,i,n)),()=>{SEG=[n-2,n];match(g.chars)},()=>{SEG=[n-1,n];seek(g.chars)},()=>{SEG=null;NEXT()})}
   else{st.push(...LEARN[SES.n%LEARN.length](mix));
     if(g)shuffle(set).forEach(h=>st.push(()=>(SES.n%2?meanPick:picPick)(h,null)));
     if(first&&g)shuffle(set).forEach(h=>st.push(()=>soundPick(h,null)))}
@@ -1189,9 +1188,9 @@ function l1pick(h,ds){const c=CH[h];let first=true;
 // 1호선 보기: 같은 역의 다른 두 글자, 둘째 역부터는 하나를 앞 역 글자로 (자연스러운 복습)
 // 1호선 그림 고르기 보기 (2026-12-10 사용자: 보기는 계속 다르게): 문제마다 다른 두 글자. 같은 역 글자 + 앞 역들 글자에서 돌려 쓰고,
 // 앞 역이 없으면(1역) 다음 역 글자로 채움. 소거법으로 풀리지 않게
-const l1opts=g=>{const L1=GROUPS.filter(x=>x.stage==='초급1'),prev=L1.filter(x=>x.i<g.i).flatMap(x=>x.chars),next=L1.filter(x=>x.i>g.i).flatMap(x=>x.chars);
+const l1opts=g=>{const L1=GROUPS.filter(x=>x.stage===g.stage),prev=L1.filter(x=>x.i<g.i).flatMap(x=>x.chars),next=L1.filter(x=>x.i>g.i).flatMap(x=>x.chars);
   const pool=shuffle([...prev.slice(-6),...(prev.length<3?next.slice(0,6-prev.length):[])]);let k=0;
-  return h=>{const own=g.chars.filter(x=>x!==h&&!LOOK.some(p=>p.includes(h)&&p.includes(x))),a=own.length?pick(own):pool[k++%pool.length],b=pool[k++%pool.length];return shuffle([a,b])}}
+  return h=>{const own=g.chars.filter(x=>x!==h&&CH[x].emoji!==CH[h].emoji&&!LOOK.some(p=>p.includes(h)&&p.includes(x))),a=own.length?pick(own):pool[k++%pool.length],b=pool[k++%pool.length];return shuffle([a,b])}}
 // 그림이 헷갈리는 짝은 같은 그림 고르기 보기에 함께 내지 않음 (냇물 그림에 川·水, 2026-12-11)
 const LOOK=[['川','水']];
 // 숨은 말 찾기 (exp-line1 방식): 글자 하나에 낱말 2개씩, 한 역 6문제. 다시 오면 안 본 낱말부터(S.seen: 글자별 낸 횟수)
