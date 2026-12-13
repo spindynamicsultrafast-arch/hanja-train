@@ -1140,7 +1140,7 @@ function reviewDay(x){S.seen=S.seen||{};const ch=x.chars.filter(h=>HQ[h]),bx=h=>
 const LEARN=[c=>[()=>match(c)],c=>[()=>trainLoad(c)],c=>shuffle(c).map(h=>()=>soundPick(h,null))];
 // 학습 역 마지막 칸: 노선 안 역 순서로 돌림, 같은 역은 늘 같은 놀이 (2026-12-12 사용자, 2~4호선 숨은 한자 찾기 자리는 두더지 잡기로). 1호선은 역마다 장면 그림이 있어 숨은 한자 찾기를 반은 남김
 // 학습 역 마무리 놀이: 두더지·풍선·낚시(같은 아케이드 틀). 다른 놀이는 놀이터에
-const lastGame=g=>[mole,balloon,fishing][GROUPS.filter(x=>x.stage===g.stage).indexOf(g)%3]; // 2026-12-13 사용자: 세 놀이를 역 순서로 돌림
+const lastGame=()=>{const f=pick([mole,balloon,fishing].filter(f=>f.name!==S.lg));S.lg=f.name;save();return f}; // 2026-12-13 사용자: 세 놀이 중 랜덤, 바로 전에 한 놀이는 빼고
 const PLAY=[memory,feed,raccoon,lab,fishing,mole,seek,peek,domino,seesaw].map(f=>c=>[()=>f(c)]);
 function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].chars.filter(h=>S.cards[h]):[],prev=pv.length?pick(pv):null,mix=prev?[...set,prev]:set;
   const hid=hidden(g); // 숨은 말 찾기 역(1~4호선 전부): 소개·선 긋기·그림/소리 고르기·복습·놀이 대신 6문제 (exp-line1 방식)
