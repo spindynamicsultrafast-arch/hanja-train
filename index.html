@@ -1068,9 +1068,10 @@ function day(first){const {g,isNew,set}=SES,st=[],pv=g&&g.i>0?GROUPS[g.i-1].char
   if(first&&g){if(!hid)st.push(()=>banner(`${ico('station')} ${g.name} 역`,hid?`글자 ${g.chars.length}개가 숨은 말을 찾아요!`:`새 글자 ${g.chars.length}개를 만나요!`));if(!hid)g.chars.forEach(h=>st.push(()=>meet(h)));st.push(()=>{g.chars.forEach(learnInit);save();NEXT()})}
   // 1호선 배우는 날 (2026-12-10 사용자 결정): 만나기 → 그림 고르기 → 소리 고르기 → 숨은 말 3 → 선 긋기 → 숨은 한자 찾기. 하루 한 역, 5~6분
   // 2026-12-12 사용자: 2~4호선도 1호선과 같은 11칸 흐름
-  if(hid){const qs=hiddenQs(g.chars,1),ds=l1opts(g),N=11;let k=0;const sg=f=>{const i=k++,s=()=>{SEG=[i,N];f(i)};s.seg=i;return s}; // s.seg: 진행 막대 칸을 눌러 그 단계로 (jumpSeg)
-    st.push(...g.chars.map(h=>sg(()=>meet(h))),...qs.map(q=>sg(i=>hiddenWord(q,i,N))), // 숨은 말이 그림 고르기보다 쉬워 앞으로 (2026-12-12 사용자)
-      ...shuffle(g.chars).map(h=>sg(()=>picPick(h,null,ds(h)))),sg(()=>match(g.chars)),sg(()=>lastGame(g)(g.chars)),()=>{SEG=null;NEXT()})}
+  // 2026-12-13 사용자 개편: 글자마다 만나기 → 바로 그 예시 낱말로 숨은 말(기억하기) ×3 → 선 긋기 → 처음 보는 낱말 숨은 말 3(섞어서, 추리하기) → 마무리 놀이 = 11칸. 그림 고르기 뺌
+  if(hid){const v=visitWords(g.chars),N=11;let k=0;const sg=f=>{const i=k++,s=()=>{SEG=[i,N];f(i)};s.seg=i;return s}; // s.seg: 진행 막대 칸을 눌러 그 단계로 (jumpSeg)
+    st.push(...g.chars.flatMap(h=>[sg(()=>meet(h,v[h].slice(0,3))),sg(i=>hiddenWord(hqOne(h,v[h][0],g.chars),i,N))]),sg(()=>match(g.chars)),
+      ...shuffle(g.chars).map(h=>sg(i=>hiddenWord(hqOne(h,v[h][3],g.chars),i,N))),sg(()=>lastGame(g)(g.chars)),()=>{SEG=null;NEXT()})}
   else{st.push(...LEARN[SES.n%LEARN.length](mix));
     if(g)shuffle(set).forEach(h=>st.push(()=>(SES.n%2?meanPick:picPick)(h,null)));
     if(first&&g)shuffle(set).forEach(h=>st.push(()=>soundPick(h,null)))}
@@ -1097,8 +1098,8 @@ function banner(t,s){view(bar()+`<div class="title" style="font-size:44px;margin
   setTimeout(()=>{const b=$('BNR');if(b){b.id='';NEXT()}},2600)}
 
 // 글자 만나기 (예전 이름 intro 는 시작 화면 intro() 에 덮여 있었음, 2026-12-10 이름 바꿈)
-function meet(h){const c=CH[h],hq=w=>{const r=[...HW[w][0].replace(/ /g,'')],i=[...w].indexOf(h);return r.length===[...w].length?r.map((x,j)=>j===i?`[${x}]`:x).join(''):HW[w][0]},
-    W3=HQ[h]?HQ[h][1].slice(0,3):[],ws=HQ[h]?W3.map(hq):shuffle(wordsOf(h)).slice(0,2+(Math.random()<.5)); // 숨은 말 낱말 앞 3개 (뜻 보이는 아는 말 순서)
+function meet(h,W){const c=CH[h],hq=w=>{const r=[...HW[w][0].replace(/ /g,'')],i=[...w].indexOf(h);return r.length===[...w].length?r.map((x,j)=>j===i?`[${x}]`:x).join(''):HW[w][0]},
+    W3=W||(HQ[h]?HQ[h][1].slice(0,3):[]),ws=HQ[h]?W3.map(hq):shuffle(wordsOf(h)).slice(0,2+(Math.random()<.5)); // 숨은 말 낱말 앞 3개 (뜻 보이는 아는 말 순서)
   const wp=i=>HW[W3[i]]?.[1]?`<img class="wp" src="img/w${wkey(W3[i])}.webp" alt="">`:'';
   // 1호선(SEG): 숨은 말 찾기와 같은 색·카드, 배치는 따로. 가운데 큰 그림이 그 자리에서 한자로 변함 → 훈음 → 빈 칸 3개에 낱말이 읽을 때마다 하나씩 (누르면 다시 읽음). 다음 버튼 없음, 다 듣고 저절로 (2026-12-10 사용자)
   if(SEG)view(bar('만나기')+`<div class="hl l1 mt2"><div class="hl-q">새 글자를 만나요<button class="soft icon" id="again" aria-label="다시 듣기">🔊</button></div>
@@ -1210,14 +1211,6 @@ function l1pick(h,ds){const c=CH[h];let first=true;
     sfx('ok');burst(b);b.classList.add('hit');$('hlOpts').querySelectorAll('.hl-opt:not(.hit)').forEach(x=>x.classList.add('gone'));
     $('hlRac').src='img/ui_rac3.webp';$('hlSay').textContent='잘 찾았어!';if(first)addStar(1);streak(first);say(c.hun);
     const o=$('hlOpts');setTimeout(()=>{if(o.isConnected)NEXT()},1800)})}
-// 1호선 보기: 같은 역의 다른 두 글자, 둘째 역부터는 하나를 앞 역 글자로 (자연스러운 복습)
-// 1호선 그림 고르기 보기 (2026-12-10 사용자: 보기는 계속 다르게): 문제마다 다른 두 글자. 같은 역 글자 + 앞 역들 글자에서 돌려 쓰고,
-// 앞 역이 없으면(1역) 다음 역 글자로 채움. 소거법으로 풀리지 않게
-const l1opts=g=>{const L1=GROUPS.filter(x=>x.stage===g.stage),prev=L1.filter(x=>x.i<g.i).flatMap(x=>x.chars),next=L1.filter(x=>x.i>g.i).flatMap(x=>x.chars);
-  const pool=shuffle([...prev.slice(-6),...(prev.length<3?next.slice(0,6-prev.length):[])]);let k=0;
-  return h=>{const own=g.chars.filter(x=>x!==h&&CH[x].emoji!==CH[h].emoji&&!LOOK.some(p=>p.includes(h)&&p.includes(x))),a=own.length?pick(own):pool[k++%pool.length],b=pool[k++%pool.length];return shuffle([a,b])}}
-// 그림이 헷갈리는 짝은 같은 그림 고르기 보기에 함께 내지 않음 (냇물 그림에 川·水, 2026-12-11)
-const LOOK=[['川','水']];
 // 숨은 말 찾기 (exp-line1 방식): 글자 하나에 낱말 2개씩, 한 역 6문제. 다시 오면 안 본 낱말부터(S.seen: 글자별 낸 횟수)
 // 오답 보기는 그 글자가 없는 낱말 중 정답과 그림 유무가 같은 것 (그림 유무로 정답이 티 나지 않게). 틀려도 깎이는 것 없음
 const hidden=g=>!!g&&g.chars.every(h=>HQ[h]);
@@ -1225,6 +1218,8 @@ const wkey=w=>[...w].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('
 // 오답 낱말: 같은 역 글자가 든 말은 뺌(山 문제에 인천 仁川 등), 1호선은 답과 같은 소리가 든 말도 뺌(山 문제에 우산), 2026-12-11
 const hqOne=(h,a,chars=[h])=>{const L1=GROUPS[CH[h].g]?.stage==='초급1',eum=CH[h].hun.split(' ').at(-1),
   pool=Object.keys(HW).filter(w=>![...w].some(x=>chars.includes(x))&&HW[w][1]===HW[a][1]&&!(L1&&HW[w][0].includes(eum)));return [h,a,...shuffle(pool).slice(0,2)]};
+// 학습 역 한 번에 쓰는 낱말 4개(글자마다): 앞 3개는 만나기 예시(첫째는 바로 숨은 말), 넷째는 처음 보는 낱말로 추리. 다시 오면 안 본 낱말부터 (2026-12-13)
+function visitWords(chars){S.seen=S.seen||{};const o={};chars.forEach(h=>{const P=HQ[h][1],n=S.seen[h]||0;o[h]=[0,1,2,3].map(k=>P[(n+k)%P.length]);if(SES)(SES.seen=SES.seen||{})[h]=n+4;else S.seen[h]=n+4});return o}
 function hiddenQs(chars,per=2){S.seen=S.seen||{};
   const qs=chars.flatMap(h=>{const P=HQ[h][1],n=S.seen[h]||0;if(SES)(SES.seen=SES.seen||{})[h]=n+per;else S.seen[h]=n+per; // 본 낱말은 역을 끝낼 때 표시 (중간에 나가면 다음에 같은 낱말부터)
     return [...Array(per).keys()].map(k=>hqOne(h,P[(n+k)%P.length],chars))});
@@ -1675,7 +1670,7 @@ function routeTable(){
     return `<tr class="${x.t==='r'?'rv':'fin'} ${d?'done':''}"><td>${x.t==='r'?'🔔 복습 역':'🏆 종점'}${d?' ✓':''}</td><td>${x.t==='r'?`앞 ${x.gs.length}역 <span class="hj">${x.chars.join('')}</span> 숨은 말 6문제 → 선 긋기`:`「한자 기차 완성」 역마다 한 칸, 그 역 글자 중 약한 글자로 ${x.gs.length}칸 → 노선 클리어`}</td></tr>`};
   const body=STAGES.map(([s,lab])=>{const st=STOPS[s],gs=st.filter(x=>x.t==='g');
     return `<details${s===nowSt?' open':''}><summary><h3>${lab} · ${gs.length}역 ${gs.reduce((n,x)=>n+x.chars.length,0)}자 · 복습 ${st.filter(x=>x.t==='r').length} · 종점 <small>끝낸 역 ${gs.filter(stopDone).length}${(S.cleared||[]).includes(s)?' · 🏆 클리어':''}</small></h3></summary><table><tr><th>역</th><th>글자 · 훈음 · 숨은 말 찾기 낱말</th></tr>${st.map(row).join('')}</table></details>`}).join('');
-  view(bar('노선표',['부모 화면','parentView()'])+`<div class="panel route-table">글자 ${Object.keys(HQ).length}자 · 학습 역 ${GROUPS.length} · 복습 역 ${Object.values(STOPS).flat().filter(x=>x.t==='r').length} · 종점 ${STAGES.length} · 숨은 말 낱말 ${nw}개 (본 낱말 ${ns})<br><small>학습 역 = 숨은 말 찾기 6문제(글자마다 2낱말, 다시 오면 안 본 낱말부터) → 선 긋기 → 숨은 한자 찾기. <b>굵은 낱말</b> = 아이가 본 낱말, ✓ = 끝낸 역. 지금 게임에 든 내용을 데이터에서 바로 만든 표. 노선 이름을 누르면 펼치고 접어요.</small>${body}</div>
+  view(bar('노선표',['부모 화면','parentView()'])+`<div class="panel route-table">글자 ${Object.keys(HQ).length}자 · 학습 역 ${GROUPS.length} · 복습 역 ${Object.values(STOPS).flat().filter(x=>x.t==='r').length} · 종점 ${STAGES.length} · 숨은 말 낱말 ${nw}개 (본 낱말 ${ns})<br><small>학습 역 = 글자마다 만나기(예시 낱말 3) → 그 낱말로 숨은 말 → 선 긋기 → 처음 보는 낱말로 숨은 말 3 → 마무리 놀이. 다시 오면 안 본 낱말부터. <b>굵은 낱말</b> = 아이가 본 낱말, ✓ = 끝낸 역. 지금 게임에 든 내용을 데이터에서 바로 만든 표. 노선 이름을 누르면 펼치고 접어요.</small>${body}</div>
   `,'menu')}
 
 // 시작 화면 (2026-12-06): 그림 위 「출발하기」를 누르면 홈. 이 첫 누름으로 아이패드 소리가 켜져(unlock) 홈에서 바로 소리·음악이 남. 홈은 뒤에 미리 그려 둠
@@ -1689,7 +1684,7 @@ function parentView(){FREE=false;const t=today();
   const weak=learned().filter(h=>S.cards[h].wrong).sort((a,b)=>S.cards[b].wrong-S.cards[a].wrong).slice(0,8);
   view(bar('부모 화면',HOME)+`<div class="panel"><table>${rows}</table></div>
   <div class="panel">숨은 말 찾기에서 본 한자어 <b>${seenW.size}</b>개 (전체 ${Object.keys(HW).length}) · 배운 글자 ${learned().length}/${Object.keys(CH).length} · 오늘 복습 ${learned().filter(h=>S.cards[h].due<=t).length}개<br>자주 틀린 글자: <span class="hj">${weak.map(h=>`${h}(${S.cards[h].wrong})`).join(' ')||'없음'}</span></div>
-  <div class="panel">학습 역 = 숨은 말 찾기 6문제 → 선 긋기 → 숨은 한자 찾기(8개). 역 2개마다 복습 역(칠판 교실), 노선 끝은 종점 「한자 기차 완성」.<br>하루 새 역 1개가 기본. 더 하려면 홈의 「➕ 새 역 하나 더」.<br>복습 간격: 글자마다 사다리 0~4칸, 1·2·5·12·30일. 15자 넘게 밀리면 복습날. 맞히면 한 칸 위, 틀리면 한 칸 아래.<br>역 금테두리 = 모든 글자를 복습에서 두 번 이상 맞힘.</div>
+  <div class="panel">학습 역 = 글자마다 만나기 → 숨은 말(본 낱말), 선 긋기, 숨은 말 3(처음 보는 낱말), 마무리 놀이 11칸. 역 2개마다 복습 역(칠판 교실), 노선 끝은 종점 「한자 기차 완성」.<br>하루 새 역 1개가 기본. 더 하려면 홈의 「➕ 새 역 하나 더」.<br>복습 간격: 글자마다 사다리 0~4칸, 1·2·5·12·30일. 15자 넘게 밀리면 복습날. 맞히면 한 칸 위, 틀리면 한 칸 아래.<br>역 금테두리 = 모든 글자를 복습에서 두 번 이상 맞힘.</div>
   <div class="row"><button class="soft" onclick="routeTable()">📋 노선표 (교육 내용)</button><button class="soft" onclick="S.off++;save();parentView()">⏩ 하루 지나기 (테스트)</button><button class="soft" id="rs">처음부터 다시</button></div>`,'menu');
   const rs=$('rs');rs.onclick=()=>{if(rs.dataset.k){S=fresh();save();goHome()}else{rs.dataset.k=1;rs.textContent='정말요? 한 번 더 누르면 지워져요'}}}
 
