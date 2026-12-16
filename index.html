@@ -384,7 +384,7 @@ body:has(#app.study){overflow:hidden}
  #app.study.choice-screen{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(100px,23dvh) auto}.choice-work,.choice-screen #O,.choice-actions{grid-column:1}.choice-guide{display:none}.choice-work .prompt{flex-basis:30%}.answer-slot{font-size:48px}.study .grid{max-width:100%}.study .card{font-size:clamp(28px,7vw,64px)}.study .card.txt{font-size:clamp(18px,4vw,30px)}}
 @media(max-height:600px) and (orientation:landscape){.rac-talk img,.home-hint,.home-lead>p:not(:first-child):not(.ribbon){display:none}.home-lead>button.soft{font-size:16px;padding:8px 14px}.home-lead .ribbon{padding:8px 12px;font-size:16px}.home-lead{gap:8px;justify-content:flex-start;overflow:auto}.home-lead h1{font-size:34px}.home-head{gap:8px}.home-brand{font-size:24px}.home-foot{padding-top:6px}.met-chars small{display:none}.home-nav button{font-size:16px;padding:8px 10px}.study .title{font-size:24px}.study .words span{font-size:24px}.study .row .soft{padding:6px 14px}.study .morph{width:20dvh;height:20dvh}.study .morph img.pic{width:20dvh;height:20dvh}.study .morph span{font-size:20dvh}}
 /* 움직임 줄이기 설정이어도 놀이 자체인 움직임(풍선 떠오르기, 표지판 나오기, 두더지, 구름)은 남김. 안 그러면 풍선·표지판이 아예 안 나옴 (2026-12-04) */
-@media(prefers-reduced-motion:reduce){*:not(.hint):not(.toast):not(.r2-t):not(.fd-ani):not(.fd-food):not(.stk i):not(.mx-car.new):not(.fs2-f):not(.fs2-f img):not(.fs2-line):not(.fs2-boat):not(.fs2-bob):not(.fs2-turn):not(.fs2-boat img):not(.bl-b):not(.bl-b img):not(.bl-pop):not(.arc-big):not(.pk-tile):not(.mx-life):not(.mx-life>img):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img):not(.ml-mole):not(.ml-ham):not(.ml-hand):not(.arc):not(.ml-pow):not(.ml-combo):not(.ml-ready):not(.ml-end),*:before,*:not(.arc):after{animation:none!important;transition:none!important}.morph .e{opacity:1;transform:translate(62%,-52%) scale(.38)}.morph .h{opacity:1}}
+@media(prefers-reduced-motion:reduce){*:not(.hint):not(.toast):not(.r2-t):not(.fd-ani):not(.fd-food):not(.stk i):not(.mx-car.new):not(.fs2-f):not(.fs2-f img):not(.fs2-line):not(.fs2-boat):not(.fs2-bob):not(.fs2-turn):not(.fs2-boat img):not(.bl-b):not(.bl-b img):not(.bl-pop):not(.arc-big):not(.pk-tile):not(.mx-life):not(.mx-life>img):not(.mx-heart):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img):not(.ml-mole):not(.ml-ham):not(.ml-hand):not(.arc):not(.ml-pow):not(.ml-combo):not(.ml-ready):not(.ml-end),*:before,*:not(.arc):after{animation:none!important;transition:none!important}.morph .e{opacity:1;transform:translate(62%,-52%) scale(.38)}.morph .h{opacity:1}}
 
 
 /* ===== mix/ 시안 옮김 (2026-12-02) ===== */
@@ -394,7 +394,7 @@ body:has(#app.study){overflow:hidden}
 .mx-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mx-deco{position:absolute;pointer-events:none;transform:translate(-50%,-100%);transform-origin:50% 100%;animation:mxsway 3.5s ease-in-out infinite alternate}.mx-deco:nth-of-type(2n){animation-duration:4.2s;animation-delay:-1.5s}.mx-deco:nth-of-type(3n){animation-delay:-2.6s}@keyframes mxsway{from{rotate:-2.5deg}to{rotate:2.5deg}}
 .route-stop.mx-stn{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 1.2cqw));transform-origin:50% 100%;width:13cqw;min-height:0;display:block;text-align:center;background:none;box-shadow:none;padding:0;border-radius:0;color:var(--ink);transition:transform .15s} /* 2026-12-13 사용자: 노선을 역 앞으로 — 역(이름표까지)을 선로 바로 위 뒤쪽에 세워 기차가 역을 덮지 않고 앞을 지나감 */
-.route-stop.mx-stn:active{transform:translate(-50%,-76%)}
+.route-stop.mx-stn:active{transform:translate(-50%,calc(-100% - .7cqw))} /* 누를 때 살짝만 눌림. 예전 -76%는 역을 올린 뒤 역이 크게 튀어 클릭이 빗나감(2026-12-13) */
 .mx-hs{position:relative;display:block;width:9cqw;margin:0 auto}
 .mx-hs img{width:100%;display:block;filter:drop-shadow(0 .5cqw 0 #0002)}
 .mx-nm{display:inline-block;margin-top:-.3cqw;background:var(--card);border:.3cqw solid #d7b98a;border-radius:1.3cqw;padding:.1cqw 1.1cqw;font-size:max(16px,2.3cqw);white-space:nowrap}
@@ -406,7 +406,7 @@ body:has(#app.study){overflow:hidden}
 .mx-stn.sel .mx-nm{background:#ffb703;border-color:#d99a00}
 .mx-stn.sel .mx-hs{animation:mxbob 1.1s ease-in-out infinite}
 @keyframes mxbob{50%{transform:translateY(-.8cqw)}}
-.mx-car{position:absolute;width:8.6cqw;margin:-6cqw 0 0 -4.3cqw;z-index:6;pointer-events:none;filter:drop-shadow(0 .3cqw 0 #0003)} /* 2026-12-13: 역 그림에 가려지던 것 — 역 위로, 조금 크게. 누름은 아래 역으로 통과 */
+.mx-car{position:absolute;width:6.6cqw;margin:-4.6cqw 0 0 -3.3cqw;z-index:2;pointer-events:none;filter:drop-shadow(0 .3cqw 0 #0003)} /* 2026-12-13 사용자 「열차가 역을 안 가리게」: 짧은 기차(기관차+한 칸)가 역 뒤로 지나감. 누름은 역으로 */
 .stk{position:absolute;left:13%;right:13%;top:20%;height:44%;display:flex;justify-content:space-evenly;align-items:center;line-height:1;pointer-events:none;font-size:20cqi} /* 탄 글자: 화물칸 안에 동그라미 셋이 나란히 앉아 흔들흔들 (2026-12-13 사용자 「칸 안에서 흔들」「동그라미 안에」). 크기는 칸 너비 기준 */
 .mx-car,.ld-car,.lt-car{container-type:inline-size}.ld-car,.lt-car{aspect-ratio:320/222} /* 크기 격리 때문에 그림이 폭을 못 정함: 폭을 높이로 정함 */
 .stk i{display:grid;place-items:center;width:1.22em;height:1.22em;flex:0 0 auto;background:#fff;border:.1em solid #6b4426;border-radius:50%;box-shadow:0 .1em 0 #6b442640;font-style:normal;color:var(--ink);rotate:var(--r,0deg);animation:stkwob 1.3s ease-in-out infinite alternate}
@@ -497,16 +497,26 @@ body:has(#app.study){overflow:hidden}
 /* 지도 움직임·도착 말풍선 (2026-12-04 시험) */
 .home-hint{color:#8a6a4a}
 .rac-talk{display:flex;align-items:center;gap:6px}.rac-talk img{height:min(20dvh,160px);flex-shrink:0;animation:mxfloat2 3s ease-in-out infinite}
-.rac-talk .ribbon{position:relative;background:#fff;border:3px solid var(--line)}.rac-talk .ribbon:before{content:'';position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+.rac-talk .ribbon{position:relative;background:#fff;border:3px solid var(--line)}
+/* 2026-12-16 사용자 「지도를 너구리 자리까지 넓히고, 너구리 대화는 아래에 말풍선처럼」: 지도 위 전체 폭, 아래 줄에 너구리 + 말풍선(역 이름·오늘 글자), 오른쪽에 도움말 */
+.home-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}.home-main>.map-shell{order:-1}
+.home-lead{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+.home-lead .rac-talk{gap:14px;min-width:0}.rac-talk img{height:min(13dvh,110px)}
+.rac-talk .ribbon{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:10px 20px;border-radius:22px}.rac-talk .ribbon>p:first-child{width:100%;font-size:clamp(15px,2.2dvh,19px)}
+.home-lead .ribbon h1{font-size:clamp(24px,4.2dvh,38px);line-height:1.1}.home-lead .ribbon p{font-size:clamp(17px,2.8dvh,24px)}
+.home-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;flex-shrink:1}.home-side p{font-size:clamp(14px,2.1dvh,18px)!important}
+@media(orientation:portrait){.home-lead{flex-wrap:wrap}.home-side{align-items:flex-start;text-align:left}}.rac-talk .ribbon:before{content:'';position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
 @keyframes mxfloat2{50%{transform:translateY(-6px) rotate(-2deg)}}
 .mx-pop{position:absolute;z-index:7;translate:-50% calc(-100% - 17.5cqw);animation:pop .4s;white-space:nowrap} /* 2026-12-06: 큰 말풍선이 옆 역 이름을 가려서 지붕 위 출발 단추 하나로. 역 이름·글자는 왼쪽 판과 이름표에 있음 */
 .mx-pop .big-btn{position:relative;font-size:clamp(20px,2.4cqw,30px);padding:.5cqw 1.8cqw;border-radius:999px}.mx-pop .big-btn::after{content:'';position:absolute;left:50%;bottom:-1.1cqw;translate:-50% 0;border:.9cqw solid transparent;border-top-color:var(--accent);border-bottom:0}.mx-pop .big-btn[disabled]::after{display:none}
-.mx-life{position:absolute;z-index:2;width:var(--w,6cqw);cursor:pointer;pointer-events:auto}
+.mx-life{position:absolute;z-index:4;width:var(--w,6cqw);cursor:pointer;pointer-events:auto}
 .mx-life.bob{transform:translate(-50%,-50%);animation:mxfloat 3s ease-in-out var(--d,0s) infinite}
 .mx-life.right{left:0;animation:mxright var(--t,20s) linear var(--d,0s) infinite}
 .mx-life.left{left:0;animation:mxleft var(--t,20s) linear var(--d,0s) infinite}
 .mx-life.rise{bottom:0;animation:mxrise var(--t,24s) linear var(--d,0s) infinite}
-.mx-life>img{display:block;width:100%;animation:var(--a,none)}.mx-life>img.flip{transform:scaleX(-1)}.mx-life>img.boing{animation:mxboing .5s!important}
+.mx-life>img{display:block;width:100%;animation:var(--a,none)}.mx-life>img.flip{transform:scaleX(-1)}.mx-life>img.boing{animation:mxboing .5s!important}.mx-life>img.hop{animation:mxhop .8s ease-out!important}.mx-life>img.spin{animation:mxspin .7s ease-in-out!important}.mx-life>img.popd{animation:mxpopd .35s forwards!important}
+@keyframes mxhop{25%{translate:0 -5cqw;rotate:-12deg}50%{translate:0 0;rotate:0deg}70%{translate:0 -2.5cqw}100%{translate:0 0}}@keyframes mxspin{40%{scale:1.3;rotate:200deg}100%{rotate:360deg}}@keyframes mxpopd{40%{scale:1.5;opacity:1}100%{scale:1.8;opacity:0}}
+.mx-heart{position:absolute;z-index:5;font-size:3cqw;pointer-events:none;translate:-50% -50%;animation:mxheart 1s ease-out forwards}@keyframes mxheart{to{translate:-50% -280%;opacity:0;scale:1.4}} /* 2026-12-13 사용자 「동물 누르면 반응」 */
 /* 지도 친구마다 동작: 이동(transform)과 따로 translate·rotate·scale로 얹음 */
 .cr-bunny{--a:crhop .6s ease-in-out infinite}.cr-puppy{--a:crtrot .45s ease-in-out infinite}.cr-cat{--a:crtrot .5s ease-in-out infinite}
 .cr-sparrow,.cr-seagull,.cr-rainbird{--a:crswoop 3s ease-in-out infinite,crflap .28s ease-in-out infinite}
@@ -565,7 +575,12 @@ body:has(#app.study){overflow:hidden}
 .lesson-head .lp-segs{gap:8px}.lesson-head .lp-segs i{height:14px}
 /* 긴 지도 (2026-12-06): 보이는 지도(.mx-map, cqw 기준) 안에서 .mx-scroll이 옆으로 밀리고, .mx-world에 선로·정거장·소품·기차. 구름·지도 친구는 밀리지 않는 뒤쪽 */
 .mx-scroll{position:absolute;inset:0;z-index:3;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab}.mx-scroll::-webkit-scrollbar{display:none}
-.mx-world{position:relative;height:100%}.mx-world>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mx-world{position:relative;height:100%}.mx-world.pm{background:url(img/map1.webp) 0 0/100% 100%}.mx-map.pm{background:#bfe3f2}.mx-map.pm .mx-cloud{display:none}
+.pm-stn{position:absolute;z-index:3;translate:-50% -50%;width:9%;aspect-ratio:1.15;background:none;border:0;box-shadow:none;min-height:0;border-radius:22%;padding:0;cursor:pointer} /* 그린 지도: 그림 속 역 건물 위 투명 누름 자리 */
+.pm-stn.sel{box-shadow:0 0 0 .5cqw #ffd54a,0 0 2.5cqw #ffd54a;animation:pmglow 1.2s ease-in-out infinite}@keyframes pmglow{50%{box-shadow:0 0 0 .3cqw #ffd54a,0 0 1cqw #ffd54a}}
+.pm-stn .mx-ok{right:4%;top:4%}.pm-stn.done .mx-ok{display:block}
+.route-stop.mx-stn.pm-sm{width:7cqw;transform:translate(-50%,0)}.route-stop.mx-stn.pm-sm.sel{transform:translate(-50%,0) scale(1.12)}.route-stop.mx-stn.pm-sm:active{transform:translate(-50%,.3cqw)}.pm-sm .mx-hs{width:4cqw}.route-stop.pm-sm.k-f .mx-hs{width:5cqw}.pm-sm .mx-nm{font-size:max(13px,1.3cqw);padding:0 .8cqw}.pm-sm .mx-tro{width:2.6cqw!important;right:-1cqw;top:-1.2cqw}
+.mx-car.fl img{scale:-1 1}.mx-world>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mx-arr{position:absolute;top:50%;z-index:5;translate:0 -50%;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;font-size:40px;line-height:1;background:#fffdf7e6;border:2px solid #e6d6b8;box-shadow:0 4px 0 #0001;color:var(--ink)}.mx-arr.l{left:8px}.mx-arr.r{right:8px}.mx-arr[hidden]{display:none}
 /* 복습 역 (2026-12-06): 종 달린 칠판 교실(img/ui_review.webp, 정면). 칠판에 앞 역들 한자를 한 줄씩 분필로, 끝내면 꽃 도장 */
 .mx-cb{position:absolute;left:21.7%;top:47.7%;width:56.4%;height:32.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15cqw;color:#f6f2e2;text-shadow:0 0 .25cqw #fff8;font-size:1.45cqw;line-height:1;letter-spacing:.12em;white-space:nowrap;font-weight:400}.mx-cb.r3{font-size:1.05cqw;gap:.05cqw}.mx-cb i{font-style:normal}
@@ -1017,7 +1032,7 @@ function goHome(stage){FREE=false;SEG=null;
   const info=[];if(due)info.push(`복습 ${due}개`);if(newOk&&g.stage===HOME_STAGE)info.push(`새 역: ${g.name}`);if(!g)info.push('모든 역 도착!');
   const met=learned().slice(-7);
   view(`<header class="home-head"><div class="home-brand">${ico('train')} 한자 기차여행</div><div class="home-tools"><span>${ico('station')} ${S.done.length}/${GROUPS.length} 역</span><span title="노선 클리어">${ico('trophy')} ${(S.cleared||[]).filter(st=>STAGES.some(a=>a[0]===st)).length}/${STAGES.length}</span><span>${ico('star')} ${S.stars||0}</span><button class="soft icon" aria-label="배경음악 ${musicOn()?'끄기':'켜기'}" onclick="toggleMusic()">${musicOn()?'🎵':'🔇'}</button><button class="soft icon" aria-label="부모 화면" onclick="parentView()">⚙</button></div></header>
-  <main class="home-main"><section class="home-lead"><p><span class="five">하루 5분</span> ${sel===nx?'다음 역은':'고른 역은'}</p><h1>${stopLabel(sel)}</h1><div class="rac-talk"><img src="img/ui_rac1.webp" alt=""><p class="ribbon">${sel.t==='f'?'노선 한자를 모두 모아요':`${selDone||sel.t==='r'?'다시 ':'오늘은 '}${chs.map(h=>`<span class="hj">${h}</span>`).join(' ')}${selDone||sel.t==='r'?' 만나러 가요':'를 만나요'}`}</p></div><p class="home-hint">역을 누르면 기차가 가요 · 지도를 옆으로 밀어요</p><p>${info.join(' · ')||(newOk?'':'오늘 할 일 끝! 연습은 언제든 좋아요')}</p>${g&&!newOk?'<button class="soft" onclick="startSession(true)">새 역 하나 더 ＋</button>':''}</section>
+  <main class="home-main"><section class="home-lead"><div class="rac-talk"><img src="img/ui_rac1.webp" alt=""><div class="ribbon"><p><span class="five">하루 5분</span> ${sel===nx?'다음 역은':'고른 역은'}</p><h1>${stopLabel(sel)}</h1><p>${sel.t==='f'?'노선 한자를 모두 모아요':`${selDone||sel.t==='r'?'다시 ':'오늘은 '}${chs.map(h=>`<span class="hj">${h}</span>`).join(' ')}${selDone||sel.t==='r'?' 만나러 가요':'를 만나요'}`}</p></div></div><div class="home-side"><p class="home-hint">역을 누르면 기차가 가요 · 지도를 옆으로 밀어요</p><p>${info.join(' · ')||(newOk?'':'오늘 할 일 끝! 연습은 언제든 좋아요')}</p>${g&&!newOk?'<button class="soft" onclick="startSession(true)">새 역 하나 더 ＋</button>':''}</div></section>
   <section class="map-shell" aria-label="기차 노선도"><div class="line-tabs" role="group" aria-label="노선 선택">${STAGES.map(([st,lab])=>`<button aria-pressed="${st===HOME_STAGE}" onclick="goHome('${st}')">${lab}</button>`).join('')}</div><div class="mx-map" id="MXMAP" aria-label="역 지도"><div class="mx-scroll" id="MXS"><div class="mx-world" id="MXW"></div></div><button class="mx-arr l" id="MXL" aria-label="지도 왼쪽으로">‹</button><button class="mx-arr r" id="MXR" aria-label="지도 오른쪽으로">›</button></div></section></main>
   <footer class="home-foot"><div class="met-chars"><small>내가 만난 한자</small>${met.length?met.map(h=>`<span class="hj">${h}</span>`).join(''):'<small>첫 여행을 떠나 볼까요?</small>'}</div>${tabs('여행')}</footer>`,'home');
   if($('MT'))$('MT').scrollLeft=1e5;
@@ -1032,9 +1047,10 @@ const MX_DECO=[['tree',6,30,7],['pine',93,74,6],['bush',38,97,6.5],['tree',57,71
 const MX_THEME={'초급2':['img/map2.jpg','tree2 lamp bench tree2 mailbox kiosk pot',[0,1,2,3,12]],'중급':['img/map3.jpg','palm parasol sandcastle palm shell parasol palm',[4,5,6,7,13]],'고급':['img/map4.jpg','blossom mushroom rainbow blossom tower mushroom blossom',[8,9,10,11,14,15]]};
 // 긴 지도 (2026-12-06 사용자 요청): 정거장이 16~20개라 한 장에 구불구불 넣지 않고 왼쪽 → 오른쪽으로 늘어남. 손가락으로 옆으로 밀고(마우스는 끌기), 양 끝 ‹ › 단추
 //   가로는 cqw(지도 보이는 폭의 1%), 세로는 %. 선로는 완만한 물결, 이웃 정거장은 높이가 달라 이름표가 겹치지 않음
-const MX_STEP=14,MX_PAD=22,mxX=i=>MX_PAD+i*MX_STEP,mxY=x=>60+10*Math.cos(Math.PI*(x-MX_PAD)/(2*MX_STEP)),mxDY=x=>-10*Math.PI/(2*MX_STEP)*Math.sin(Math.PI*(x-MX_PAD)/(2*MX_STEP));  // 정거장 높이 70·60·50·60 차례로 (완만한 물결)
+const MX_STEP=19,MX_PAD=22,mxX=i=>MX_PAD+i*MX_STEP,mxY=x=>60+10*Math.cos(Math.PI*(x-MX_PAD)/(2*MX_STEP)),mxDY=x=>-10*Math.PI/(2*MX_STEP)*Math.sin(Math.PI*(x-MX_PAD)/(2*MX_STEP));  // 정거장 높이 70·60·50·60 차례로 (완만한 물결)
 let MX_SCR={};  // 노선별 지도 스크롤 자리 (정거장을 눌러 다시 그려도 그대로)
 function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)return;const n=stops.length,WW=MX_PAD*2+(n-1)*MX_STEP,st=stops[0].st;
+  if(st==='초급1')return buildPainted(stops,M,SC,W);W.classList.remove('pm');M.classList.remove('pm');W.style.height=W.style.marginTop='';
   const th=MX_THEME[st];M.style.backgroundImage=th?`url(${th[0]})`:'';W.style.width=WW+'cqw';
   let d='';for(let x=-2;x<=WW+2;x+=.5)d+=(d?'L':'M')+x.toFixed(1)+' '+mxY(x).toFixed(2)+' ';
   W.innerHTML=`<svg viewBox="0 0 ${WW} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#8a5a3a" stroke-width="15" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#e9cfa6" stroke-width="9" stroke-dasharray="3 13" vector-effect="non-scaling-stroke"/></svg>`;
@@ -1047,12 +1063,12 @@ function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)ret
       `<span class="mx-hs"><img src="${img}" alt="">${x.t==='r'?`<span class="mx-cb hj${x.gs.length>2?' r3':''}">${x.gs.map(g=>`<i>${g.chars.join('')}</i>`).join('')}</span><span class="mx-stamp">✿</span>`:x.t==='f'?`<img class="mx-tro" src="img/ui_trophy.webp" alt="">`:''}<span class="mx-ok">✓</span></span><span class="mx-nm">${x.t==='f'?'종점':x.name}</span>`);
     b.style.left=cx+'cqw';b.style.top=cy+'%';b.setAttribute('aria-label',`${stopLabel(x)}${done?', 완료':''}`);b.onclick=()=>{if(MX_DRAG)return;sfx('tap');HOME_SEL=x.id;goHome()};W.append(b)});
   mxLife(M,st);
-  // 2026-12-13 사용자: 역마다 배운 한자를 기차에 싣고 감. 이 노선에서 끝낸 학습 역마다 화물칸 하나(그 역 글자 3자), 전부(2026-12-13 사용자 「배운 한자는 다 태워야」, 길면 앞 역 이름표를 지나감). 방금 끝낸 역 칸은 떨어지며 실림
-  const cg=stops.filter(x=>x.t==='g'&&stopDone(x)).reverse(),NC=1+cg.length;
+  // 2026-12-13 사용자: 역마다 배운 한자를 기차에 싣고 감. 방금 끝낸 역 칸은 떨어지며 실림
+  const cg=stops.filter(x=>x.t==='g'&&stopDone(x)&&(LOAD_FX!=null?x.g.i===LOAD_FX:x.id===HOME_SEL)).slice(0,1),NC=1+cg.length; // 2026-12-13 사용자 「열차가 역을 안 가리게」(1안): 지도에는 기관차 + 고른 역(방금 끝낸 역) 칸 하나만. 노선 전체 화물칸은 도착 화면과 「내 기차」에서
   W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC0"><img src="ieum/art/eng.webp" alt=""></div>`+cg.map((x,k)=>`<div class="mx-car${x.g.i===LOAD_FX?' new':''}${cg.length>4?' sm':''}" id="MXC${k+1}"><img src="ieum/art/box.webp" alt="">${stk(x.g.chars)}</div>`).join(''));LOAD_FX=null;
-  const place=a=>{const mw=M.clientWidth/100,mh=M.clientHeight/100;for(let k=0;k<NC;k++){const x=a-k*(NC>5?7.3:8.8),c=$('MXC'+k),ang=Math.atan2(mxDY(x)*mh,mw)*180/Math.PI;
+  const place=a=>{const mw=M.clientWidth/100,mh=M.clientHeight/100;for(let k=0;k<NC;k++){const x=a-k*6.7,c=$('MXC'+k),ang=Math.atan2(mxDY(x)*mh,mw)*180/Math.PI;
     c.style.left=x+'cqw';c.style.top=mxY(x)+'%';c.style.transform=`rotate(${ang}deg)`}};
-  const si=stops.findIndex(x=>x.id===HOME_SEL),to=mxX(si)-9,from=HOME_AT??Math.max(MX_PAD-6,to-8);cancelAnimationFrame(MX_RAF);place(from);
+  const si=stops.findIndex(x=>x.id===HOME_SEL),to=mxX(si)-8,from=HOME_AT??Math.max(MX_PAD-6,to-8);cancelAnimationFrame(MX_RAF);place(from);
   // 스크롤: 이 노선에서 보던 자리 그대로, 처음이면 고른 정거장이 가운데
   const vw=M.clientWidth,px=c=>c*vw/100;SC.scrollLeft=MX_SCR[st]??px(mxX(si))-vw/2;
   const arr=()=>{if(!$('MXL'))return;$('MXL').hidden=SC.scrollLeft<4;$('MXR').hidden=SC.scrollLeft>SC.scrollWidth-SC.clientWidth-4};arr();
@@ -1060,7 +1076,41 @@ function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)ret
   $('MXL').onclick=()=>SC.scrollBy({left:-vw*.6,behavior:'smooth'});$('MXR').onclick=()=>SC.scrollBy({left:vw*.6,behavior:'smooth'});
   mxDragScroll(SC);
   const t0=performance.now(),D=Math.min(1600,500+Math.abs(to-from)*40);
-  W.classList.add('go');(function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;HOME_AT=from+(to-from)*e;place(HOME_AT);if(k<1)MX_RAF=requestAnimationFrame(step);else{W.classList.remove('go');mxPop(M,W,stops[si],mxX(si),mxY(mxX(si)),WW)}})(t0)}
+  W.classList.add('go');(function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;HOME_AT=from+(to-from)*e;place(HOME_AT);if(k<1)MX_RAF=requestAnimationFrame(step);else{W.classList.remove('go');mxPop(M,W,stops[si],Math.max(14,Math.min(WW-14,mxX(si)))+'cqw',mxY(mxX(si))+'%')}})(t0)}
+// 그린 지도 (2026-12-16 시험, 1호선): 한 장 그림(img/map1.webp, 2986×1280) 속 선로를 따라 기차가 달림. 역 건물도 그림에 있어 투명 누름 자리만 올림
+//   PM_PATH: 그림 속 선로 점(그림 픽셀), 모서리를 깎아 매끈하게. PM_ST: 학습 역 [건물 가운데 x,y, 선로 위 멈출 자리 x,y] (그림 1~10역 순서 = 1호선 역 순서)
+const PM_W=2986,PM_H=1280,PM_PATH=[[0,580],[230,680],[500,800],[650,865],[740,878],[820,850],[870,790],[865,720],[820,660],[760,610],[745,560],[790,520],[900,510],[1100,510],[1200,530],[1260,575],[1285,640],[1250,700],[1160,745],[1060,790],[1015,850],[1040,920],[1150,960],[1260,985],[1450,965],[1586,910],[1656,860],[1681,800],[1656,740],[1596,690],[1586,640],[1636,610],[1736,590],[1886,560],[2036,550],[2186,580],[2286,620],[2326,670],[2306,720],[2226,760],[2126,800],[2086,860],[2106,920],[2186,960],[2336,980],[2486,960],[2586,910],[2686,860]],
+  PM_ST=[[390,500,560,830],[820,420,790,525],[1250,430,1220,535],[1360,830,1340,985],[1676,470,1620,620],[1901,860,1680,800],[2050,430,2036,552],[2340,450,2300,640],[2380,850,2336,978],[2760,750,2650,880]];
+const PM=(()=>{let p=PM_PATH;for(let r=0;r<3;r++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]];q.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}q.push(p.at(-1));p=q}
+  const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
+  const at=s=>{s=Math.max(0,Math.min(L.at(-1),s));let i=1;while(i<L.length-1&&L[i]<s)i++;const k=(s-L[i-1])/(L[i]-L[i-1]||1),a=p[i-1],b=p[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[1]-a[1],b[0]-a[0])]};
+  const near=(x,y)=>{let bi=0,bd=1e9;p.forEach((q,i)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;bi=i}});return L[bi]};
+  return{at,near,len:L.at(-1)}})();
+let PM_AT=null;
+function buildPainted(stops,M,SC,W){M.style.backgroundImage='';M.classList.add('pm');W.classList.add('pm');W.innerHTML='';
+  const vw=M.clientWidth,mh=M.clientHeight,ww=Math.max(vw,mh*PM_W/PM_H),wh=ww*PM_H/PM_W;W.style.width=ww+'px';W.style.height=wh+'px';W.style.marginTop=(mh-wh)*.5+'px';const X=x=>x/PM_W*100+'%',Y=y=>y/PM_H*100+'%';
+  // 역 자리(선로 위 거리): 학습 역은 그림 속 역, 복습 역·종점은 앞뒤 역 사이·끝에 작은 표지
+  let gi=0;const S=stops.map(x=>x.t==='g'?PM.near(PM_ST[gi][2],PM_ST[gi++][3]):null);
+  S.forEach((v,i)=>{if(v==null)S[i]=i===stops.length-1&&stops[i].t==='f'?PM.len-40:((S[i-1]??0)+(S.slice(i+1).find(z=>z!=null)??PM.len))/2});
+  gi=0;stops.forEach((x,i)=>{const done=stopDone(x);let b;
+    if(x.t==='g'){const h=PM_ST[gi++];b=el('button',`pm-stn ${done?'done':'todo'} ${x.id===HOME_SEL?'sel':''}`,`<span class="mx-ok">✓</span>`);b.style.left=X(h[0]);b.style.top=Y(h[1])}
+    else{const[px,py]=PM.at(S[i]);b=el('button',`route-stop mx-stn pm-sm k-${x.t} ${done?'done':'todo'} ${x.id===HOME_SEL?'sel':''}`,`<span class="mx-hs"><img src="${x.t==='r'?'img/ui_review.webp':'img/ui_station.webp'}" alt="">${x.t==='f'?`<img class="mx-tro" src="img/ui_trophy.webp" alt="">`:'<span class="mx-stamp">✿</span>'}<span class="mx-ok">✓</span></span><span class="mx-nm">${x.t==='f'?'종점':'복습'}</span>`);b.style.left=X(px);b.style.top=Y(py+45)} // 복습·종점 표지는 선로 아래 풀밭에
+    b.setAttribute('aria-label',`${stopLabel(x)}${done?', 완료':''}`);b.onclick=()=>{if(MX_DRAG)return;sfx('tap');HOME_SEL=x.id;goHome()};W.append(b)});
+  mxLife(M,stops[0].st);
+  const cg=stops.filter(x=>x.t==='g'&&stopDone(x)&&(LOAD_FX!=null?x.g.i===LOAD_FX:x.id===HOME_SEL)).slice(0,1),NC=1+cg.length;
+  W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC0"><img src="ieum/art/eng.webp" alt=""></div>`+cg.map((x,k)=>`<div class="mx-car${x.g.i===LOAD_FX?' new':''}" id="MXC${k+1}"><img src="ieum/art/box.webp" alt="">${stk(x.g.chars)}</div>`).join(''));LOAD_FX=null;
+  const gap=6.7*vw/100*PM_W/ww;  // 칸 사이(그림 픽셀)
+  const place=a=>{for(let k=0;k<NC;k++){const[x,y,t]=PM.at(a-k*gap),c=$('MXC'+k),l=Math.abs(t)>Math.PI/2,d=t*180/Math.PI;
+    c.style.left=X(x);c.style.top=Y(y);c.style.transform=`rotate(${l?d-180:d}deg)`;c.classList.toggle('fl',l)}};
+  const si=stops.findIndex(x=>x.id===HOME_SEL),to=S[si],from=PM_AT??Math.max(0,to-300);cancelAnimationFrame(MX_RAF);place(from);
+  SC.scrollLeft=MX_SCR['초급1']??PM.at(to)[0]/PM_W*ww-vw/2;
+  const arr=()=>{$('MXL').hidden=SC.scrollLeft<4;$('MXR').hidden=SC.scrollLeft>SC.scrollWidth-SC.clientWidth-4};arr();
+  SC.onscroll=()=>{MX_SCR['초급1']=SC.scrollLeft;arr()};
+  $('MXL').onclick=()=>SC.scrollBy({left:-vw*.6,behavior:'smooth'});$('MXR').onclick=()=>SC.scrollBy({left:vw*.6,behavior:'smooth'});
+  mxDragScroll(SC);
+  const t0=performance.now(),D=Math.min(3500,600+Math.abs(to-from)*1.2);
+  W.classList.add('go');(function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;PM_AT=from+(to-from)*e;place(PM_AT);if(k<1)MX_RAF=requestAnimationFrame(step);
+    else{W.classList.remove('go');const x=stops[si],g=x.t==='g'?PM_ST[stops.slice(0,si+1).filter(z=>z.t==='g').length-1]:null,[px,py]=g?[g[0],g[1]-130]:PM.at(to).slice(0,2).map((v,j)=>j?v+30:v);mxPop(M,W,x,X(px),Y(py),'-50% -100%')}})(t0)}
 // 마우스로 끌어 옆으로 밀기(태블릿 손가락은 브라우저가 알아서 밂). 끌고 나서 손을 떼면 역 누름으로 치지 않음
 let MX_DRAG=false;
 function mxDragScroll(SC){let x0=null,s0=0;
@@ -1068,9 +1118,9 @@ function mxDragScroll(SC){let x0=null,s0=0;
   SC.onpointermove=e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>6)MX_DRAG=true;if(MX_DRAG)SC.scrollLeft=s0-dx};
   SC.onpointerup=SC.onpointerleave=()=>{x0=null;setTimeout(()=>MX_DRAG=false,0)}}
 // 기차가 정거장에 닿으면 그 위에 말풍선: 만날 글자 + 출발 버튼
-function mxPop(M,W,x,cx,cy,WW){W.querySelector('.mx-pop')?.remove();const d=stopDone(x),op=stopOpen(x),fin=x.t==='f';
+function mxPop(M,W,x,left,top,tr){W.querySelector('.mx-pop')?.remove();const d=stopDone(x),op=stopOpen(x),fin=x.t==='f';
   const b=el('div','mx-pop',`<button class="big-btn"${!op?' disabled':''} aria-label="${stopLabel(x)} ${!op?'아직 안 열림':'출발'}">${!op?(fin?'역을 다 끝내면 열려요':'앞 역을 먼저 해요'):`${ico('train')} ${d?'다시 가기':'출발!'}`}</button>`);
-  b.style.left=Math.max(14,Math.min(WW-14,cx))+'cqw';b.style.top=cy+'%';b.querySelector('button').onclick=e=>{e.stopPropagation();sfx('tap');goSel()};b.style.animation='none';W.append(b);
+  b.style.left=left;b.style.top=top;if(tr)b.style.translate=tr;b.querySelector('button').onclick=e=>{e.stopPropagation();sfx('tap');goSel()};b.style.animation='none';W.append(b);
   const r=b.getBoundingClientRect(),m=M.getBoundingClientRect(),dy=r.bottom>m.bottom-6?m.bottom-6-r.bottom:r.top<m.top+6?m.top+6-r.top:0;if(dy)b.style.marginTop=dy+'px';b.style.animation=''} // 효과 없이 실제 크기로 재고 나서 튀어나오게 // 지도 밖으로 잘리지 않게
 // 노선마다 조금씩 움직이는 것들 (지도 친구 그림 img/ui_cr_*.webp, 시트 58. 낱말 그림 w:는 재사용)
 // [그림, 움직임, 위치, 시작 늦춤(초), 한 바퀴(초)]. right/left: 그 쪽으로 가로지름(위치=세로 %), bob: 제자리 둥실(위치=[가로,세로]), rise: 아래에서 떠오름(위치=가로 %). 누르면 통통 튀고 소리
@@ -1086,7 +1136,11 @@ function mxLife(M,st){M.insertAdjacentHTML('beforeend','<i class="mx-cloud" styl
   (MX_LIFE[st]||[]).forEach(([n,k,v,d=0,t=20])=>{const nm=n.replace('w:',''),f=MX_FACE[nm],flip=(k==='right'&&f==='L')||(k==='left'&&f==='R');
     const e=el('span',`mx-life ${k} cr-${nm}`,''),im=el('img',flip?'flip':'','');im.src=n.startsWith('w:')?`img/w${wkey(nm)}.webp`:`img/ui_cr_${n}.webp`;im.alt='';e.append(im);
     if(k==='bob'){e.style.left=v[0]+'%';e.style.top=v[1]+'%';e.style.setProperty('--d',-Math.random()*3+'s')}else{(k==='rise'?e.style.left=v+'%':e.style.top=v+'%');e.style.setProperty('--d',-d+'s');e.style.setProperty('--t',t+'s')}
-    e.onclick=()=>{sfx('pop');im.classList.remove('boing');void im.offsetWidth;im.classList.add('boing')};M.append(e)})}
+    e.onclick=ev=>{ev.stopPropagation();if(im.classList.contains('popd'))return; // 2026-12-13 사용자 「1호선 동물 누르면 반응」: 지도 위로 올려 누를 수 있게(전엔 밀기 층에 가려 안 눌림), 동물마다 몸짓 + 하트
+      const a=nm==='風船'?'popd':/bunny|mole|cat|dog|crab|snail/.test(nm)?'hop':/butterfly|bee|sparrow|bird|gull|fairy|firefly/.test(nm)?'spin':'boing';
+      sfx('pop');im.classList.remove('boing','hop','spin');void im.offsetWidth;im.classList.add(a);
+      if(a==='popd')setTimeout(()=>im.classList.remove('popd'),2500); // 풍선은 터졌다가 조금 뒤 다시
+      const r=e.getBoundingClientRect(),m=M.getBoundingClientRect(),h=el('i','mx-heart',a==='popd'?'✨':pick(['💛','💖','🎵','✨']));h.style.left=(r.left+r.width/2-m.left)+'px';h.style.top=(r.top-m.top)+'px';M.append(h);setTimeout(()=>h.remove(),1000)};M.append(e)})}
 // 고른 역을 그대로 시작 (2026-12-10: 다음 역을 고르면 예전 「복습날」로 빠져 다른 글자가 나왔음. 복습은 복습 역이 맡는다)
 function goSel(){const x=stopById(HOME_SEL);if(!x||!stopOpen(x))return;if(x.t==='r')return beginReview(x);if(x.t==='f')return beginFinal(x);replay(x.g.i)}
 
