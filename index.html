@@ -575,12 +575,17 @@ body:has(#app.study){overflow:hidden}
 .lesson-head .lp-segs{gap:8px}.lesson-head .lp-segs i{height:14px}
 /* 긴 지도 (2026-12-06): 보이는 지도(.mx-map, cqw 기준) 안에서 .mx-scroll이 옆으로 밀리고, .mx-world에 선로·정거장·소품·기차. 구름·지도 친구는 밀리지 않는 뒤쪽 */
 .mx-scroll{position:absolute;inset:0;z-index:3;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab}.mx-scroll::-webkit-scrollbar{display:none}
-.mx-world{position:relative;height:100%}.mx-world.pm{background:url(img/map1.webp) 0 0/100% 100%}.mx-map.pm{background:#bfe3f2}.mx-map.pm .mx-cloud{display:none}
+.mx-world{position:relative;height:100%}.mx-world.pm{background:0 0/100% 100% no-repeat}.mx-map.pm{background:#bfe3f2}.mx-map.pm .mx-cloud{display:none}
 .pm-stn{position:absolute;z-index:3;translate:-50% -50%;width:9%;aspect-ratio:1.15;background:none;border:0;box-shadow:none;min-height:0;border-radius:22%;padding:0;cursor:pointer} /* 그린 지도: 그림 속 역 건물 위 투명 누름 자리 */
 .pm-stn.sel{box-shadow:0 0 0 .5cqw #ffd54a,0 0 2.5cqw #ffd54a;animation:pmglow 1.2s ease-in-out infinite}@keyframes pmglow{50%{box-shadow:0 0 0 .3cqw #ffd54a,0 0 1cqw #ffd54a}}
+.pm-lab{position:absolute;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;background:#fdf3dc;border:.18cqw solid #b98d5e;border-radius:.7cqw;padding:.15cqw .7cqw;font-size:max(11px,1cqw);line-height:1.25;color:#5a3a22;white-space:nowrap;box-shadow:0 .2cqw 0 #6a4a2a33;pointer-events:none}.pm-lab b{font-weight:400} /* 4호선: 게임이 쓰는 역 이름표(그림 이름표 모양) */
 .pm-stn .mx-ok{right:4%;top:4%}.pm-stn.done .mx-ok{display:block}
 .route-stop.mx-stn.pm-sm{width:7cqw;transform:translate(-50%,0)}.route-stop.mx-stn.pm-sm.sel{transform:translate(-50%,0) scale(1.12)}.route-stop.mx-stn.pm-sm:active{transform:translate(-50%,.3cqw)}.pm-sm .mx-hs{width:4cqw}.route-stop.pm-sm.k-f .mx-hs{width:5cqw}.pm-sm .mx-nm{font-size:max(13px,1.3cqw);padding:0 .8cqw}.pm-sm .mx-tro{width:2.6cqw!important;right:-1cqw;top:-1.2cqw}
-.mx-car.fl img{scale:-1 1}.mx-world>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mx-car img{transition:scale .35s ease-in-out}.mx-car.fl img{scale:-1 1}
+/* 2026-12-16 사용자 「동화풍 기차가 꼬불꼬불 길을 따라 자연스럽게」: 새 기차 그림(img/train_eng·train_car.webp) + 굴뚝 김. 김은 기차 뒤로 흩어짐, 달릴 때 더 빨리 */
+.mx-puff{position:absolute;left:62%;top:-14%;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffffff2 35%,#fff0 70%);opacity:0;pointer-events:none;--dx:-90%;animation:mxpuff 2.4s ease-out infinite}
+.mx-puff:nth-of-type(2){animation-delay:-.8s}.mx-puff:nth-of-type(3){animation-delay:-1.6s}.mx-car.fl .mx-puff{left:14%;--dx:90%}.mx-car:not(#MXC0){margin-top:-3.3cqw}.go .mx-puff{animation-duration:1.1s}
+@keyframes mxpuff{0%{opacity:0;transform:translate(0,0) scale(.35)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),-130%) scale(1.5)}}.mx-world>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mx-arr{position:absolute;top:50%;z-index:5;translate:0 -50%;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;font-size:40px;line-height:1;background:#fffdf7e6;border:2px solid #e6d6b8;box-shadow:0 4px 0 #0001;color:var(--ink)}.mx-arr.l{left:8px}.mx-arr.r{right:8px}.mx-arr[hidden]{display:none}
 /* 복습 역 (2026-12-06): 종 달린 칠판 교실(img/ui_review.webp, 정면). 칠판에 앞 역들 한자를 한 줄씩 분필로, 끝내면 꽃 도장 */
 .mx-cb{position:absolute;left:21.7%;top:47.7%;width:56.4%;height:32.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15cqw;color:#f6f2e2;text-shadow:0 0 .25cqw #fff8;font-size:1.45cqw;line-height:1;letter-spacing:.12em;white-space:nowrap;font-weight:400}.mx-cb.r3{font-size:1.05cqw;gap:.05cqw}.mx-cb i{font-style:normal}
@@ -972,6 +977,19 @@ const SFXV={tap:.5,ok:.8,no:.45,pop:.8,bonk:.8,star:.4,combo:.7},BUF={};
 function loadSfx(){try{const a=AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
   Object.keys(SFXV).forEach(k=>fetch(`sound/sfx/${k}.mp3`).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(d=>BUF[k]=d).catch(()=>{}))}catch(e){}}
 function play(k){const b=BUF[k];if(!b||!AC||AC.state!=='running')return false;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=SFXV[k];s.buffer=b;s.connect(g).connect(AC.destination);s.start();return true}
+// 기차 소리 (2026-12-16 사용자 「칙칙폭폭」, 파일 없이 합성): 출발 기적 「뿌우」 + 달리는 동안 칙-칙-폭-폭. 빨리 달릴 때 박자가 빨라지고 설 때 느려짐. 새로 달리면 앞 소리는 줄여 끔
+let TR_G=null;
+function trainSfx(ms){try{const a=AC;if(!a||a.state!=='running'||ms<400)return;const t0=a.currentTime;
+  if(TR_G){TR_G.gain.setTargetAtTime(0,t0,.05)}const G=TR_G=a.createGain();G.gain.value=4.5;G.connect(a.destination);
+  const nb=a.createBuffer(1,a.sampleRate*.25,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const puff=(t,f,v,len)=>{const n=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();n.buffer=nb;b.type='bandpass';b.frequency.value=f;b.Q.value=1.2;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+len);n.connect(b).connect(g).connect(G);n.start(t);n.stop(t+len+.02)};
+  const whistle=t=>[[740,.07],[932,.05]].forEach(([f,v])=>{const o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.type='triangle';o.frequency.value=f;l.frequency.value=6;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.06);g.gain.setValueAtTime(v,t+.42);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(G);o.start(t);l.start(t);o.stop(t+.75);l.stop(t+.75)});
+  whistle(t0);const T=ms/1000;let t=.25,k=0;
+  while(t<T){const p=t/T,sp=Math.sin(Math.PI*Math.min(1,p*1.15)); // 0→1→0: 출발·도착 느리게
+    const pok=k%4>1;puff(t0+t,pok?650:2600,pok?.22:.12,pok?.14:.07);t+=.34-.2*sp;k++}
+  }catch(e){}}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function sfx(k){if(k==='no')adapt(false);try{if(!play(k))SFX[k]&&SFX[k]()}catch(e){}if(k==='ok'||k==='pop'||k==='bonk')buzz(15);if(k==='combo')buzz([20,40,20])}
 // 맞힌 자리에서 별 가루가 터짐
@@ -1050,7 +1068,7 @@ const MX_THEME={'초급2':['img/map2.jpg','tree2 lamp bench tree2 mailbox kiosk 
 const MX_STEP=19,MX_PAD=22,mxX=i=>MX_PAD+i*MX_STEP,mxY=x=>60+10*Math.cos(Math.PI*(x-MX_PAD)/(2*MX_STEP)),mxDY=x=>-10*Math.PI/(2*MX_STEP)*Math.sin(Math.PI*(x-MX_PAD)/(2*MX_STEP));  // 정거장 높이 70·60·50·60 차례로 (완만한 물결)
 let MX_SCR={};  // 노선별 지도 스크롤 자리 (정거장을 눌러 다시 그려도 그대로)
 function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)return;const n=stops.length,WW=MX_PAD*2+(n-1)*MX_STEP,st=stops[0].st;
-  if(st==='초급1')return buildPainted(stops,M,SC,W);W.classList.remove('pm');M.classList.remove('pm');W.style.height=W.style.marginTop='';
+  if(PMAPS[st])return buildPainted(stops,M,SC,W);W.classList.remove('pm');M.classList.remove('pm');W.style.height=W.style.marginTop='';
   const th=MX_THEME[st];M.style.backgroundImage=th?`url(${th[0]})`:'';W.style.width=WW+'cqw';
   let d='';for(let x=-2;x<=WW+2;x+=.5)d+=(d?'L':'M')+x.toFixed(1)+' '+mxY(x).toFixed(2)+' ';
   W.innerHTML=`<svg viewBox="0 0 ${WW} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#8a5a3a" stroke-width="15" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#e9cfa6" stroke-width="9" stroke-dasharray="3 13" vector-effect="non-scaling-stroke"/></svg>`;
@@ -1065,7 +1083,7 @@ function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)ret
   mxLife(M,st);
   // 2026-12-13 사용자: 역마다 배운 한자를 기차에 싣고 감. 방금 끝낸 역 칸은 떨어지며 실림
   const cg=stops.filter(x=>x.t==='g'&&stopDone(x)&&(LOAD_FX!=null?x.g.i===LOAD_FX:x.id===HOME_SEL)).slice(0,1),NC=1+cg.length; // 2026-12-13 사용자 「열차가 역을 안 가리게」(1안): 지도에는 기관차 + 고른 역(방금 끝낸 역) 칸 하나만. 노선 전체 화물칸은 도착 화면과 「내 기차」에서
-  W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC0"><img src="ieum/art/eng.webp" alt=""></div>`+cg.map((x,k)=>`<div class="mx-car${x.g.i===LOAD_FX?' new':''}${cg.length>4?' sm':''}" id="MXC${k+1}"><img src="ieum/art/box.webp" alt="">${stk(x.g.chars)}</div>`).join(''));LOAD_FX=null;
+  W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC0"><img src="img/train_eng.webp" alt=""><i class="mx-puff"></i><i class="mx-puff"></i><i class="mx-puff"></i></div>`+cg.map((x,k)=>`<div class="mx-car${x.g.i===LOAD_FX?' new':''}${cg.length>4?' sm':''}" id="MXC${k+1}"><img src="img/train_car.webp" alt="">${stk(x.g.chars)}</div>`).join(''));LOAD_FX=null;
   const place=a=>{const mw=M.clientWidth/100,mh=M.clientHeight/100;for(let k=0;k<NC;k++){const x=a-k*6.7,c=$('MXC'+k),ang=Math.atan2(mxDY(x)*mh,mw)*180/Math.PI;
     c.style.left=x+'cqw';c.style.top=mxY(x)+'%';c.style.transform=`rotate(${ang}deg)`}};
   const si=stops.findIndex(x=>x.id===HOME_SEL),to=mxX(si)-8,from=HOME_AT??Math.max(MX_PAD-6,to-8);cancelAnimationFrame(MX_RAF);place(from);
@@ -1075,41 +1093,50 @@ function buildMap(stops){const M=$('MXMAP'),SC=$('MXS'),W=$('MXW');if(!M||!W)ret
   SC.onscroll=()=>{MX_SCR[st]=SC.scrollLeft;arr()};
   $('MXL').onclick=()=>SC.scrollBy({left:-vw*.6,behavior:'smooth'});$('MXR').onclick=()=>SC.scrollBy({left:vw*.6,behavior:'smooth'});
   mxDragScroll(SC);
-  const t0=performance.now(),D=Math.min(1600,500+Math.abs(to-from)*40);
+  const t0=performance.now(),D=Math.min(1600,500+Math.abs(to-from)*40);if(to!==from)trainSfx(D);
   W.classList.add('go');(function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;HOME_AT=from+(to-from)*e;place(HOME_AT);if(k<1)MX_RAF=requestAnimationFrame(step);else{W.classList.remove('go');mxPop(M,W,stops[si],Math.max(14,Math.min(WW-14,mxX(si)))+'cqw',mxY(mxX(si))+'%')}})(t0)}
 // 그린 지도 (2026-12-16 시험, 1호선): 한 장 그림(img/map1.webp, 2986×1280) 속 선로를 따라 기차가 달림. 역 건물도 그림에 있어 투명 누름 자리만 올림
 //   PM_PATH: 그림 속 선로 점(그림 픽셀), 모서리를 깎아 매끈하게. PM_ST: 학습 역 [건물 가운데 x,y, 선로 위 멈출 자리 x,y] (그림 1~10역 순서 = 1호선 역 순서)
-const PM_W=2986,PM_H=1280,PM_PATH=[[0,580],[230,680],[500,800],[650,865],[740,878],[820,850],[870,790],[865,720],[820,660],[760,610],[745,560],[790,520],[900,510],[1100,510],[1200,530],[1260,575],[1285,640],[1250,700],[1160,745],[1060,790],[1015,850],[1040,920],[1150,960],[1260,985],[1450,965],[1586,910],[1656,860],[1681,800],[1656,740],[1596,690],[1586,640],[1636,610],[1736,590],[1886,560],[2036,550],[2186,580],[2286,620],[2326,670],[2306,720],[2226,760],[2126,800],[2086,860],[2106,920],[2186,960],[2336,980],[2486,960],[2586,910],[2686,860]],
-  PM_ST=[[390,500,560,830],[820,420,790,525],[1250,430,1220,535],[1360,830,1340,985],[1676,470,1620,620],[1901,860,1680,800],[2050,430,2036,552],[2340,450,2300,640],[2380,850,2336,978],[2760,750,2650,880]];
-const PM=(()=>{let p=PM_PATH;for(let r=0;r<3;r++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]];q.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}q.push(p.at(-1));p=q}
-  const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
-  const at=s=>{s=Math.max(0,Math.min(L.at(-1),s));let i=1;while(i<L.length-1&&L[i]<s)i++;const k=(s-L[i-1])/(L[i]-L[i-1]||1),a=p[i-1],b=p[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[1]-a[1],b[0]-a[0])]};
+// 노선별 그린 지도: img 그림, w·h 그림 크기, path 그림 속 선로 점(그림 픽셀), st 학습 역 [건물 가운데 x,y, 선로 위 멈출 자리 x,y] (그림 속 역 순서 = 노선 역 순서)
+const PMAPS={'초급1':{img:'img/map1.webp',w:2986,h:1280,path:[[0,580],[230,680],[500,800],[650,865],[740,878],[820,850],[870,790],[865,720],[820,660],[760,610],[745,560],[790,520],[900,510],[1100,510],[1200,530],[1260,575],[1285,640],[1250,700],[1160,745],[1060,790],[1015,850],[1040,920],[1150,960],[1260,985],[1450,965],[1586,910],[1656,860],[1681,800],[1656,740],[1596,690],[1586,640],[1636,610],[1736,590],[1886,560],[2036,550],[2186,580],[2286,620],[2326,670],[2306,720],[2226,760],[2126,800],[2086,860],[2106,920],[2186,960],[2336,980],[2486,960],[2586,910],[2686,860]],st:[[390,500,560,830],[820,420,790,525],[1250,430,1220,535],[1360,830,1340,985],[1676,470,1620,620],[1901,860,1680,800],[2050,430,2036,552],[2340,450,2300,640],[2380,850,2336,978],[2760,750,2650,880]]},
+  '초급2':{img:'img/pmap2.webp',w:3168,h:1344,path:[[0,623],[133,683],[267,743],[400,803],[533,850],[667,883],[773,890],[853,863],[900,803],[893,737],[840,677],[800,630],[807,590],[853,557],[960,537],[1093,537],[1200,557],[1280,583],[1340,630],[1347,683],[1300,730],[1200,777],[1120,830],[1093,897],[1120,963],[1200,1003],[1333,1023],[1467,1023],[1584,1020],[1664,977],[1744,923],[1784,857],[1771,777],[1711,723],[1697,677],[1744,637],[1851,617],[1984,597],[2117,586],[2251,590],[2357,610],[2437,650],[2471,703],[2451,750],[2384,783],[2291,823],[2237,877],[2231,937],[2277,990],[2384,1023],[2517,1017],[2651,987],[2784,950],[2851,933]],st:[[307,497,300,763],[960,430,960,537],[1400,430,1340,630],[1427,830,1467,1023],[1797,470,1704,690],[1997,910,1784,857],[2184,470,2117,586],[2504,470,2330,602],[2904,483,2580,1005],[2970,830,2830,940]]},
+  '중급':{img:'img/pmap3.webp',w:3168,h:1344,path:[[0,617],[133,674],[267,737],[400,803],[533,857],[667,883],[753,887],[827,837],[873,770],[820,703],[789,637],[813,577],[880,547],[1000,530],[1133,530],[1253,550],[1340,590],[1363,650],[1333,710],[1253,757],[1160,797],[1100,850],[1083,917],[1120,977],[1200,1010],[1267,1027],[1584,1030],[1664,990],[1744,937],[1784,870],[1771,803],[1717,750],[1691,703],[1731,657],[1851,623],[1984,597],[2144,583],[2291,583],[2397,617],[2457,670],[2464,730],[2411,777],[2304,817],[2237,870],[2224,923],[2264,977],[2357,1023],[2491,1043],[2651,1017],[2784,963],[2877,883],[2931,817],[2951,750]],st:[[240,430,230,715],[853,450,1000,530],[1267,470,1253,550],[1797,497,1800,633],[1937,430,2050,590],[2371,470,2397,617],[2917,510,2951,750],[387,963,400,803],[907,950,873,770],[1413,990,1267,1027],[2024,910,1784,870],[2544,870,2357,1023],[2944,1017,2877,883]]},
+  '고급':{img:'img/pmap4.webp',w:3168,h:1344,labels:true,path:[[0,610],[160,680],[320,760],[500,840],[700,900],[840,880],[920,800],[910,720],[840,660],[790,600],[820,550],[940,524],[1120,530],[1280,560],[1360,640],[1340,740],[1200,820],[1100,880],[1090,960],[1180,1020],[1360,1040],[1540,1020],[1700,960],[1760,880],[1720,780],[1700,700],[1760,640],[1920,600],[2120,580],[2300,590],[2440,640],[2480,720],[2420,800],[2280,850],[2220,920],[2260,1000],[2400,1040],[2600,1020],[2760,960],[2860,920]],st:[[260,460,260,730],[580,690,640,880],[1080,340,940,524],[1360,430,1280,560],[1760,490,1760,640],[1470,820,1360,1040],[2120,400,2120,580],[1880,1120,1700,960],[2030,880,2220,920],[2550,470,2440,640],[2520,840,2600,1020],[2940,770,2760,960],[2940,1120,2860,920]]}};  // 3호선 바닷가(원본 assets img/raw/map3/). 4호선 동화 숲: 그림이 이름표를 자꾸 틀려 글자 없이 그리고 이름표는 게임이 씀(labels)  // 2호선: 2026-12-16 nano_banana_2, 1호선 그림을 그림체 참고로(원본 assets img/raw/map2/)
+// 선로 점 → 모서리를 깎아 매끈한 길. at(s): 길 위 거리 s의 자리와 방향(앞뒤 30px로 재서 꺾인 데서 덜컥대지 않게)
+function pmGeo(path){let p=path;for(let r=0;r<3;r++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]];q.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}q.push(p.at(-1));p=q}
+  const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const len=L.at(-1);
+  const pos=s=>{s=Math.max(0,Math.min(len,s));let i=1;while(i<L.length-1&&L[i]<s)i++;const k=(s-L[i-1])/(L[i]-L[i-1]||1),a=p[i-1],b=p[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
+  const at=s=>{const[x,y]=pos(s),f=pos(s+30),r=pos(s-30);return[x,y,Math.atan2(f[1]-r[1],f[0]-r[0])]};
   const near=(x,y)=>{let bi=0,bd=1e9;p.forEach((q,i)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;bi=i}});return L[bi]};
-  return{at,near,len:L.at(-1)}})();
-let PM_AT=null;
-function buildPainted(stops,M,SC,W){M.style.backgroundImage='';M.classList.add('pm');W.classList.add('pm');W.innerHTML='';
+  return{at,near,len}}
+let PM_AT={},PM_DIR={};
+function buildPainted(stops,M,SC,W){const st=stops[0].st,C=PMAPS[st],PM=C.geo||(C.geo=pmGeo(C.path)),PM_W=C.w,PM_H=C.h,PM_ST=C.st;M.style.backgroundImage='';W.style.backgroundImage=`url(${C.img})`;M.classList.add('pm');W.classList.add('pm');W.innerHTML='';
   const vw=M.clientWidth,mh=M.clientHeight,ww=Math.max(vw,mh*PM_W/PM_H),wh=ww*PM_H/PM_W;W.style.width=ww+'px';W.style.height=wh+'px';W.style.marginTop=(mh-wh)*.5+'px';const X=x=>x/PM_W*100+'%',Y=y=>y/PM_H*100+'%';
   // 역 자리(선로 위 거리): 학습 역은 그림 속 역, 복습 역·종점은 앞뒤 역 사이·끝에 작은 표지
   let gi=0;const S=stops.map(x=>x.t==='g'?PM.near(PM_ST[gi][2],PM_ST[gi++][3]):null);
-  S.forEach((v,i)=>{if(v==null)S[i]=i===stops.length-1&&stops[i].t==='f'?PM.len-40:((S[i-1]??0)+(S.slice(i+1).find(z=>z!=null)??PM.len))/2});
+  S.forEach((v,i)=>{if(v==null)S[i]=i===stops.length-1&&stops[i].t==='f'?PM.len-230:((S[i-1]??0)+(S.slice(i+1).find(z=>z!=null)??PM.len))/2});
   gi=0;stops.forEach((x,i)=>{const done=stopDone(x);let b;
-    if(x.t==='g'){const h=PM_ST[gi++];b=el('button',`pm-stn ${done?'done':'todo'} ${x.id===HOME_SEL?'sel':''}`,`<span class="mx-ok">✓</span>`);b.style.left=X(h[0]);b.style.top=Y(h[1])}
+    if(x.t==='g'){const h=PM_ST[gi++];b=el('button',`pm-stn ${done?'done':'todo'} ${x.id===HOME_SEL?'sel':''}`,`<span class="mx-ok">✓</span>`);b.style.left=X(h[0]);b.style.top=Y(h[1]);if(C.labels){const L=el('span','pm-lab',`${gi}. ${x.name} 역<b class="hj">[${x.g.chars.join('')}]</b>`);L.style.left=X(h[0]);L.style.top=Y(h[1]+105>PM_H*.82?h[1]-110:h[1]+105);W.append(L)}}
     else{const[px,py]=PM.at(S[i]);b=el('button',`route-stop mx-stn pm-sm k-${x.t} ${done?'done':'todo'} ${x.id===HOME_SEL?'sel':''}`,`<span class="mx-hs"><img src="${x.t==='r'?'img/ui_review.webp':'img/ui_station.webp'}" alt="">${x.t==='f'?`<img class="mx-tro" src="img/ui_trophy.webp" alt="">`:'<span class="mx-stamp">✿</span>'}<span class="mx-ok">✓</span></span><span class="mx-nm">${x.t==='f'?'종점':'복습'}</span>`);b.style.left=X(px);b.style.top=Y(py+45)} // 복습·종점 표지는 선로 아래 풀밭에
     b.setAttribute('aria-label',`${stopLabel(x)}${done?', 완료':''}`);b.onclick=()=>{if(MX_DRAG)return;sfx('tap');HOME_SEL=x.id;goHome()};W.append(b)});
-  mxLife(M,stops[0].st);
+  if(st==='초급1')mxLife(M,st); // 2호선부터는 그림에 버스·동물이 이미 있어 예전 지도 친구(그림체 다름)는 안 띄움
   const cg=stops.filter(x=>x.t==='g'&&stopDone(x)&&(LOAD_FX!=null?x.g.i===LOAD_FX:x.id===HOME_SEL)).slice(0,1),NC=1+cg.length;
-  W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC0"><img src="ieum/art/eng.webp" alt=""></div>`+cg.map((x,k)=>`<div class="mx-car${x.g.i===LOAD_FX?' new':''}" id="MXC${k+1}"><img src="ieum/art/box.webp" alt="">${stk(x.g.chars)}</div>`).join(''));LOAD_FX=null;
+  W.insertAdjacentHTML('beforeend',`<div class="mx-car" id="MXC0"><img src="img/train_eng.webp" alt=""><i class="mx-puff"></i><i class="mx-puff"></i><i class="mx-puff"></i></div>`+cg.map((x,k)=>`<div class="mx-car${x.g.i===LOAD_FX?' new':''}" id="MXC${k+1}"><img src="img/train_car.webp" alt="">${stk(x.g.chars)}</div>`).join(''));LOAD_FX=null;
   const gap=6.7*vw/100*PM_W/ww;  // 칸 사이(그림 픽셀)
-  const place=a=>{for(let k=0;k<NC;k++){const[x,y,t]=PM.at(a-k*gap),c=$('MXC'+k),l=Math.abs(t)>Math.PI/2,d=t*180/Math.PI;
-    c.style.left=X(x);c.style.top=Y(y);c.style.transform=`rotate(${l?d-180:d}deg)`;c.classList.toggle('fl',l)}};
-  const si=stops.findIndex(x=>x.id===HOME_SEL),to=S[si],from=PM_AT??Math.max(0,to-300);cancelAnimationFrame(MX_RAF);place(from);
-  SC.scrollLeft=MX_SCR['초급1']??PM.at(to)[0]/PM_W*ww-vw/2;
+  // 2026-12-16 사용자 「커브 돌 때 모션이 이상, 자연스럽게」: 가는 쪽을 보고(뒤로 가면 돌아섬), 좌우 뒤집기는 확실히 바뀔 때만 천천히, 기울기는 ±34도까지·조금씩 따라감
+  const nrm=r=>Math.atan2(Math.sin(r),Math.cos(r));
+  const place=(a,dir,snap)=>{for(let k=0;k<NC;k++){const[x,y,t]=PM.at(a-dir*k*gap),c=$('MXC'+k),h=dir>0?t:t+Math.PI,hx=Math.cos(h);
+    if(c._l==null||snap)c._l=hx<0;else if(hx<-.25)c._l=true;else if(hx>.25)c._l=false;
+    const g=Math.max(-.6,Math.min(.6,nrm(c._l?h-Math.PI:h)));c._a=c._a==null||snap?g:c._a+nrm(g-c._a)*.18;
+    c.style.left=X(x);c.style.top=Y(y);c.style.transform=`rotate(${c._a}rad)`;c.classList.toggle('fl',c._l)}};
+  const si=stops.findIndex(x=>x.id===HOME_SEL),to=S[si],from=PM_AT[st]??Math.max(0,to-300),dir=to>from?1:to<from?-1:(PM_DIR[st]||1);PM_DIR[st]=dir;cancelAnimationFrame(MX_RAF);place(from,dir,true);
+  SC.scrollLeft=MX_SCR[st]??PM.at(to)[0]/PM_W*ww-vw/2;
   const arr=()=>{$('MXL').hidden=SC.scrollLeft<4;$('MXR').hidden=SC.scrollLeft>SC.scrollWidth-SC.clientWidth-4};arr();
-  SC.onscroll=()=>{MX_SCR['초급1']=SC.scrollLeft;arr()};
+  SC.onscroll=()=>{MX_SCR[st]=SC.scrollLeft;arr()};
   $('MXL').onclick=()=>SC.scrollBy({left:-vw*.6,behavior:'smooth'});$('MXR').onclick=()=>SC.scrollBy({left:vw*.6,behavior:'smooth'});
   mxDragScroll(SC);
-  const t0=performance.now(),D=Math.min(3500,600+Math.abs(to-from)*1.2);
-  W.classList.add('go');(function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;PM_AT=from+(to-from)*e;place(PM_AT);if(k<1)MX_RAF=requestAnimationFrame(step);
+  const t0=performance.now(),D=Math.min(8000,900+Math.abs(to-from)*3);trainSfx(D); // 2026-12-16 사용자 「너무 빨리」: 예전 1.2ms/px → 3ms/px
+  W.classList.add('go');(function step(t){if(!$('MXC0'))return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;PM_AT[st]=from+(to-from)*e;place(PM_AT[st],dir);if(k<1)MX_RAF=requestAnimationFrame(step);
     else{W.classList.remove('go');const x=stops[si],g=x.t==='g'?PM_ST[stops.slice(0,si+1).filter(z=>z.t==='g').length-1]:null,[px,py]=g?[g[0],g[1]-130]:PM.at(to).slice(0,2).map((v,j)=>j?v+30:v);mxPop(M,W,x,X(px),Y(py),'-50% -100%')}})(t0)}
 // 마우스로 끌어 옆으로 밀기(태블릿 손가락은 브라우저가 알아서 밂). 끌고 나서 손을 떼면 역 누름으로 치지 않음
 let MX_DRAG=false;
