@@ -664,6 +664,21 @@ button:focus-visible{outline:4px solid #346d95;outline-offset:5px}
 .hl-q{display:flex;align-items:center;justify-content:center;gap:.18em;line-height:1.3}.hl-q button.icon{flex:none;margin-left:.12em}
 .play-cards .game{display:flex;flex-direction:column;align-items:center;line-height:1.3}.play-cards small{min-height:3em}.play-cards .play-go{margin-top:auto}
 
+/* 학습 모션: 머리줄은 고정하고 문제만 짧게 드러내어 위치를 잃지 않게 한다. */
+#app.hl-screen>header,#app.choice-screen>header{animation:none}
+#app.hl-screen>.hl{animation:lesson-fade 180ms ease-out}
+@keyframes lesson-fade{from{opacity:0}to{opacity:1}}
+.hl-screen button,.choice-screen button{transition:scale 120ms ease-out,transform 120ms ease-out,background-color 160ms ease-out,border-color 160ms ease-out,box-shadow 120ms ease-out,opacity 180ms ease-out}
+.hl-screen button:active:not(:disabled),.choice-screen button:active:not(:disabled){scale:.96}
+.choice-screen .card:active:not(:disabled){transform:none}
+.hl .hl-opt.no{pointer-events:none}
+.hl .hl-opt.hit,.choice-screen .card.ok{position:relative}
+.hl .hl-opt.hit::after,.choice-screen .card.ok::after{content:'✓';position:absolute;right:8px;top:8px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#46732c;color:#fff;font:700 22px sans-serif;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  #app.hl-screen *,#app.choice-screen *{animation:none!important;transition:none!important}
+  .hl-screen button:active,.choice-screen button:active{scale:1;transform:none}
+}
+
 /* 너구리와 대사를 위에, 큰 출발 버튼을 아래에 둔다. */
 .mx-map .home-lead .rac-talk{display:grid;grid-template-columns:86px minmax(0,1fr);width:390px;max-width:100%;gap:14px 18px;align-items:center}
 .mx-map .rac-talk>img{grid-column:1;grid-row:1;width:86px;height:auto}
@@ -1359,7 +1374,7 @@ function meet(h,W){const c=CH[h],hq=w=>{const r=[...HW[w][0].replace(/ /g,'')],i
   [...box.children].forEach((b,i)=>b.onclick=()=>{flip(i);say(plain(ws[i]))});
   const talk=()=>sayList([c.hun,...ws.map(plain)],500,i=>{if(i===0)slot();if(i>0){show(i-1);setTimeout(()=>flip(i-1),700)}if(i===ws.length){const sid=SAYID;setTimeout(()=>{if(box.isConnected&&SAYID===sid)NEXT()},2800)}}); // 다 듣고 저절로 다음. 다시 듣기를 누르면 그 읽기가 끝난 뒤로 미룸
   const t0=c.emoji?3000:800;
-  setTimeout(()=>$app.querySelector('.mt-tile')?.classList.add('on'),c.emoji?1400:0); // 그림 먼저 → 한자로 (움직임 줄이기 설정에서도 순서는 지킴)
+  setTimeout(()=>{if(box.isConnected)$app.querySelector('.mt-tile')?.classList.add('on')},c.emoji?1400:0); // 그림 먼저 → 한자로, 떠난 화면의 타이머는 다음 글자를 바꾸지 않음
   setTimeout(()=>box.isConnected&&sfx('magic'),1300);setTimeout(()=>box.isConnected&&talk(),t0); // 그 전에 다음으로 넘어가면 소리 안 냄
   setTimeout(()=>{if(!box.isConnected)return;slot();ws.forEach((_,i)=>{show(i);flip(i)})},t0+ws.length*2500+2500); // 음성 안 될 때 대비
   setTimeout(()=>{if(box.isConnected&&!speechSynthesis.speaking&&!(VOA&&!VOA.paused))NEXT()},t0+ws.length*2500+9000); // 소리가 끝내 안 나도 멈추지 않게
@@ -1449,9 +1464,10 @@ function l1pick(h,ds){const c=CH[h];let first=true;
     <div class="hl-opts mt-ex" id="hlOpts">${shuffle([h,...ds]).map(x=>`<button class="hl-opt hjo" data-h="${x}"><span class="hj">${x}</span></button>`).join('')}</div>
     <img class="hl-rac" id="hlRac" src="img/ui_rac1.webp" alt=""><div class="hl-say" id="hlSay">어떤 한자일까?</div></div>`,'hl-screen l1s');
   const speak=()=>say(c.hun),sid=SAYID;$('hlSpk').onclick=speak;preVO(c.hun);setTimeout(()=>{if(SAYID===sid&&$('hlSpk'))speak()},350);
-  $('hlOpts').querySelectorAll('.hl-opt').forEach(b=>b.onclick=()=>{
+  $('hlOpts').querySelectorAll('.hl-opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+    b.disabled=true;
     if(b.dataset.h!==h){first=false;streak(false);sfx('no');b.classList.add('no');setTimeout(()=>b.className='hl-opt hjo gone',420);$('hlSay').textContent='다시 볼까?';return say('다시 찾아볼까?')}
-    sfx('ok');burst(b);b.classList.add('hit');$('hlOpts').querySelectorAll('.hl-opt:not(.hit)').forEach(x=>x.classList.add('gone'));
+    sfx('ok');burst(b);b.classList.add('hit');$('hlOpts').querySelectorAll('.hl-opt').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('gone')});
     $('hlRac').src='img/ui_rac3.webp';$('hlSay').textContent='잘 찾았어!';if(first)addStar(1);streak(first);say(c.hun);
     const o=$('hlOpts');setTimeout(()=>{if(o.isConnected)NEXT()},1800)})}
 // 숨은 말 찾기 (exp-line1 방식): 글자 하나에 낱말 2개씩, 한 역 6문제. 다시 오면 안 본 낱말부터(S.seen: 글자별 낸 횟수)
@@ -1481,9 +1497,10 @@ function hiddenWord([h,ans,...bad],qi=0,qn=1){const c=CH[h],nm=c.hun, // 훈음 
     <img class="hl-rac" id="hlRac" src="img/ui_rac1.webp" alt=""><div class="hl-say" id="hlSay">어디에 숨었을까?</div>
     ${L1?'':`<span class="hl-cnt">${qi+1} / ${qn}</span>`}</div>`,L1?'hl-screen l1s':'hl-screen');
   const speak=()=>say(c.hun),intro=SES?.stop?'기억나?':`글자 ${GROUPS[c.g].chars.length}개가 숨은 말을 찾아요`,sid=SAYID;$('hlSpk').onclick=speak;preVO(...(qi?[]:[intro]),c.hun,...[ans,...bad].map(w=>HW[w][0]));setTimeout(()=>{if(SAYID===sid&&$('hlSpk'))qi?speak():sayList([intro,c.hun],300)},350); // 역의 첫 문제는 할 일 안내("글자 3개가 숨은 말을 찾아요") 다음에 훈음 (시작 화면을 뺀 대신) // 그 사이 고르거나 화면이 바뀌면 문제 소리를 내지 않음 // 문제는 훈음("메 산")을 녹음으로 (exp-line1 음성판과 같음)
-  $('hlOpts').querySelectorAll('.hl-opt').forEach(b=>b.onclick=()=>{const w=b.dataset.w;
+  $('hlOpts').querySelectorAll('.hl-opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+    b.disabled=true;const w=b.dataset.w;
     if(w!==ans){first=false;streak(false);sfx('no');b.classList.add('no');setTimeout(()=>b.className='hl-opt gone',420);$('hlSay').textContent='다시 볼까?';return say(HW[w][0])}
-    sfx('ok');burst(b);b.classList.add('hit');$('hlOpts').querySelectorAll('.hl-opt:not(.hit)').forEach(x=>x.classList.add('gone'));
+    sfx('ok');burst(b);b.classList.add('hit');$('hlOpts').querySelectorAll('.hl-opt').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('gone')});
     $('hlSlot').className='hl-slot fill';
     $('hlSlot').innerHTML=`${img(ans)}<div class="w">${rd.replace(hl,`<em>${hl}</em>`)}<span class="hj">${[...ans].map(x=>x===h?`<em>${x}</em>`:x).join('')}</span></div>`;
     $('hlRac').src='img/ui_rac3.webp';$('hlSay').textContent='잘 찾았어!';if(first)addStar(1);streak(first);if(SES?.stop)grade(h,first);say(rd) /* 정답 땐 낱말만 한 번 (훈음은 문제에서 이미 말함, 2026-12-04) */;
