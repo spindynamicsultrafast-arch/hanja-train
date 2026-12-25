@@ -2054,7 +2054,7 @@ function fishing(chars){let busy=true;
   const live=()=>[...F.querySelectorAll('.fs2-f:not(.flee):not(.got)')];
   const school=()=>{F.querySelectorAll('.fs2-f').forEach(f=>f.remove());const Q=shuffle([A.h(),...A.opts(A.h(),N-1)]);
     Q.forEach((x,i)=>{const t=(A.first?13:10)*(.85+Math.random()*.3)*A.speed(),f=el('div','fs2-f'+(Math.random()<.5?' r':'')+(A.gold?' gold':''),`<img src="img/ui_fish_${A.gold?'gold':COL[i%3]}.webp" alt=""><b class="hj">${x}</b>`);
-      f.h=x;f.style.top=(27+i*(58/Q.length))+'%';f.style.setProperty('--t',t+'s');f.style.setProperty('--d',-t*Math.random()+'s');F.append(f)})};
+      f.h=x;f.c=COL[i%3];f.style.top=(27+i*(58/Q.length))+'%';f.style.setProperty('--t',t+'s');f.style.setProperty('--d',-t*Math.random()+'s');F.append(f)})};
   // 배를 물고기 위로 옮기고 줄을 그 높이까지 내림
   const anim=c=>{BOAT.classList.remove('yank','tug','cheer');void BOAT.offsetWidth;BOAT.classList.add(c)};
   const wander=()=>{if(!A.on())return;setTimeout(wander,3800+Math.random()*1500);if(busy)return;const W=F.clientWidth-BOAT.offsetWidth,x=Math.random()*W,cur=BOAT.offsetLeft;
@@ -2067,7 +2067,7 @@ function fishing(chars){let busy=true;
     if(A.tough>0){A.tough--;busy=true;reach(f);setTimeout(()=>A.on()&&anim('tug'),1450);f.classList.add('fight');splashSnd(.5);A.fx('ml-pow','영차!',e,450); // 퍼덕이다 빠져나감, 다시 톡
       setTimeout(()=>{if(!A.on())return;f.classList.remove('fight');lineUp();busy=false},1900);return}
     busy=true;reach(f);setTimeout(()=>A.on()&&anim('yank'),1450);const R=F.getBoundingClientRect(),r=f.getBoundingClientRect();
-    f.classList.add('got');f.style.translate='0 0';f.style.left=(r.left-R.left)+'px';f.style.top=(r.top-R.top)+'px';if(!A.gold)f.querySelector('img').src='img/ui_fish_hooked.webp';
+    f.classList.add('got');f.style.translate='0 0';f.style.left=(r.left-R.left)+'px';f.style.top=(r.top-R.top)+'px';if(!A.gold)f.querySelector('img').src=`img/ui_fish_hooked${f.c==='orange'?'':'_'+f.c}.webp`; // 낚여도 헤엄치던 색 그대로
     A.hit(e,'첨벙!',splashSnd);live().forEach(x=>x.classList.add('flee'));
     setTimeout(()=>{if(!A.on())return;lineUp();f.style.top='2%';A.reward(f.querySelector('b'));anim('cheer')},1500);
     setTimeout(()=>{if(!A.on())return;if(++A.k>=tg.length)return A.end('img/ui_fish_gold.webp',`물고기 ${tg.length}마리 다 낚았어!`,'다 낚았어!');ask()},2600)}
