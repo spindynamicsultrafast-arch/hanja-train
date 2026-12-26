@@ -561,6 +561,11 @@ body:has(#app.study){overflow:hidden}
 
 /* 화면 길 (2026-12-06): 윗줄 왼쪽 단추(🏠 홈 / ← 한 단계 위로) */
 #app .nav-back{font-size:36px;font-weight:700;line-height:1;width:60px;height:60px;padding:0;border-radius:50%;background:#fffdf7;border:2px solid #e6d6b8;box-shadow:none;display:grid;place-items:center;flex-shrink:0}#app .nav-back img.pic{width:34px;height:34px} /* 역 수업 화면의 둥근 단추(.hl-round)와 같은 모양 */
+/* 2026-12-26 사용자 「돌아가는 버튼들 잘 안 눌리더라, 영역보다 크게」: 보이는 동그라미보다 넓게(화면 왼쪽 위 구석까지) 눌리고, 누른 채 손가락이 흔들려도 됨(아래 touchend) */
+#app .nav-back,.hl-hd>.hl-round:first-child{position:relative;overflow:visible;touch-action:none}
+#app .nav-back::after,.hl-hd>.hl-round:first-child::after{content:"";position:absolute;inset:-60px -36px -26px -50vw}
+#app.menu>.lesson-head{position:sticky;top:10px;z-index:9;align-self:start;pointer-events:none}#app.menu .nav-back{pointer-events:auto} /* 놀이터·내 기차·스티커북은 아래로 길어서 내리면 단추가 화면 밖으로 사라졌음 → 따라옴 */
+#app .nav-back:active{transform:scale(.92);background:#f3e6c8;box-shadow:none}
 .lesson-head .crumb{font-size:.8em;opacity:.85;margin-right:2px}
 .game .svgpic{display:block;width:64px;height:64px;margin:0 auto}.game .svgpic svg{width:100%;height:100%}
 .mx-deco.still{animation:none} /* 가로등·의자·우체통·가게·모래성·조개·파라솔·탑·버섯·무지개는 안 흔들림 */
@@ -843,6 +848,66 @@ button:focus-visible{outline:4px solid #346d95;outline-offset:5px}
 .mx-map .rac-talk>img,.mx-map .rac-talk .ribbon{pointer-events:auto;cursor:pointer}.mx-map .rac-talk.mini .ribbon{justify-self:start;min-width:134px;padding:20px 18px 10px;animation:racmini .28s ease-out}.mx-map .rac-talk.mini .ribbon>:is(p,.rac-hj){display:none}.mx-map .rac-talk.mini .ribbon{border-radius:20px}.mx-map .rac-talk.mini .ribbon:before{top:50%;left:-15px;border-width:12px 12px 12px 0;margin-top:-12px}.mx-map .rac-talk.mini .ribbon:after{top:50%;left:-8px;border-width:8px 8px 8px 0;margin-top:-8px}@keyframes racmini{from{opacity:.3;transform:scale(1.12)}}
 #MXW :is(.pm-lab,.mx-nm){transition:opacity .2s}#MXW .lab-off{opacity:0}
 @media(max-width:700px){.home-tools{gap:5px}.hud{gap:6px;padding:0 3px 0 5px;font-size:17px}.hud-bar{width:84px;margin-left:14px}.home-tools .hud-snd{min-width:44px;padding-left:4px}.home-tools .hud-gear{width:48px}.home-head{gap:6px!important}.home-brand{font-size:23px;gap:6px}.home-brand img{width:40px;height:40px}}
+/* ── 1호선 학습 화면, 가로 (2026-12-26 사용자 결정) ──
+   풍경은 들어올 때(.ent)와 도착할 때만, 문제는 역마다 한 가지 색의 조용한 무대. 색은 view()가 #app에 넣음(--stage 바탕, --ln 테두리(--line은 다른 화면이 쓰는 색이라 안 건드림), --ac 한자 색, --hill 언덕, --sc 풍경).
+   윗줄은 뒤로 단추·단계 줄·역 이름뿐, 맞힐 때 나타나거나 움직이는 것 없음(사용자 「시선이 뺏기잖아」). .s1 = 1호선 학습역·복습역·종점, .sg = 학습역만 */
+.ent{position:fixed;inset:0;z-index:90;background:var(--stage) var(--sc) center 70%/cover;transition:opacity .6s;font-family:Jua,'Gowun Dodum',sans-serif;cursor:pointer}.ent.off{opacity:0;pointer-events:none}
+.ent b{position:absolute;left:50%;top:24%;translate:-50% 0;background:#fffaf0;border:1.2dvh solid #b98045;outline:3px solid #5b3a1e;border-radius:3dvh;padding:2dvh 5.6dvh;font-size:8dvh;font-weight:400;line-height:1.2;color:#3d2f24;white-space:nowrap;animation:entin .6s cubic-bezier(.3,1.5,.5,1)}
+.ent img{position:absolute;left:4%;bottom:2%;height:41dvh}@keyframes entin{from{scale:.8}}
+@media(orientation:landscape){
+#app.s1{background:var(--stage)}
+/* 윗줄 */
+#app.s1 .tk,#app.s1 .crumb,#app.s1 .lesson-progress{display:none}
+#app.s1>.lesson-head{--h:clamp(56px,8dvh,64px);box-sizing:border-box;width:100%;height:var(--h);display:flex;align-items:center;justify-content:space-between;position:relative}
+#app.s1 .nav-back{width:var(--h);height:var(--h);border:3px solid var(--ln);box-shadow:0 3px 0 var(--ln);color:#3d2f24}#app.s1 .nav-back svg{width:32px;height:32px}#app.s1 .nav-back:active{background:var(--ln);box-shadow:none}
+#app.s1>.lesson-head>span{background:none;color:#3d2f24;padding:0;max-width:none;white-space:nowrap;font-size:clamp(21px,3.3dvh,27px)}
+#app.s1 .lp-segs{position:absolute;left:50%;translate:-50% 0;gap:6px}
+#app.s1 .lp-segs i{flex:0 0 clamp(10px,calc((100vw - 460px)/11 - 6px),40px);height:12px;border-radius:9px;background:var(--ln);animation:none}
+#app.s1 .lp-segs i.d{background:color-mix(in srgb,var(--ac) 62%,var(--stage))}
+#app.s1 .lp-segs i.c{background:#fffdf7;box-shadow:inset 0 0 0 3px var(--ac)}
+/* 무대: 너구리는 작게, 할 일은 말풍선 한 줄, 한자가 가장 눈에 띄게 */
+#app.s1.hl-screen{background:var(--stage);padding-bottom:0;isolation:isolate}
+#app.s1.hl-screen::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:34%;background:var(--hill) bottom/100% 100% no-repeat}
+#app.s1>.hl.l1{width:min(100%,calc((100dvh - 96px)*1.705));height:100%;aspect-ratio:auto;overflow:visible;align-self:stretch}
+#app.s1 .hl-rac{left:6.4cqw;top:.6cqw;bottom:auto;width:11.6cqw;transform-origin:50% 0;transition:scale .35s cubic-bezier(.3,1.7,.5,1)}
+/* 말풍선은 한자·카드와 같은 가운데 축, 너비 일정: 글 길이가 달라도 말풍선과 너구리가 안 움직임(사용자 「좌측 정렬 되니까 이상하게 느껴지는데」) */
+#app.s1 .hl-q,#app.s1 .hl-say{left:20cqw;right:20cqw;top:2.6cqw;bottom:auto;display:flex;align-items:center;justify-content:center;gap:.9cqw;height:7.4cqw;box-sizing:border-box;padding:0 7cqw;background:#fffdf7;border:0;border-radius:2.4cqw;font-size:3.5cqw;white-space:nowrap;color:#3d2f24}
+#app.s1 .hl-q::before,#app.s1 .hl-say::before{content:"";position:absolute;left:-1.6cqw;top:50%;translate:0 -50%;border:1.1cqw solid transparent;border-right:1.8cqw solid #fffdf7;border-left:0}
+#app.s1 .hl-q b{color:var(--ac);border:0}#app.s1 .hl-q button.icon{position:absolute;right:1.4cqw;top:50%;translate:0 -50%;margin:0;width:5cqw;height:5cqw;min-width:0;min-height:0;padding:0;display:grid;place-items:center}#app.s1 .hl-q button.icon::after{content:"";position:absolute;inset:-12px}#app.s1 .hl-q button.icon img{width:62%;height:62%}#app.s1 .hl-say{visibility:hidden}
+#app.s1 .hl:has(.hl-opt.hit) .hl-q{visibility:hidden}#app.s1 .hl:has(.hl-opt.hit) .hl-say{visibility:visible}#app.s1 .hl:has(.hl-opt.hit) .hl-rac{scale:1.25;translate:-3cqw 0}
+#app.s1 .hl-tile,#app.s1 .mt-tile{width:19.4cqw;height:19.4cqw;border:0;border-radius:50%;background:#fffdf7;box-shadow:none}
+#app.s1 .hl-work{left:6cqw;right:6cqw;top:11.4cqw;justify-content:center;gap:4cqw}
+#app.s1 .hl-tile .hj{font-size:15.4cqw;color:var(--ac)}#app.s1 .hl-tile small{bottom:-4.2cqw;font-size:3.5cqw;line-height:1;color:#3d2f24}
+#app.s1 .hl-tile .hl-badge{right:-1cqw;top:-.4cqw;width:6.4cqw;height:6.4cqw;border-color:var(--ln)}
+#app.s1 .hl-arrow,#app.s1 .hl-slot:not(.fill){display:none}
+#app.s1 .hl-slot.fill{flex:0 1 42cqw;height:18cqw;background:#fffdf7;border:0;border-radius:3cqw}#app.s1 .hl-slot img{height:14.6cqw}#app.s1 .hl-slot .w{font-size:6cqw}#app.s1 .hl-slot .w span{font-size:4.2cqw}#app.s1 .hl-slot em{color:var(--ac)}
+#app.s1 .mt-tile{top:11.4cqw}#app.s1 .mt-tile .e{width:15.6cqw;height:15.6cqw}#app.s1 .mt-tile .h{font-size:15.8cqw;color:var(--ac)}#app.s1 .mt-tile.on .e{opacity:.13}
+#app.s1 .mt-tile.on{animation:s1ring 1.5s ease-out}@keyframes s1ring{40%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 45%,transparent)}100%{box-shadow:0 0 0 4cqw transparent}}
+#app.s1 .mt-hun{top:31.7cqw;font-size:3.7cqw;line-height:1;color:#3d2f24}
+#app.s1 .hl-opts{left:10cqw;right:10cqw;bottom:2.6cqw;gap:2.4cqw}
+#app.s1 .hl-opt{background:#fffdf7;border:.35cqw solid var(--ln);border-radius:2.4cqw;box-shadow:0 .6cqw 0 var(--ln);font-size:3.5cqw;padding:1.3cqw 1cqw .9cqw}#app.s1 .hl-opt img{height:10.4cqw}
+#app.s1 .hl-opt b.k,#app.s1 .hl-opt ruby{color:var(--ac)}
+#app.s1 .hl-opt.wait{opacity:0}#app.s1 .hl-opt.gone{opacity:.22}#app.s1 .hl-opt.hit{border-color:#7fae5e;background:#f4faec}
+/* 선 긋기 */
+#app.s1 .ml .lines{left:14cqw;right:14cqw;top:11.8cqw;bottom:2cqw}#app.s1 .ml .col{width:30%;gap:1.8cqw;justify-content:center}
+#app.s1 .ml .card{flex:none;box-sizing:border-box;height:13cqw;min-height:0;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf7;border:.35cqw solid var(--ln);border-radius:2.4cqw;box-shadow:0 .6cqw 0 var(--ln);color:#3d2f24}
+#app.s1 .ml .card.sel{border-color:var(--ac)}#app.s1 .ml .card.ok{background:#f4faec;border-color:#7fae5e;opacity:1}
+#app.s1 .ml .card.hj{color:var(--ac);font-size:9.6cqw}#app.s1 .ml .card.hj:has(small:not(:empty)){font-size:7.6cqw}
+#app.s1 .ml .card img.pic{width:10.6cqw;height:10.6cqw}#app.s1 .ml .card:has(small:not(:empty)) img.pic{width:8cqw;height:8cqw}
+#app.s1 .ml .card small{margin:0;font-family:Jua,sans-serif;font-size:2.8cqw;line-height:1.1;color:#3d2f24;opacity:1}#app.s1 .ml .card small:empty{display:none}
+#app.s1 .ml line{stroke:var(--ac)}#app.s1 .ml line.ok{stroke-width:9}
+#app.s1 .ml:has(.card.ok):not(:has(.card:not(.ok))) .hl-q{visibility:hidden}#app.s1 .ml:has(.card.ok):not(:has(.card:not(.ok))) .hl-say{visibility:visible}
+/* 도착: 역 풍경이 다시 가득, 지도의 그 기차 */
+#app.sg.finish-screen{isolation:isolate;box-sizing:border-box;height:100dvh;min-height:0;overflow:hidden;padding:clamp(10px,2dvh,20px) clamp(16px,3vw,40px) 2.4dvh;gap:1.6dvh;background:var(--stage) var(--sc) center 70%/cover no-repeat}
+#app.sg.finish-screen>.lesson-head{flex:none;justify-content:flex-start}#app.sg.finish-screen>.lesson-head>:not(.nav-back){display:none}
+#app.sg .arrival-title{margin-top:-2dvh;padding:1.2dvh 5dvh;background:#fffaf0;color:#3d2f24;border:1.2dvh solid #b98045;outline:3px solid #5b3a1e;border-radius:3dvh;font-size:6.4dvh;line-height:1.15}
+#app.sg .arrival-chars{gap:2dvh}#app.sg .arrival-chars span{width:15dvh;height:15dvh;font-size:10dvh;background:#fffdf7;border:0;box-shadow:0 0 0 .8dvh #ffffff70;color:var(--ac)}
+#app.sg.finish-screen .sub{margin:0;padding:.7dvh 2.4dvh;background:#fffdf7;color:#3d2f24;border-radius:99px;font-size:2.7dvh;opacity:1}
+#app.sg.finish-screen .row{margin:0}#app.sg.finish-screen .row button{min-height:8dvh;font-size:3.6dvh}
+#app.sg .arrival-train{position:relative;margin:auto 0 2.4dvh;border:0;overflow:visible}#app.sg .arrival-train>img:first-child{display:none}
+#app.sg .arrival-train::after{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-2.2dvh;height:2.6dvh;background:linear-gradient(#5f5a57,#5f5a57) top/100% .8dvh no-repeat,repeating-linear-gradient(90deg,#8a5a30 0 2.2dvh,transparent 2.2dvh 4.6dvh)}
+}
+@media(prefers-reduced-motion:reduce){.ent b,#app.s1 .mt-tile.on{animation:none}#app.s1 .hl-rac{transition:none}}
 </style>
 </head>
 <body>
@@ -1239,6 +1304,9 @@ try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){} 
 const unlock=()=>{try{const a=AC||(AC=new (window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
   const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start()}catch(e){}if(musicOn()&&BGM.paused)syncMusic()};
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true}));
+// 돌아가기 단추: 브라우저는 손가락이 15px쯤만 움직여도 누른 것으로 안 침 → 단추에서 시작해 근처(80px)에서 떼면 누른 것으로
+addEventListener('touchend',e=>{const b=e.target.closest?.('.nav-back,.hl-hd>.hl-round:first-child');if(!b||!b.isConnected)return;e.preventDefault();
+  const t=e.changedTouches[0],r=b.getBoundingClientRect();if(t.clientX<r.right+80&&t.clientY<r.bottom+80)b.click()},{passive:false});
 // 밤새 음악이 나오던 것 (2026-12-13 사용자): 10분 동안 아무 터치가 없거나 앱이 가려지면 음악을 멈춤. 다시 터치하면 이어서 (음악 설정은 그대로)
 let LAST_TOUCH=Date.now();addEventListener('pointerdown',()=>LAST_TOUCH=Date.now(),{passive:true});
 setInterval(()=>{if(!BGM.paused&&Date.now()-LAST_TOUCH>6e5)BGM.pause()},3e4);
@@ -1253,7 +1321,16 @@ const pic=e=>e&&e.startsWith('img/')?`<img class="pic" src="${e}" alt="">`:(e||'
 const goFull=()=>{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)return;try{const r=(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e);r?.catch?.(()=>{})}catch(x){}};
 addEventListener('click',goFull);
 let PM_GO=null; // 그린 지도에서 다시 그리지 않고 고른 역으로 기차를 보내는 함수(buildPainted가 넣음)
-const view=(html,screen='study')=>{PM_GO=null;PM_MILL_OBSERVER?.disconnect();PM_MILL_OBSERVER=null;BURST=null;document.querySelectorAll('.ghost').forEach(g=>g.remove());$app.className=screen+(SEG&&SES?.g&&!/hl-screen/.test(screen)?' l1x':'');$app.innerHTML=html;scrollTo(0,0)};
+// 1호선 학습 화면 색(역 순서대로): 바탕, 뒤 언덕, 앞 언덕, 테두리, 한자. 마지막은 복습역·종점 (2026-12-26). 5역 「손과 발」은 바닷가라 언덕 대신 물결
+const S1C=['eef5e2 e2eecf d6e6be cfe0b8 2f7d3b','f1edf9 e5def5 d7ceee cec4e8 6546a8','fbf4dc f5eac4 eddfaa e4d394 8d6208','e4f5f0 d2ebe4 c0e1d7 b3d8cd 12796a','e6f4f9 d6ecf4 c6e4ef bfdfea 12759c','fceff2 f8dfe5 f2ced7 ebc1cc bf3560','fbece9 f5dad4 ecc7be e4bab0 b23a2b','f2f4df e6eac8 d9dfb0 ced5a0 5b6912','fdf1de f9e4c3 f3d4a3 ebc78f ab5208','eef2f7 e0e7f0 d0dae7 c5d1e0 3b5b8c','f7f1e6 eee4d2 e3d5bd dccbad 7a5230'];
+const s1Of=()=>FREE||!SES?-1:SES.g?.stage==='초급1'?GROUPS.filter(g=>g.stage==='초급1').indexOf(SES.g):SES.stop?.st==='초급1'?10:-1; // 0~9 학습역, 10 복습역·종점, -1 아님
+const s1Css=k=>{const [st,a,b,ln,ac]=S1C[k].split(' '),w=k===4,d=(y,c)=>`<path fill='#${c}' d='${y}V270H0Z'/>`;
+  return `--stage:#${st};--ln:#${ln};--ac:#${ac};--hill:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 270' preserveAspectRatio='none'>${d(w?'M0 90Q160 50 320 90T640 90T960 90T1280 90':'M0 110Q300 -30 660 100T1280 60',a)}${d(w?'M0 180Q160 145 320 180T640 180T960 180T1280 180':'M0 200Q420 90 800 190T1280 160',b)}</svg>`)}");${k<10?`--sc:url(img/scene_l1_${k}.webp)`:''}`};
+const wideScr=()=>matchMedia('(orientation:landscape)').matches;
+// 역에 들어갈 때 풍경과 역 이름을 잠깐 보여 줌. 처음 2.4초, 다녀온 역은 1.4초, 누르면 바로 넘어감
+function enter(g,short,go){const e=el('div','ent',`<b>${g.name} 역</b><img src="img/ui_rac3.webp" alt="">`),ses=SES;let on=true;e.style.cssText=s1Css(s1Of());document.body.append(e);sfx('magic');
+  const end=()=>{if(!on)return;on=false;if(SES===ses)go();e.classList.add('off');setTimeout(()=>e.remove(),650)};e.onclick=end;setTimeout(end,short?1400:2400)}
+const view=(html,screen='study')=>{PM_GO=null;PM_MILL_OBSERVER?.disconnect();PM_MILL_OBSERVER=null;BURST=null;document.querySelectorAll('.ghost').forEach(g=>g.remove());$app.className=screen+(SEG&&SES?.g&&!/hl-screen/.test(screen)?' l1x':'');{const k=/hl-screen|study/.test(screen)?s1Of():-1;if(k>=0)$app.className+=k<10?' s1 sg':' s1';$app.style.cssText=k>=0?s1Css(k):''}$app.innerHTML=html;scrollTo(0,0)};
 const $=id=>document.getElementById(id);
 function el(tag,cls,html){const d=document.createElement(tag);d.className=cls;d.innerHTML=html;return d}
 function shakeEl(x){x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')}
@@ -1263,7 +1340,7 @@ function shakeEl(x){x.classList.remove('shake');void x.offsetWidth;x.classList.a
 const upOf=()=>FREE?['놀이터','playground()']:['홈','goHome()'];
 const HOME=['홈','goHome()'];
 const BACK_ICON='<svg class="nav-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const bar=(t='',up=upOf())=>`<header class="lesson-head">${up===HOME?`<button class="soft icon nav-back" aria-label="홈으로" onclick="goHome()">${ico('home')}</button><span>`:`<button class="soft icon nav-back" aria-label="${up[0]}(으)로 돌아가기" onclick="${up[1]}">${BACK_ICON}</button><span><small class="crumb">${up[0]} ›</small> `}${SEG&&(SES?.g||SES?.stop)&&t?`${SES.g?SES.g.name:stopLabel(SES.stop)} · ${t}`:t||SES?.g?.name||(SES?.stop?stopLabel(SES.stop):'한자 기차여행')}</span>${SEG?`<div class="hl-segs lp-segs" role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${SEG[1]}" aria-valuenow="${SEG[0]}">${Array.from({length:SEG[1]},(_,i)=>`<i class="${i<SEG[0]?'d':i===SEG[0]?'c':''}"${Q.some(f=>f.seg===i)?` onclick="jumpSeg(${i})"`:''}></i>`).join('')}</div>`:''}<div class="lesson-progress"${FREE||SEG?' style="display:none"':''} role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${Q.length||1}" aria-valuenow="${K}"><i style="width:${Q.length?Math.min(100,K/Q.length*100):0}%"></i></div></header>`;
+const bar=(t='',up=upOf())=>`<header class="lesson-head">${up===HOME?`<button class="soft icon nav-back" aria-label="홈으로" onclick="goHome()">${ico('home')}</button><span>`:`<button class="soft icon nav-back" aria-label="${up[0]}(으)로 돌아가기" onclick="${up[1]}">${BACK_ICON}</button><span><small class="crumb">${up[0]} ›</small> `}${SEG&&(SES?.g||SES?.stop)&&t?`${SES.g?SES.g.name:stopLabel(SES.stop)}<span class="tk"> · ${t}</span>`:t||SES?.g?.name||(SES?.stop?stopLabel(SES.stop):'한자 기차여행')}</span>${SEG?`<div class="hl-segs lp-segs" role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${SEG[1]}" aria-valuenow="${SEG[0]}">${Array.from({length:SEG[1]},(_,i)=>`<i class="${i<SEG[0]?'d':i===SEG[0]?'c':''}"${Q.some(f=>f.seg===i)?` onclick="jumpSeg(${i})"`:''}></i>`).join('')}</div>`:''}<div class="lesson-progress"${FREE||SEG?' style="display:none"':''} role="progressbar" aria-label="수업 진행" aria-valuemin="0" aria-valuemax="${Q.length||1}" aria-valuenow="${K}"><i style="width:${Q.length?Math.min(100,K/Q.length*100):0}%"></i></div></header>`;
 // 단계 진행 큐
 let Q=[],K=0;
 function run(steps){Q=steps;K=0;NEXT()}
@@ -1275,14 +1352,14 @@ let HOME_STAGE=null,SEG=null;  // SEG=[지금, 전체]: 숨은 말 역의 놀이
 // 2026-12-16 전체 화면·창 크기가 바뀌면 지도 크기를 다시 잼(안 그러면 아래가 빈 하늘색)
 let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if($('MXMAP'))goHome()},250)});
 function goHome(stage,keep){FREE=false;SEG=null;
-  const g=nextGroup(),newOk=g&&newDay();
+  const g=nextGroup();
   if(stage)HOME_STAGE=stage;else HOME_STAGE=HOME_STAGE||g?.stage||STAGES[0][0];
     const si=STAGES.findIndex(x=>x[0]===HOME_STAGE),nextStage=STAGES[si+1];
   // 고른 정거장(지도에서 누른 것, id). 노선을 바꾸면 그 노선의 다음 정거장(없으면 첫 역)
   const stops=STOPS[HOME_STAGE],nx=stops.find(x=>!stopDone(x));
   if(!stops.some(x=>x.id===HOME_SEL)){HOME_SEL=(nx||stops[0]).id;HOME_AT=null}
   const sel=stops.find(x=>x.id===HOME_SEL),selDone=stopDone(sel),chs=sel.t==='f'?[]:sel.chars;
-  const side=g?newOk?'':'<button class="soft" onclick="startSession(true)">새 역 하나 더 ＋</button>':'<p>모든 역 도착!</p>'; // 「복습 ○개 · 새 역」은 뺌(2026-12-25 사용자). 복습 개수는 부모 화면에 있음
+  const side=g?'':'<p>모든 역 도착!</p>'; // 「새 역 하나 더」 단추는 뺌(2026-12-26 사용자): 지도에서 아무 역이나 누르면 되어 겹쳤음. 「복습 ○개 · 새 역」은 뺌(2026-12-25 사용자). 복습 개수는 부모 화면에 있음
   const html=`<header class="home-head"><div class="home-brand">${ico('train')}<span class="bt" role="img" aria-label="한자 기차여행">${['한자','기차여행'].map((w,k)=>`<b class="bt${k}">${[...w].map(c=>`<i data-c="${c}">${c}</i>`).join('')}</b>`).join(' ')}</span></div><div class="home-tools"><div class="hud"><span class="hud-bar" role="img" aria-label="${GROUPS.length}역 가운데 ${S.done.length}역 다녀옴">${S.done.length?`<i style="width:${S.done.length/GROUPS.length*100}%"></i>`:''}<b>${S.done.length}/${GROUPS.length}</b>${ico('station')}</span><span aria-label="별 ${S.stars||0}개">${ico('star')} ${S.stars||0}</span><span title="노선 클리어">${ico('trophy')} ${(S.cleared||[]).filter(st=>STAGES.some(a=>a[0]===st)).length}/${STAGES.length}</span><button class="hud-snd${musicOn()?'':' off'}" aria-label="배경음악 ${musicOn()?'끄기':'켜기'}" onclick="toggleMusic()">${ico('sound')}</button></div><button class="hud-gear" aria-label="부모 화면" onclick="parentView()"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19.9 9.1L20.0 3.4L28.0 3.4L28.1 9.1L31.6 10.5L35.8 6.6L41.4 12.2L37.5 16.4L38.9 19.9L44.6 20.0L44.6 28.0L38.9 28.1L37.5 31.6L41.4 35.8L35.8 41.4L31.6 37.5L28.1 38.9L28.0 44.6L20.0 44.6L19.9 38.9L16.4 37.5L12.2 41.4L6.6 35.8L10.5 31.6L9.1 28.1L3.4 28.0L3.4 20.0L9.1 19.9L10.5 16.4L6.6 12.2L12.2 6.6L16.4 10.5Z" fill="#c99b63" stroke="#5a3721" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="6.5" fill="#fffaea" stroke="#5a3721" stroke-width="3"/></svg></button></div></header>
   <main class="home-main">
   <section class="map-shell" aria-label="기차 노선도"><div class="line-tabs" role="group" aria-label="노선 선택">${STAGES.map(([st,lab])=>`<button aria-pressed="${st===HOME_STAGE}" onclick="goHome('${st}')">${lab}</button>`).join('')}</div><div class="mx-map" id="MXMAP" aria-label="역 지도"><div class="mx-scroll" id="MXS"><div class="mx-world" id="MXW"></div></div><section class="home-lead"><div class="rac-talk"><img src="img/ui_rac${selDone||sel.t!=='g'?3:1}.webp" alt="너구리 말 다시 듣기" role="button" tabindex="0"><div class="ribbon"><b class="rac-nm">너구리</b><p>${!stopOpen(sel)?'앞 역부터 가 볼까요?':selDone?'또 놀러 가 볼까요?':sel.t==='r'?'배운 글자를 만나러 가요!':sel.t==='f'?'드디어 마지막 역이에요!':sel===nx?'다음 역으로 가 볼까요?':'이 역으로 가 볼까요?'}</p><h1 aria-label="${stopLabel(sel)}">${[...stopLabel(sel)].map((c,k)=>`<i style="animation-delay:${(.25+k*.05).toFixed(2)}s">${c}</i>`).join('')}</h1>${chs.length?`<div class="rac-hj${chs.length>3?' many':''}">${chs.map(h=>`<span class="hj">${h}</span>`).join('')}</div>`:'<p>한자를 모두 모아요</p>'}</div><button class="big-btn home-start" onclick="goSel()"${stopOpen(sel)?'':' disabled'}>${ico('train')}<b class="go-t">${stopOpen(sel)?(selDone?'다시 출발!':'출발!'):'앞 역부터 만나요'}</b><span aria-hidden="true">▶</span></button></div>${side?`<div class="home-side">${side}</div>`:''}</section>${tabs('여행')}</div></section></main>`;
@@ -1550,7 +1627,7 @@ function startSession(force){const g=nextGroup(),doNew=!!g&&canOpen(g)&&(force||
 // 아무 역이나 눌러 배워도 그 역이 완료로 찍힘 (순서 자유). 이미 끝낸 역은 다시 하기
 function replay(i){begin(GROUPS[i],!S.done.includes(i))}
 function begin(g,isNew){const set=g?[...g.chars]:learned().slice(-4);if(!set.length)return goHome();
-  SES={start:Date.now(),g,isNew,n:0,set,star0:S.stars||0};run(day(true))}
+  SES={start:Date.now(),g,isNew,n:0,set,star0:S.stars||0};const go=()=>run(day(true));g&&s1Of()>=0&&wideScr()?enter(g,!isNew,go):go()}
 function again(){SES.n++;if(SES.stop)return run((SES.stop.t==='f'?finalDay:reviewDay)(SES.stop));run(day(false))}
 // 복습 역 (2026-12-06): 앞 역들의 글자(6자, 마지막 복습은 9자)를 섞어 숨은 말 찾기 6문제(덜 익힌 글자부터, 글자마다 안 본 낱말) → 선 긋기(3자씩). 맞고 틀린 것으로 글자 사다리를 움직임
 // 종점 「한자 기차 완성」 (2026-12-06 사용자 요청: 노선 한자를 맞히는 최종 학습, 보스 역 아님): 노선 학습 역마다 기차 칸 하나(1호선 10칸).
@@ -2264,7 +2341,8 @@ function finish(g){const more=SES&&Date.now()-SES.start<6e5,
   btns=(SES&&SES.star0!=null?`<div class="sub">${ico('star')} 오늘 모은 별 ${(S.stars||0)-SES.star0}개</div>`:'')+`<div class="row">${more?'<button class="big-btn" onclick="again()">한 번 더 🔁</button>':FREE?'<button class="big-btn" onclick="playFree(LASTG)">한 번 더 🔁</button>':''}<button class="${more||FREE?'soft':'big-btn'}" onclick="goBack()">${FREE?'놀이터로':'지도로'} ▶</button></div>`;
   const rv=!g&&SES?.stop?.t==='r'?SES.stop:null,fn=!g&&SES?.stop?.t==='f'?SES.stop:null,title=g?g.name+' 역 도착!':rv?'복습 역 도착!':fn?`${STAGES.find(a=>a[0]===fn.st)[1]} 클리어!`:more||!SES?'잘했어!':'오늘은 여기까지! 내일 또 만나요';
   if(g&&!FREE)LOAD_FX=g.i;const pg=g?GROUPS.filter(x=>x.stage===g.stage&&x.i!==g.i&&S.done.includes(x.i)):[]; // 도착 기차: 이 노선에서 실은 칸 전부, 엔진 바로 뒤 칸에 오늘 글자를 싣기 (2026-12-13)
-  view(bar()+`<div class="arrival-title">${title}</div>${g?`<div class="arrival-chars">${g.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">스티커를 받았어! ${pic(firstEmoji(g))}</div><div class="sub">🔎 ${g.mission}</div>`:fn?`<div class="sticker">${ico('trophy')}</div><div class="sub">한자 기차 완성! ${fn.gs.length}칸을 모두 채웠어요</div>`:rv?`<div class="arrival-chars">${rv.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">앞에서 배운 글자를 다시 만났어요</div>`:`<div class="sticker">${ico('trophy')}</div>`}<div class="arrival-train" style="--h:min(17dvh,calc(86vw / ${pg.length+4} / 1.45))"><img src="img/ui_rac3.webp" alt="">${[...pg,g].map((x,k,a)=>`<div class="ld-car"><img src="ieum/art/box.webp" alt="">${x?stk(x.chars,k===a.length-1?.5:null):''}</div>`).join('')}<img src="ieum/art/eng.webp" alt="기차"></div>${btns}`,'study finish-screen');
+  const mt=SES?.g&&s1Of()>=0&&wideScr(); // 1호선 가로 도착 화면은 지도에서 달리는 그 기차
+  view(bar()+`<div class="arrival-title">${title}</div>${g?`<div class="arrival-chars">${g.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">스티커를 받았어! ${pic(firstEmoji(g))}</div><div class="sub">🔎 ${g.mission}</div>`:fn?`<div class="sticker">${ico('trophy')}</div><div class="sub">한자 기차 완성! ${fn.gs.length}칸을 모두 채웠어요</div>`:rv?`<div class="arrival-chars">${rv.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">앞에서 배운 글자를 다시 만났어요</div>`:`<div class="sticker">${ico('trophy')}</div>`}<div class="arrival-train" style="--h:min(17dvh,calc(86vw / ${pg.length+4} / 1.45))"><img src="img/ui_rac3.webp" alt="">${[...pg,g].map((x,k,a)=>`<div class="ld-car"><img src="${mt?'img/train_car':'ieum/art/box'}.webp" alt="">${x?stk(x.chars,k===a.length-1?.5:null):''}</div>`).join('')}<img src="${mt?'img/train_eng':'ieum/art/eng'}.webp" alt="기차"></div>${btns}`,'study finish-screen');
   {const at=document.querySelector('.arrival-train');if(at)at.scrollLeft=1e5} // 칸이 많으면 오늘 칸(엔진 쪽)이 보이게
   sfx('win');if(g)g.chars.forEach((h,i)=>setTimeout(()=>tone(660+i*220,0,.12,'triangle',.12),700+i*350));if(rv||fn||g&&hidden(g))say('잘했어!');else if(g)sayList(['스티커를 받았어!','오늘의 미션',g.mission]);else say(title)}
 
@@ -2314,7 +2392,7 @@ function parentView(){FREE=false;const t=today();
   const weak=learned().filter(h=>S.cards[h].wrong).sort((a,b)=>S.cards[b].wrong-S.cards[a].wrong).slice(0,8);
   view(bar('부모 화면',HOME)+`<div class="panel"><table>${rows}</table></div>
   <div class="panel">숨은 말 찾기에서 본 한자어 <b>${seenW.size}</b>개 (전체 ${new Set(Object.values(HQ).flatMap(x=>x[1])).size}) · 배운 글자 ${learned().length}/${Object.keys(CH).length} · 오늘 복습 ${learned().filter(h=>S.cards[h].due<=t).length}개<br>자주 틀린 글자: <span class="hj">${weak.map(h=>`${h}(${S.cards[h].wrong})`).join(' ')||'없음'}</span></div>
-  <div class="panel">학습 역 = 글자마다 만나기 → 숨은 말(본 낱말), 선 긋기, 숨은 말 3(처음 보는 낱말), 마무리 놀이 11칸. 역 2개마다 복습 역(칠판 교실), 노선 끝은 종점 「한자 기차 완성」.<br>하루 새 역 1개가 기본. 더 하려면 홈의 「➕ 새 역 하나 더」.<br>복습 간격: 글자마다 사다리 0~4칸, 1·2·5·12·30일. 15자 넘게 밀리면 복습날. 맞히면 한 칸 위, 틀리면 한 칸 아래.<br>역 금테두리 = 모든 글자를 복습에서 두 번 이상 맞힘.</div>
+  <div class="panel">학습 역 = 글자마다 만나기 → 숨은 말(본 낱말), 선 긋기, 숨은 말 3(처음 보는 낱말), 마무리 놀이 11칸. 역 2개마다 복습 역(칠판 교실), 노선 끝은 종점 「한자 기차 완성」.<br>하루 새 역 1개가 기본. 더 하려면 지도에서 다음 역을 누르세요.<br>복습 간격: 글자마다 사다리 0~4칸, 1·2·5·12·30일. 15자 넘게 밀리면 복습날. 맞히면 한 칸 위, 틀리면 한 칸 아래.<br>역 금테두리 = 모든 글자를 복습에서 두 번 이상 맞힘.</div>
   <div class="row"><button class="soft" onclick="routeTable()">📋 노선표 (교육 내용)</button><button class="soft" onclick="S.off++;save();parentView()">⏩ 하루 지나기 (테스트)</button><button class="soft" id="rs">처음부터 다시</button></div>`,'menu');
   const rs=$('rs');rs.onclick=()=>{if(rs.dataset.k){S=fresh();save();goHome()}else{rs.dataset.k=1;rs.textContent='정말요? 한 번 더 누르면 지워져요'}}}
 
