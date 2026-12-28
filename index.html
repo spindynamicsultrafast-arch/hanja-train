@@ -1361,9 +1361,13 @@ function insert(fns){Q.splice(K,0,...fns);NEXT()}
 let HOME_STAGE=null,SEG=null;  // SEG=[지금, 전체]: 숨은 말 역의 놀이 단계도 문제 화면처럼 칸 막대로
 // 2026-12-16 전체 화면·창 크기가 바뀌면 지도 크기를 다시 잼(안 그러면 아래가 빈 하늘색)
 let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if($('MXMAP'))goHome()},250)});
+// 앱을 열 때 보여 줄 노선: 다음 새 글자 역이 있는 노선. 그 노선을 아직 시작 안 했고 앞 노선에 남은 정거장(마지막 복습 역·종점)이 있으면 앞 노선 (2026-12-28, 학습 역만 다 끝내면 종점을 건너뛰던 것)
+const startStage=g=>{const i=STAGES.findIndex(a=>a[0]===g?.stage);if(i<0)return STAGES[0][0];const p=STAGES[i-1]?.[0];return p&&!STOPS[g.stage].some(stopDone)&&STOPS[p].some(x=>!stopDone(x))?p:g.stage};
+let SCN=null; // 1호선 역 풍경 10장(1.3MB)을 지도에서 미리 받아 둠: 처음 들어갈 때 배경 없이 이름만 뜨던 것
 function goHome(stage,keep){FREE=false;SEG=null;
   const g=nextGroup();
-  if(stage)HOME_STAGE=stage;else HOME_STAGE=HOME_STAGE||g?.stage||STAGES[0][0];
+  if(stage)HOME_STAGE=stage;else HOME_STAGE=HOME_STAGE||startStage(g);
+  if(HOME_STAGE==='초급1'&&!SCN)SCN=[...Array(10)].map((_,i)=>{const m=new Image();m.src=`img/scene_l1_${i}.webp`;return m});
     const si=STAGES.findIndex(x=>x[0]===HOME_STAGE),nextStage=STAGES[si+1];
   // 고른 정거장(지도에서 누른 것, id). 노선을 바꾸면 그 노선의 다음 정거장(없으면 첫 역)
   const stops=STOPS[HOME_STAGE],nx=stops.find(x=>!stopDone(x));
@@ -1737,7 +1741,7 @@ function meet(h,W){const c=CH[h],hq=w=>{const r=[...HW[w][0].replace(/ /g,'')],i
   const talk=()=>sayList([c.hun,...ws.map(plain)],500,i=>{if(i===0)slot();if(i>0){show(i-1);setTimeout(()=>flip(i-1),700)}if(i===ws.length){const sid=SAYID;setTimeout(()=>{if(box.isConnected&&SAYID===sid)NEXT()},2800)}}); // 다 듣고 저절로 다음. 다시 듣기를 누르면 그 읽기가 끝난 뒤로 미룸
   const t0=c.emoji?3000:800;if(SEG&&c.emoji){preVO(meetQ(h),c.hun);setTimeout(()=>box.isConnected&&say(meetQ(h)),250)} // 안내말을 소리로 (2026-12-28 사용자)
   setTimeout(()=>{if(box.isConnected)$app.querySelector('.mt-tile')?.classList.add('on')},c.emoji?1400:0); // 그림 먼저 → 한자로, 떠난 화면의 타이머는 다음 글자를 바꾸지 않음
-  setTimeout(()=>box.isConnected&&sfx('magic'),1300);setTimeout(()=>box.isConnected&&talk(),t0); // 그 전에 다음으로 넘어가면 소리 안 냄
+  setTimeout(()=>box.isConnected&&sfx('magic'),1300);const go=(n=0)=>{if(box.isConnected)TALK&&n<12?setTimeout(go,200,n+1):talk()};setTimeout(go,t0); // 안내말이 늦게 받아지면 끝날 때까지(2.4초까지) 기다림. 그 전에 다음으로 넘어가면 소리 안 냄
   setTimeout(()=>{if(!box.isConnected)return;slot();ws.forEach((_,i)=>{show(i);flip(i)})},t0+ws.length*2500+2500); // 음성 안 될 때 대비
   setTimeout(()=>{if(box.isConnected&&!speechSynthesis.speaking&&!(VOA&&!VOA.paused))NEXT()},t0+ws.length*2500+9000); // 소리가 끝내 안 나도 멈추지 않게
   $('again').onclick=talk}
