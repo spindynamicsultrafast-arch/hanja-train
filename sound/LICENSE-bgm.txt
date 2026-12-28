@@ -1,0 +1,7 @@
+Background music (all CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/)
+Volume adjusted and converted to mp3, 2026-12-28.
+
+bgm_map.mp3      Gone Fishin'            https://opengameart.org/content/gone-fishin (memoraphile, multi-licensed, used under CC0)
+bgm_station.mp3  Children's March Theme  https://opengameart.org/content/childrens-march-theme (Cleyton Kauffman)
+bgm_game.mp3     Beary Fishy menu screen https://opengameart.org/content/gone-fishin (memoraphile, multi-licensed, used under CC0)
+sfx/arrive.mp3   The Reel Winner         https://opengameart.org/content/gone-fishin (memoraphile, multi-licensed, used under CC0)
