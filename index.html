@@ -1715,12 +1715,14 @@ function fill(r,n){const extra=shuffle(learned().filter(h=>!r.includes(h))).slic
 function banner(t,s){view(bar()+`<div class="title" style="font-size:44px;margin-top:40px">${t}</div><div class="sub">${s}</div><button class="big-btn" id="BNR" onclick="this.id='';NEXT()">시작 ▶</button>`);say(s);
   setTimeout(()=>{const b=$('BNR');if(b){b.id='';NEXT()}},2600)}
 
+// 역에서 몇 번째 글자인지 말해 줌 (같은 안내말이 세 번 나오던 것, 2026-12-28 사용자)
+const meetQ=h=>{const n=['첫','두','세'][SES?.g?.chars.indexOf(h)];return n?`오늘의 ${n} 번째 한자`:'새 글자를 만나요'};
 // 글자 만나기 (예전 이름 intro 는 시작 화면 intro() 에 덮여 있었음, 2026-12-10 이름 바꿈)
 function meet(h,W){const c=CH[h],hq=w=>{const r=[...HW[w][0].replace(/ /g,'')],i=[...w].indexOf(h);return r.length===[...w].length?r.map((x,j)=>j===i?`[${x}]`:x).join(''):HW[w][0]},
     W3=W||(HQ[h]?HQ[h][1].slice(0,3):[]),ws=HQ[h]?W3.map(hq):shuffle(wordsOf(h)).slice(0,2+(Math.random()<.5)); // 숨은 말 낱말 앞 3개 (뜻 보이는 아는 말 순서)
   const wp=i=>HW[W3[i]]?.[1]?`<img class="wp" src="img/w${wkey(W3[i])}.webp" alt="">`:'';
   // 1호선(SEG): 숨은 말 찾기와 같은 색·카드, 배치는 따로. 가운데 큰 그림이 그 자리에서 한자로 변함 → 훈음 → 빈 칸 3개에 낱말이 읽을 때마다 하나씩 (누르면 다시 읽음). 다음 버튼 없음, 다 듣고 저절로 (2026-12-10 사용자)
-  if(SEG)view(bar('만나기')+`<div class="hl l1 mt2"><div class="hl-q">새 글자를 만나요<button class="soft icon" id="again" aria-label="다시 듣기"><img class="pic" src="img/ui_sound.webp" alt=""></button></div>
+  if(SEG)view(bar('만나기')+`<div class="hl l1 mt2"><div class="hl-q">${meetQ(h)}<button class="soft icon" id="again" aria-label="다시 듣기"><img class="pic" src="img/ui_sound.webp" alt=""></button></div>
     <div class="mt-tile">${c.emoji?`<span class="e">${pic(c.emoji)}</span>`:''}<span class="hj h">${h}</span></div><div class="mt-hun" id="MS"></div>
     <div class="hl-opts mt-ex" id="MW">${ws.map((w,i)=>`<button class="hl-opt wait${wp(i)?'':' txt'}">${wp(i)}<span class="wt">${mark(w)}</span></button>`).join('')}</div>
     <img class="hl-rac" src="img/ui_rac1.webp" alt=""><div class="hl-say">잘 들어 봐!</div></div>`,'hl-screen l1s');
@@ -1733,7 +1735,7 @@ function meet(h,W){const c=CH[h],hq=w=>{const r=[...HW[w][0].replace(/ /g,'')],i
     show=i=>{const b=box.children[i];if(b?.classList.contains('wait')){b.classList.remove('wait');b.classList.add('show')}};
   [...box.children].forEach((b,i)=>b.onclick=()=>{flip(i);say(plain(ws[i]))});
   const talk=()=>sayList([c.hun,...ws.map(plain)],500,i=>{if(i===0)slot();if(i>0){show(i-1);setTimeout(()=>flip(i-1),700)}if(i===ws.length){const sid=SAYID;setTimeout(()=>{if(box.isConnected&&SAYID===sid)NEXT()},2800)}}); // 다 듣고 저절로 다음. 다시 듣기를 누르면 그 읽기가 끝난 뒤로 미룸
-  const t0=c.emoji?3000:800;if(SEG&&c.emoji){preVO('새 글자를 만나요',c.hun);setTimeout(()=>box.isConnected&&say('새 글자를 만나요'),250)} // 안내말을 소리로 (2026-12-28 사용자)
+  const t0=c.emoji?3000:800;if(SEG&&c.emoji){preVO(meetQ(h),c.hun);setTimeout(()=>box.isConnected&&say(meetQ(h)),250)} // 안내말을 소리로 (2026-12-28 사용자)
   setTimeout(()=>{if(box.isConnected)$app.querySelector('.mt-tile')?.classList.add('on')},c.emoji?1400:0); // 그림 먼저 → 한자로, 떠난 화면의 타이머는 다음 글자를 바꾸지 않음
   setTimeout(()=>box.isConnected&&sfx('magic'),1300);setTimeout(()=>box.isConnected&&talk(),t0); // 그 전에 다음으로 넘어가면 소리 안 냄
   setTimeout(()=>{if(!box.isConnected)return;slot();ws.forEach((_,i)=>{show(i);flip(i)})},t0+ws.length*2500+2500); // 음성 안 될 때 대비
