@@ -908,7 +908,12 @@ button:focus-visible{outline:4px solid #346d95;outline-offset:5px}
 #app.sg.finish-screen .row{margin:0}#app.sg.finish-screen .row button{min-height:8dvh;font-size:3.6dvh}
 #app.s1.ft-screen,#app.sg .arrival-train{max-width:none}/* 넓은 PC 화면: 기관차 잘림·양옆 색 띠 방지 */
 #app.sg .arrival-train{position:relative;margin:auto 0 2.4dvh;border:0;overflow:visible}#app.sg .arrival-train>img:first-child{display:none}
-#app.sg .arrival-train[style] .ld-car{height:calc(var(--h)*.88);aspect-ratio:440/248}#app.sg .arrival-train .ld-car{margin-right:-1.2dvh}#app.sg .arrival-train .stk{top:-12%}
+#app.sg .arrival-train[style] .ld-car{height:calc(var(--h)*.88);aspect-ratio:440/248}#app.sg .arrival-train .ld-car{margin-right:-1.2dvh}
+/* 도착 기차에 실리는 한자 카드(2026-12-30 사용자 「동그라미가 안 예뻐」 → 그림 카드): 위에 그림, 아래 한자. 화물칸 앞판 뒤에 꽂힘. 크기는 칸 너비(cqi) 기준 */
+#app.sg .arrival-train .ld-car{isolation:isolate}#app.sg .arrival-train .stk{z-index:-1;left:9%;right:11%;top:auto;bottom:66%;height:auto;align-items:flex-end;justify-content:center;gap:.5cqi;font-size:17cqi}
+#app.sg .arrival-train .stk i{box-sizing:border-box;width:25.5cqi;height:41cqi;padding-top:1.2cqi;display:flex;flex-direction:column;align-items:center;line-height:1.05;border:.9cqi solid #6b4426;border-radius:3cqi;background:linear-gradient(var(--stage) 0 15.5cqi,#fffdf7 15.5cqi);color:#3d2f24;box-shadow:0 .6cqi 1.4cqi #3d2f2440;transform-origin:50% 100%}
+#app.sg .arrival-train .stk i::before{content:"";width:14cqi;height:14cqi;margin-bottom:1cqi;background:var(--p) center/contain no-repeat}
+#app.sg .arrival-train .stk i:nth-child(1){--r:-5deg!important}#app.sg .arrival-train .stk i:nth-child(2){--r:1deg!important}#app.sg .arrival-train .stk i:nth-child(3){--r:5deg!important}
 #app.sg .arrival-train::after{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-2.2dvh;height:2.6dvh;background:linear-gradient(#5f5a57,#5f5a57) top/100% .8dvh no-repeat,repeating-linear-gradient(90deg,#8a5a30 0 2.2dvh,transparent 2.2dvh 4.6dvh)}
 }
 @media(prefers-reduced-motion:reduce){.ent b,#app.s1 .mt-tile.on{animation:none}#app.s1 .hl-rac{transition:none}}
@@ -1411,7 +1416,7 @@ let RAC_T=0;function racTalk(){clearTimeout(RAC_T);const T=document.querySelecto
 // ── 지도 (mix/ 시안): 역이 10~13개라 mix의 7역보다 촘촘해 기차는 두 칸, 역이 기차 위에 보임. 역과 기차를 선로 길이의 비율로 놓음. 역을 누르면 기차가 그 역으로 가고, 「출발하기」로 그 역을 시작
 let HOME_SEL=null,HOME_AT=null,MX_RAF=0,LOAD_FX=null;
 // 탄 글자: 칸 안에 동그라미로 나란히. d가 있으면 하나씩 떨어져 들어감(초)
-const stk=(cs,d)=>{const r=['-6deg','5deg','-4deg'],I=(h,j)=>`<i class="hj" style="--r:${r[j]}${d!=null?`;animation-delay:${d+j*.35}s,${d+j*.35+.6}s`:''}">${h}</i>`;return `<span class="stk${d!=null?' drop':''}">${cs.map(I).join('')}</span>`};
+const stk=(cs,d)=>{const r=['-6deg','5deg','-4deg'],I=(h,j)=>`<i class="hj" style="--p:url(${CH[h]?.emoji});--r:${r[j]}${d!=null?`;animation-delay:${d+j*.35}s,${d+j*.35+.6}s`:''}">${h}</i>`;return `<span class="stk${d!=null?' drop':''}">${cs.map(I).join('')}</span>`};
 const MX_DECO=[['tree',6,30,7],['pine',93,74,6],['bush',38,97,6.5],['tree',57,71,6],['pine',54,45,5],['bush',8,62,6],['tree',89,36,5.5]];
 // 노선마다 다른 배경 (2026-12-04 시험): 1호선 들판(원래 그림), 2호선 마을, 3호선 바닷가, 4호선 동화 숲. 소품은 MX_DECO 자리에 차례로, 역사는 노선 분위기에 맞는 집(img/ui_st*.webp)을 돌아가며
 const MX_THEME={'초급2':['img/map2.jpg','tree2 lamp bench tree2 mailbox kiosk pot',[0,1,2,3,12]],'중급':['img/map3.jpg','palm parasol sandcastle palm shell parasol palm',[4,5,6,7,13]],'고급':['img/map4.jpg','blossom mushroom rainbow blossom tower mushroom blossom',[8,9,10,11,14,15]]};
@@ -2383,7 +2388,7 @@ function finish(g){const more=SES&&Date.now()-SES.start<6e5,
   if(g&&!FREE)LOAD_FX=g.i;const pg=g?GROUPS.filter(x=>x.stage===g.stage&&x.i!==g.i&&S.done.includes(x.i)):[]; // 도착 기차: 이 노선에서 실은 칸 전부, 엔진 바로 뒤 칸에 오늘 글자를 싣기 (2026-12-13)
   const mt=s1Of()>=0&&wideScr(),cars=g?[...pg,g]:SES?.stop?.gs||[null]; // 복습 역·종점은 그 역들의 칸을 글자까지 실어서 (2026-12-28)
   // 1호선 가로 도착 화면은 지도에서 달리는 그 기차
-  view(bar()+`<div class="arrival-title">${title}</div>${g?`<div class="arrival-chars">${g.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">스티커를 받았어! ${pic(firstEmoji(g))}</div><div class="sub">🔎 ${g.mission}</div>`:fn?`<div class="sticker">${ico('trophy')}</div><div class="sub">한자 기차 완성! ${fn.gs.length}칸을 모두 채웠어요</div>`:rv?`<div class="arrival-chars">${rv.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">앞에서 배운 글자를 다시 만났어요</div>`:`<div class="sticker">${ico('trophy')}</div>`}<div class="arrival-train" style="--h:min(17dvh,calc(86vw / ${cars.length+(mt?1.5:3)} / 1.45))"><img src="img/ui_rac3.webp" alt="">${cars.map((x,k,a)=>`<div class="ld-car"><img src="${mt?'img/train_car2':'ieum/art/box'}.webp" alt="">${x?stk(x.chars,g&&k===a.length-1?.5:null):''}</div>`).join('')}<img src="${mt?'img/train_eng2':'ieum/art/eng'}.webp" alt="기차"></div>${btns}`,'study finish-screen');
+  view(bar()+`<div class="arrival-title">${title}</div>${g?`<div class="arrival-chars">${g.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">스티커를 받았어! ${pic(firstEmoji(g))}</div><div class="sub">🔎 ${g.mission}</div>`:fn?`<div class="sticker">${ico('trophy')}</div><div class="sub">한자 기차 완성! ${fn.gs.length}칸을 모두 채웠어요</div>`:rv?`<div class="arrival-chars">${rv.chars.map(h=>`<span class="hj">${h}</span>`).join('')}</div><div class="sub">앞에서 배운 글자를 다시 만났어요</div>`:`<div class="sticker">${ico('trophy')}</div>`}<div class="arrival-train" style="--h:min(17dvh,calc(86vw / ${cars.length+(mt?1.5:3)} / 1.45))"><img src="img/ui_rac3.webp" alt="">${cars.map((x,k,a)=>`<div class="ld-car"><img src="${mt?'img/train_car3':'ieum/art/box'}.webp" alt="">${x?stk(x.chars,g&&k===a.length-1?.5:null):''}</div>`).join('')}<img src="${mt?'img/train_eng2':'ieum/art/eng'}.webp" alt="기차"></div>${btns}`,'study finish-screen');
   {const at=document.querySelector('.arrival-train');if(at)at.scrollLeft=1e5} // 칸이 많으면 오늘 칸(엔진 쪽)이 보이게
   const talk=()=>{if(rv||fn||g&&hidden(g))say('잘했어!');else if(g)sayList(['스티커를 받았어!','오늘의 미션',g.mission]);else say(title)};
   if(FREE){sfx('win');return talk()}
