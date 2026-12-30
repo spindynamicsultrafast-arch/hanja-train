@@ -908,6 +908,7 @@ button:focus-visible{outline:4px solid #346d95;outline-offset:5px}
 #app.sg.finish-screen .row{margin:0}#app.sg.finish-screen .row button{min-height:8dvh;font-size:3.6dvh}
 #app.s1.ft-screen,#app.sg .arrival-train{max-width:none}/* 넓은 PC 화면: 기관차 잘림·양옆 색 띠 방지 */
 #app.sg .arrival-train{position:relative;margin:auto 0 2.4dvh;border:0;overflow:visible}#app.sg .arrival-train>img:first-child{display:none}
+#app.sg .arrival-train[style] .ld-car{height:calc(var(--h)*.88);aspect-ratio:440/248}#app.sg .arrival-train .ld-car:nth-last-child(2){margin-right:-1.2dvh}#app.sg .arrival-train .stk{top:-12%}
 #app.sg .arrival-train::after{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-2.2dvh;height:2.6dvh;background:linear-gradient(#5f5a57,#5f5a57) top/100% .8dvh no-repeat,repeating-linear-gradient(90deg,#8a5a30 0 2.2dvh,transparent 2.2dvh 4.6dvh)}
 }
 @media(prefers-reduced-motion:reduce){.ent b,#app.s1 .mt-tile.on{animation:none}#app.s1 .hl-rac{transition:none}}
