@@ -912,6 +912,22 @@ button:focus-visible{outline:4px solid #346d95;outline-offset:5px}
 #app.sg .arrival-train::after{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-2.2dvh;height:2.6dvh;background:linear-gradient(#5f5a57,#5f5a57) top/100% .8dvh no-repeat,repeating-linear-gradient(90deg,#8a5a30 0 2.2dvh,transparent 2.2dvh 4.6dvh)}
 }
 @media(prefers-reduced-motion:reduce){.ent b,#app.s1 .mt-tile.on{animation:none}#app.s1 .hl-rac{transition:none}}
+/* ── 뒤로·홈 단추는 어느 화면에서나 같은 자리·크기, 메뉴 화면도 폭을 다 씀 (2026-12-26 사용자) ──
+   기준은 1호선 가로 학습 화면. 놀이터·내 기차·스티커북·부모 화면(.menu)과 놀이터에서 연 놀이(.study, 단계 줄 없음)는 이름도 오른쪽 글자로. 2~4호선 학습은 단추만 맞춤 */
+#app.menu{--w:none;max-width:none;padding:0 clamp(16px,3vw,40px) 32px}
+#app.menu>.lesson-head{position:sticky;top:0;z-index:9;align-self:stretch;box-sizing:border-box;width:auto;margin:0 calc(-1*clamp(16px,3vw,40px));padding:clamp(10px,2dvh,20px) clamp(16px,3vw,40px) 10px;background:var(--bg);pointer-events:auto}
+#app.study:not(:has(.lp-segs)){max-width:none;padding-top:clamp(10px,2dvh,20px);padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
+#app.study>.r2{flex-shrink:1;min-height:0} /* 잡기 놀이 4가지: 낮은 화면에서 아래가 잘리던 것 */
+#app.menu>.panel{max-width:1100px} /* 글이 길어 너무 넓으면 읽기 어려움 */
+@media(orientation:landscape){
+#app .lesson-head .nav-back{--h:clamp(56px,8dvh,64px);width:var(--h);height:var(--h)}
+:is(#app.menu,#app.study)>.lesson-head:not(:has(.lp-segs)){display:flex;align-items:center;justify-content:space-between}
+:is(#app.menu,#app.study)>.lesson-head:not(:has(.lp-segs)) .nav-back{border:3px solid #e6d6b8;box-shadow:0 3px 0 #e6d6b8}
+:is(#app.menu,#app.study)>.lesson-head:not(:has(.lp-segs))>span{background:none;color:#3d2f24;padding:0;max-width:none;white-space:nowrap;font-size:clamp(21px,3.3dvh,27px)}
+:is(#app.menu,#app.study)>.lesson-head:not(:has(.lp-segs)) :is(.crumb,.lesson-progress),#app.menu>.lesson-head>.lesson-progress{display:none}
+body:has(.r2.pk) #app.study>.lesson-head>span{color:#f3eaff} /* 호박 잡기는 밤 화면 */
+#app.menu .play-cards{max-width:none;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+}
 </style>
 </head>
 <body>
