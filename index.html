@@ -948,6 +948,38 @@ button:focus-visible{outline:4px solid #346d95;outline-offset:5px}
 body:has(.r2.pk) #app.study>.lesson-head>span{color:#f3eaff} /* 호박 잡기는 밤 화면 */
 #app.menu .play-cards{max-width:none;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 }
+/* ── 두더지·풍선·낚시: 놀이판이 화면 가득, 그 위에 문제 판 (2026-12-31 사용자 「두더지가 나오니 퀴즈 메세지가 흐려지는거 같은데」, 한자 크게). 종점(.ft-*)과 같은 크기 단위 --u. --sb는 문제 판 아래 끝 */
+#app.study.gm{--u:min(calc((100vw - 2*clamp(16px,3vw,40px))/100),calc((100dvh - 96px)*.01705));--hd:64px;--pt:clamp(10px,2dvh,20px);--sb:calc(var(--pt) + var(--hd) + 11.8*var(--u));--ft-ln:#d9c7a3;max-width:none;height:100dvh;min-height:0;box-sizing:border-box;padding:var(--pt) clamp(16px,3vw,40px) 0;gap:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;position:relative;isolation:isolate;overflow:hidden}
+#app.study.gm>*{max-width:none;margin:0}
+#app.study.gm>.lesson-head{flex:none;z-index:2;box-sizing:border-box;width:100%;height:var(--hd);margin:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}#app.study.gm .nav-back{pointer-events:auto;border:3px solid var(--ft-ln);box-shadow:0 3px 0 var(--ft-ln)}
+#app.study.gm>.lesson-head :is(.lp-segs,.tk,.crumb,.lesson-progress){display:none}
+#app.study.gm>.lesson-head>span{padding:8px 18px;background:#fffdf7;border:3px solid var(--ft-ln);border-radius:99px;font-size:clamp(17px,2.8dvh,22px);line-height:1;color:#3d2f24;white-space:nowrap}
+#app.study.gm>.ft-cnt{z-index:2;height:var(--hd);pointer-events:none}
+.gm-q{position:relative;z-index:2;flex:none;box-sizing:border-box;width:calc(60*var(--u));height:calc(11*var(--u));background:#fffdf7;border:calc(.5*var(--u)) solid var(--ac,#7a5230);border-radius:calc(2.6*var(--u));pointer-events:none}#app.study.gm>.gm-q{margin-top:calc(.8*var(--u))}
+.gm-q:has(#BT:empty),.gm:has(.ml-end) .gm-q{visibility:hidden}.gm-q:has(.ml-gold-t){background:#fff8d6;border-color:#e0a100}
+.gm-q #BT{height:100%;margin:0;padding:0;display:flex;align-items:center;justify-content:center;gap:calc(2*var(--u));font:400 calc(3*var(--u))/1 Jua,sans-serif;color:#3d2f24;white-space:nowrap}.gm-q #BT img.pic{width:calc(8.8*var(--u));height:calc(8.8*var(--u))}.gm-q #BT b{font-weight:400;font-size:calc(6.4*var(--u));color:var(--ac,#7a5230)}
+.gm-q #BT.in>:not(.ml-gold-t){animation:ftin .25s ease-out}
+.gm-q .ml-gold-t{position:absolute;left:calc(2*var(--u));top:0;translate:0 -50%;padding:calc(.5*var(--u)) calc(1.4*var(--u));background:#ffcf3d;border-radius:99px;font-size:calc(2.2*var(--u));color:#6b4426}
+.gm-q .ml-combo{top:auto;bottom:0;translate:-50% 55%;padding:0 calc(2.2*var(--u));height:calc(3.8*var(--u));display:flex;align-items:center;border:0;box-shadow:none;background:#c2500f;font:400 calc(2.5*var(--u))/1 Jua,sans-serif;white-space:nowrap}
+#app.study.gm>.arc{position:fixed;inset:-10px;z-index:0;width:auto;height:auto;border-radius:0;animation:none}#app.study.gm>.arc.shake{animation:mlshake .26s}
+.gm .arc-big{top:38%}
+.gm .ml-ready{inset:auto;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:1.6cqh;padding:3cqh 7cqh;background:#fffdf7;border:1.6cqh solid #b98045;outline:3px solid #6b4426;border-radius:5cqh;font:400 6cqh/1 Jua,sans-serif;-webkit-text-stroke:0;color:#3d2f24;white-space:nowrap}.gm .ml-ready img{width:26cqh;height:26cqh}.gm .ml-ready b{font-weight:400;font-size:13cqh;color:var(--ac,#7a5230)}
+/* 두더지: 다섯·넷 두 줄, 한자 팻말 크게 */
+.gm .mole-field{background-position:50% 0}
+.gm .ml-grid{inset:calc(var(--sb) + 10px + 2.5cqh) 2cqw calc(10px + 2cqh);grid-template-columns:repeat(10,1fr);grid-template-rows:1fr 1fr;gap:0}.gm .ml-cell{grid-column:span 2}.gm .ml-cell:nth-child(6){grid-column:2/span 2}
+.gm :is(.ml-hole,.ml-clip){width:min(24cqh,96%)}.gm .ml-mole img{margin-top:10cqh}.gm .ml-mole .mh{margin:0}
+.gm .ml-mole b{top:0;width:14.5cqh;height:14.5cqh;font-size:11.6cqh;line-height:1}
+/* 풍선·물고기: 크기는 글자 크기(em)로 한꺼번에 */
+.gm .bl-field{background-position:50% 100%}
+.gm .bl-b{font-size:min(24cqh,18cqw);width:1em}.gm .bl-b b{top:15%;width:1.36em;height:1.36em;font-size:.5em;line-height:1;border-width:.05em}
+.gm .bl-b.gold img{width:1.44em;margin-left:-.22em}.gm .bl-b.gold b{top:20%} /* 황금 풍선 그림은 양옆에 별이 있어 풍선이 작음 */
+.gm .fs2{background:#a3e3fd}.gm .fs2::before{content:"";position:absolute;inset:32% 0 0;background:url(img/fish_bg.webp) 50% 0/100% 100% no-repeat}
+.gm .fs2-boat{top:28.5cqh;width:17cqh}
+.gm .fs2-f{font-size:min(27cqh,36cqw);width:1em}.gm .fs2-f b{width:1.3em;height:1.3em;font-size:.43em;line-height:1;border-width:.05em}
+@media(max-height:480px){#app.study.gm{--hd:52px}}
+@media(orientation:portrait){#app.study.gm{--u:min(calc((100vw - 32px)/72),1.1dvh)}.gm .fs2::before{background-size:cover}
+.gm .ml-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}.gm .ml-cell,.gm .ml-cell:nth-child(6){grid-column:auto}.gm :is(.ml-hole,.ml-clip){width:min(17cqh,96%)}.gm .ml-mole img{margin-top:7cqh}.gm .ml-mole .mh{margin:0}.gm .ml-mole b{width:10cqh;height:10cqh;font-size:8cqh}
+.gm .ml-ready{font-size:4cqh}.gm .ml-ready img{width:18cqh;height:18cqh}.gm .ml-ready b{font-size:8cqh}.gm .arc-big b{font-size:14cqh}.gm .arc-big small{font-size:4cqh}}
 </style>
 </head>
 <body>
@@ -2091,11 +2123,12 @@ function feed(chars){const tg=shuffle([...chars,...chars]).slice(0,4),ANI=shuffl
 // 콤보(2부터 표시, 소리가 한 단계씩 올라감), 쾅·흔들림·번쩍, 5콤보 다음 판과 마지막 판은 황금(그 판 모두 황금, 별 3), 준비·시작!, 끝 화면.
 // 틀려도 별은 안 깎고 콤보만 0. 처음 하는 놀이(S[key] 없음)는 느리고 마릿수 적고 버티는 것(2~3번) 없음
 // 글자 범위: 역에서는 그 노선의 지금 역까지 글자(모자라면 앞 노선, 가까운 역부터), 놀이터에서는 지금까지 배운 글자 전부. 뒤 역 글자는 안 냄
+const GMQ='<div class="ft-cnt"><b id="BN">1</b>/ 10</div><div class="gm-q"><div class="title" id="BT"></div></div>';
 function arcade(chars,F,key){scene('game');const L=learned().filter(h=>CH[h]);if(FREE&&L.length>=4)chars=shuffle(L).slice(0,4);
   const g=GROUPS[CH[chars[0]].g],P1=FREE?L:GROUPS.filter(x=>x.stage===g.stage&&x.i<=g.i).flatMap(x=>x.chars),
     P2=(FREE?GROUPS:GROUPS.filter(x=>x.stage!==g.stage&&x.i<g.i).reverse()).flatMap(x=>x.chars);
   const tg=[];while(tg.length<10)tg.push(...shuffle(chars).filter(h=>h!==tg.at(-1)||chars.length<2));tg.length=10;
-  const C=el('div','ml-combo');F.append(C);
+  const C=el('div','ml-combo');$('BT').after(C);
   const A={tg,k:0,combo:0,best:0,gold:false,goldNext:false,miss:0,tough:0,first:!S[key],
     on:()=>F.isConnected, // 판이 끝나거나 새 판을 열면 예전 판 타이머는 멈춤
     h:()=>tg[A.k],
@@ -2106,20 +2139,20 @@ function arcade(chars,F,key){scene('game');const L=learned().filter(h=>CH[h]);if
       for(const o of list()){const r=o.getBoundingClientRect(),d=Math.hypot(Math.max(r.left-e.clientX,0,e.clientX-r.right),Math.max(r.top-e.clientY,0,e.clientY-r.bottom));if(d<bd||d===0&&bd===0&&!best){best=o;bd=d}}
       if(best)cb(best,e)})}, // 콤보가 붙으면 조금씩 빨라짐(최대 35%)
     fx(cls,html,e,ms=500){const d=el('div',cls,html);d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.append(d);setTimeout(()=>d.remove(),ms)},
-    showCombo(){C.className='ml-combo';if(A.combo<2)return;void C.offsetWidth;C.textContent=`${A.combo} 콤보!`;C.className='ml-combo on'+(A.combo>=5?' fire':A.combo>=3?' hot':'')},
+    showCombo(){C.className='ml-combo';if(A.combo<2)return;void C.offsetWidth;C.textContent=`${A.combo}개 연속!`;C.className='ml-combo on'+(A.combo>=5?' fire':A.combo>=3?' hot':'')},
     next(verb,name){A.miss=0;A.gold=A.goldNext||A.k===tg.length-1;A.goldNext=false;A.tough=!A.gold&&!A.first&&A.k>0&&Math.random()<.4?1+(Math.random()<.5):0;
-      const c=CH[A.h()];$('BT').innerHTML=`${A.gold?`<span class="ml-gold-t">✨황금 ${name}✨</span> `:''}${pic(c.emoji)}<small>${c.hun}</small> ${verb}요! <small>${A.k+1}/${tg.length}</small>`;say(`${c.hun}, ${verb}!`)},
+      const c=CH[A.h()],T=$('BT');T.innerHTML=`${A.gold?`<span class="ml-gold-t">✨황금 ${name}✨</span>`:''}${pic(c.emoji)}<b>${c.hun}</b><span>${verb}요!</span>`;T.classList.remove('in');void T.offsetWidth;T.classList.add('in');$('BN').textContent=A.k+1;say(`${c.hun}, ${verb}!`)},
     wrong(){A.miss++;A.combo=0;A.showCombo();sfx('no');say('이건 아니야')},
     hit(e,pow,snd){A.combo++;A.best=Math.max(A.best,A.combo);A.showCombo();if(A.combo===5)A.goldNext=true;
       F.classList.remove('shake');void F.offsetWidth;F.classList.add('shake');A.fx('ml-pow'+(A.gold?' gold':''),pow,e);snd();tone(523*2**(Math.min(A.combo-1,8)*2/12),.06,.2,'triangle',.13)},
     reward(t){const h=A.h();if(A.gold){sfx('magic');burst(t,'⭐🌟✨');addStar(3)}else{burst(t,'✨⭐');addStar(1)}say(`${CH[h].hun}!`);
       const b=el('div','arc-big',`<b class="hj">${h}</b><small>${CH[h].hun}</small>`);F.append(b);setTimeout(()=>b.remove(),1300)},
-    ready(cb){const rd=el('div','ml-ready','준비');F.append(rd);const d={ml:'두더지를 잡아요',bl:'풍선을 터뜨려요',fs:'물고기를 낚아요'}[key];if(d)say(d); // 할 일을 말한 뒤 시작 (2026-12-28)
+    ready(cb){const d={ml:'두더지를 잡아요',bl:'풍선을 터뜨려요',fs:'물고기를 낚아요'}[key],c=CH[tg[0]],rd=el('div','ml-ready',`${pic(c.emoji)}<b>${c.hun}</b>${d}!`);F.append(rd);say(d); // 첫 문제를 크게 먼저(움직이는 것이 나오기 전에), 할 일을 말한 뒤 시작
       tone(523,0,.15,'triangle',.12);
-      setTimeout(()=>{if(!A.on())return;rd.textContent='시작!';rd.style.animation='none';void rd.offsetWidth;rd.style.animation='';tone(1047,0,.25,'triangle',.14)},1300);
-      setTimeout(()=>{if(!A.on())return;rd.remove();cb()},2000)},
+      setTimeout(()=>A.on()&&tone(1047,0,.25,'triangle',.14),1500);
+      setTimeout(()=>{if(!A.on())return;rd.remove();cb()},2200)},
     end(img,text,word){S[key]=(S[key]|0)+1;save();sfx('win');say(word);
-      F.append(el('div','ml-end',`<img src="${img}" alt=""><div>${text}</div>${A.best>=2?`<small>최고 ${A.best} 콤보</small>`:''}`));setTimeout(NEXT,2600)}};
+      F.append(el('div','ml-end',`<img src="${img}" alt=""><div>${text}</div>${A.best>=2?`<small>최고 ${A.best}개 연속</small>`:''}`));setTimeout(NEXT,2600)}};
   return A}
 // 효과음 합성 (소리 파일 없이). p=1 세게, .5 약하게(버티는 것 첫 대)
 const sndCtx=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
@@ -2137,7 +2170,7 @@ function splashSnd(p=1){try{const a=sndCtx(),t=a.currentTime;for(let i=0;i<6;i++
 // 두더지 잡기 (2026-12-12 되살림, 2026-12-13 카드 그림체·아케이드): 풀밭 구멍 9개, 한 판에 여러 마리(정답 한 마리)가 쏙, 시간이 지나면 다른 구멍으로.
 // 처음 하는 판은 오래 머물고 세 마리(평소 네 마리), 첫 문제에 손가락 힌트. 두 번 틀리면 정답 팻말 반짝. 버티는 두더지는 맞으면 반만 들어갔다 다시 쏙
 function mole(chars){let busy=true,wid=0;
-  view(bar('두더지 잡기')+`<div class="title" id="BT"></div><div class="mole-field arc" id="ML"><div class="ml-grid">${Array.from({length:9},(_,i)=>`<div class="ml-cell" id="mh${i}"><i class="ml-hole"></i><div class="ml-clip"></div></div>`).join('')}</div></div>`);
+  view(bar('두더지 잡기')+GMQ+`<div class="mole-field arc" id="ML"><div class="ml-grid">${Array.from({length:9},(_,i)=>`<div class="ml-cell" id="mh${i}"><i class="ml-hole"></i><div class="ml-clip"></div></div>`).join('')}</div></div>`,'study gm');
   const ML=$('ML'),A=arcade(chars,ML,'ml'),tg=A.tg,first=A.first,STAY=first?6000:4500,N=first?3:4;
   const live=()=>[...ML.querySelectorAll('.ml-mole:not(.down)')];
   const hide=m=>{m.classList.remove('up');m.classList.add('down');setTimeout(()=>m.remove(),260)};
@@ -2163,7 +2196,7 @@ function mole(chars){let busy=true,wid=0;
 // 풍선 터뜨리기 (2026-12-13): 한자 풍선이 아래에서 둥실둥실 올라옴. 말한 뜻의 풍선을 톡 → 빵. 틀린 풍선은 바람이 빠지며 사라짐.
 // 정답 풍선은 화면에 늘 하나 이상 있게, 아니면 두 번에 한 번 정답. 질긴 풍선은 2~3번 눌러야 커지다 빵
 function balloon(chars){let busy=true,fid=0,since=0;
-  view(bar('풍선 터뜨리기')+`<div class="title" id="BT"></div><div class="bl-field arc" id="BL"></div>`);
+  view(bar('풍선 터뜨리기')+GMQ+`<div class="bl-field arc" id="BL"></div>`,'study gm');
   const F=$('BL'),A=arcade(chars,F,'bl'),tg=A.tg,N=A.first?3:4,COL=['red','blue','yellow','green'];
   const live=()=>[...F.querySelectorAll('.bl-b:not(.no):not(.gone):not(.away)')];
   const rise=()=>(A.first?11:8.5)*A.speed();
@@ -2172,8 +2205,8 @@ function balloon(chars){let busy=true,fid=0,since=0;
     b.h=h;b.lane=ln;b.t0=performance.now()-pre*t*1000;if(pre)b.style.animationDelay=`${-pre*t}s,0s`;b.age=()=>(performance.now()-b.t0)/1000/t;b.style.left=(3+ln*19+Math.random()*3)+'%';b.style.setProperty('--t',t+'s');
     b.addEventListener('animationend',ev=>{if(ev.animationName==='blrise'||ev.animationName==='bldeflate')b.remove()});F.append(b)};
   const feed=()=>{const id=++fid;shuffle([A.h(),...A.opts(A.h(),N-1)]).forEach((h,j)=>spawn(h,.12+j*.14)); // 처음엔 여러 높이에 이미 떠 있게
-    const loop=()=>{if(id!==fid||busy||!A.on())return;const h=A.h(),has=live().some(b=>b.h===h);
-      if(live().length<N+1){const x=!has||since>=1?h:pick(A.opts(h,N-1));since=x===h?0:since+1;spawn(x)}
+    const loop=()=>{if(id!==fid||busy||!A.on())return;const h=A.h(),up=live().filter(b=>b.age()<.55),has=up.some(b=>b.h===h); // 문제 판 뒤로 올라간 것은 세지 않음
+      if(up.length<N+1){const x=!has||since>=1?h:pick(A.opts(h,N-1));since=x===h?0:since+1;spawn(x)}
       setTimeout(loop,rise()*1000/(N+1.5))};setTimeout(loop,rise()*1000/(N+1.5))};
   function tap(b,e){if(busy||!live().includes(b))return;
     if(b.h!==A.h()){A.wrong();b.classList.add('no');if(A.miss>=2)live().filter(x=>x.h===A.h()).forEach(x=>x.classList.add('hint'));return}
@@ -2190,12 +2223,12 @@ function balloon(chars){let busy=true,fid=0,since=0;
 // 한자 낚시 (2026-12-04, 2026-12-13 카드 그림체·아케이드로 다시): 호수 단면에 한자 물고기가 헤엄침. 말한 뜻의 물고기를 톡 →
 // 배가 그 위로 가고 낚싯줄이 내려가 낚아 올림. 틀린 물고기는 회색으로 잠깐 못 누름. 힘센 물고기는 2~3번(퍼덕이다 빠져나감)
 function fishing(chars){let busy=true;
-  view(bar('한자 낚시')+`<div class="title" id="BT"></div><div class="fs2 arc" id="SEA"><div class="fs2-boat" id="BOAT"><div class="fs2-bob"><div class="fs2-turn"><img src="img/ui_fish_boat.webp" alt=""></div><i class="fs2-line" id="LN"></i></div></div></div>`);
+  view(bar('한자 낚시')+GMQ+`<div class="fs2 arc" id="SEA"><div class="fs2-boat" id="BOAT"><div class="fs2-bob"><div class="fs2-turn"><img src="img/ui_fish_boat.webp" alt=""></div><i class="fs2-line" id="LN"></i></div></div></div>`,'study gm');
   const F=$('SEA'),A=arcade(chars,F,'fs'),tg=A.tg,N=A.first?3:4,COL=['orange','blue','pink'],BOAT=$('BOAT'),LN=$('LN');
   const live=()=>[...F.querySelectorAll('.fs2-f:not(.flee):not(.got)')];
   const school=()=>{F.querySelectorAll('.fs2-f').forEach(f=>f.remove());const Q=shuffle([A.h(),...A.opts(A.h(),N-1)]);
     Q.forEach((x,i)=>{const t=(A.first?13:10)*(.85+Math.random()*.3)*A.speed(),f=el('div','fs2-f'+(Math.random()<.5?' r':'')+(A.gold?' gold':''),`<img src="img/ui_fish_${A.gold?'gold':COL[i%3]}.webp" alt=""><b class="hj">${x}</b>`);
-      f.h=x;f.c=COL[i%3];f.style.top=(27+i*(58/Q.length))+'%';f.style.setProperty('--t',t+'s');f.style.setProperty('--d',-t*Math.random()+'s');F.append(f)})};
+      f.h=x;f.c=COL[i%3];f.style.top=(43+i*(48/Q.length))+'%';f.style.setProperty('--t',t+'s');f.style.setProperty('--d',-t*Math.random()+'s');F.append(f)})};
   // 배를 물고기 위로 옮기고 줄을 그 높이까지 내림
   const anim=c=>{BOAT.classList.remove('yank','tug','cheer');void BOAT.offsetWidth;BOAT.classList.add(c)};
   const wander=()=>{if(!A.on())return;setTimeout(wander,3800+Math.random()*1500);if(busy)return;const W=F.clientWidth-BOAT.offsetWidth,x=Math.random()*W,cur=BOAT.offsetLeft;
@@ -2210,7 +2243,7 @@ function fishing(chars){let busy=true;
     busy=true;reach(f);setTimeout(()=>A.on()&&anim('yank'),1450);const R=F.getBoundingClientRect(),r=f.getBoundingClientRect();
     f.classList.add('got');f.style.translate='0 0';f.style.left=(r.left-R.left)+'px';f.style.top=(r.top-R.top)+'px';if(!A.gold)f.querySelector('img').src=`img/ui_fish_hooked${f.c==='orange'?'':'_'+f.c}.webp`; // 낚여도 헤엄치던 색 그대로
     A.hit(e,'첨벙!',splashSnd);live().forEach(x=>x.classList.add('flee'));
-    setTimeout(()=>{if(!A.on())return;lineUp();f.style.top='2%';A.reward(f.querySelector('b'));anim('cheer')},1500);
+    setTimeout(()=>{if(!A.on())return;lineUp();f.style.top='34%';A.reward(f.querySelector('b'));anim('cheer')},1500);
     setTimeout(()=>{if(!A.on())return;if(++A.k>=tg.length)return A.end('img/ui_fish_gold.webp',`물고기 ${tg.length}마리 다 낚았어!`,'다 낚았어!');ask()},2600)}
   A.tap(live,tap);
   const ask=()=>{A.next('낚아','물고기');school();setTimeout(()=>{busy=false},400)};
