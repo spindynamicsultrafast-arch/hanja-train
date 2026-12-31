@@ -196,8 +196,8 @@ body:has(.r2.pk){background:linear-gradient(#070b2a,#15123a);color:#f3eaff}body:
 .ml-end{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:2cqh;background:rgba(255,250,236,.82);font-weight:900;font-size:7cqh;line-height:1.2;color:var(--ink);animation:mlcombo .45s}
 .ml-end img{width:26cqh}.ml-end small{font-size:5cqh;color:#a0612a}
 .ml-gold-t{color:#d99a00}
-.ml-hand{position:absolute;font-size:9cqh;pointer-events:none;z-index:3;animation:mlhand 1s ease-in-out infinite}
-@keyframes mlhand{50%{translate:0 2cqh}}
+
+
 @keyframes fswig{from{rotate:-6deg}to{rotate:6deg}}
 /* 가려진 그림 */
 .peek{position:relative;width:min(40dvh,300px);aspect-ratio:1;border-radius:24px;overflow:hidden;background:#fff;border:5px solid var(--line)}
@@ -374,7 +374,7 @@ body:has(#app.study){overflow:hidden}
  #app.study.choice-screen{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(100px,23dvh) auto}.choice-work,.choice-screen #O,.choice-actions{grid-column:1}.choice-guide{display:none}.choice-work .prompt{flex-basis:30%}.answer-slot{font-size:48px}.study .grid{max-width:100%}.study .card{font-size:clamp(28px,7vw,64px)}.study .card.txt{font-size:clamp(18px,4vw,30px)}}
 @media(max-height:600px) and (orientation:landscape){.rac-talk img,.home-hint,.home-lead>p:not(:first-child):not(.ribbon){display:none}.home-lead>button.soft{font-size:16px;padding:8px 14px}.home-lead .ribbon{padding:8px 12px;font-size:16px}.home-lead{gap:8px;justify-content:flex-start;overflow:auto}.home-lead h1{font-size:34px}.home-head{gap:8px}.home-brand{font-size:24px}.home-foot{padding-top:6px}.met-chars small{display:none}.home-nav button{font-size:16px;padding:8px 10px}.study .title{font-size:24px}.study .words span{font-size:24px}.study .row .soft{padding:6px 14px}.study .morph{width:20dvh;height:20dvh}.study .morph img.pic{width:20dvh;height:20dvh}.study .morph span{font-size:20dvh}}
 /* 움직임 줄이기 설정이어도 놀이 자체인 움직임(풍선 떠오르기, 표지판 나오기, 두더지, 구름)은 남김. 안 그러면 풍선·표지판이 아예 안 나옴 (2026-12-04) */
-@media(prefers-reduced-motion:reduce){*:not(.hint):not(.toast):not(.r2-t):not(.fd-ani):not(.fd-food):not(.stk i):not(.mx-car.new):not(.fs2-f):not(.fs2-f img):not(.fs2-line):not(.fs2-boat):not(.fs2-bob):not(.fs2-turn):not(.fs2-boat img):not(.bl-b):not(.bl-b img):not(.bl-pop):not(.arc-big):not(.pk-tile):not(.mx-life):not(.mx-life>img):not(.mx-heart):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img):not(.mx-puff):not([class*=pf-]):not([class*=pf-] img):not([class*=pf-] div):not(.ml-mole):not(.ml-ham):not(.ml-hand):not(.arc):not(.ml-pow):not(.ml-combo):not(.ml-ready):not(.ml-end),*:before,*:not(.arc):after{animation:none!important;transition:none!important}.morph .e{opacity:1;transform:translate(62%,-52%) scale(.38)}.morph .h{opacity:1}}
+@media(prefers-reduced-motion:reduce){*:not(.hint):not(.toast):not(.r2-t):not(.fd-ani):not(.fd-food):not(.stk i):not(.mx-car.new):not(.fs2-f):not(.fs2-f img):not(.fs2-line):not(.fs2-boat):not(.fs2-bob):not(.fs2-turn):not(.fs2-boat img):not(.bl-b):not(.bl-b img):not(.bl-pop):not(.arc-big):not(.pk-tile):not(.mx-life):not(.mx-life>img):not(.mx-heart):not(.mx-cloud):not(.mx-deco):not(.mx-hs):not(.mx-car img):not(.mx-puff):not([class*=pf-]):not([class*=pf-] img):not([class*=pf-] div):not(.ml-mole):not(.ml-ham):not(.arc):not(.ml-pow):not(.ml-combo):not(.ml-ready):not(.ml-end),*:before,*:not(.arc):after{animation:none!important;transition:none!important}.morph .e{opacity:1;transform:translate(62%,-52%) scale(.38)}.morph .h{opacity:1}}
 
 
 /* ===== mix/ 시안 옮김 (2026-12-02) ===== */
@@ -955,10 +955,10 @@ body:has(.r2.pk) #app.study>.lesson-head>span{color:#f3eaff} /* 호박 잡기는
 #app.study.gm>.arc{position:fixed;inset:-10px;z-index:0;width:auto;height:auto;border-radius:0;animation:none}#app.study.gm>.arc.shake{animation:mlshake .26s}
 .gm .arc-big{top:38%}
 .gm .ml-ready{inset:auto;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:1.6cqh;padding:3cqh 7cqh;background:#fffdf7;border:1.6cqh solid #b98045;outline:3px solid #6b4426;border-radius:5cqh;font:400 6cqh/1 Jua,sans-serif;-webkit-text-stroke:0;color:#3d2f24;white-space:nowrap}.gm .ml-ready img{width:26cqh;height:26cqh}.gm .ml-ready b{font-weight:400;font-size:13cqh;color:var(--ac,#7a5230)}
-/* 두더지: 다섯·넷 두 줄, 한자 팻말 크게 */
+/* 두더지: 3×3(2026-12-31 사용자), 한자 팻말 크게. 첫 줄 칸은 두더지 키만큼 높게 */
 .gm .mole-field{background-position:50% 0}
-.gm .ml-grid{inset:calc(var(--sb) + 10px + 2.5cqh) 2cqw calc(10px + 2cqh);grid-template-columns:repeat(10,1fr);grid-template-rows:1fr 1fr;gap:0}.gm .ml-cell{grid-column:span 2}.gm .ml-cell:nth-child(6){grid-column:2/span 2}
-.gm :is(.ml-hole,.ml-clip){width:min(24cqh,96%)}.gm .ml-mole img{margin-top:10cqh}.gm .ml-mole .mh{margin:0}
+.gm .ml-grid{inset:calc(var(--sb) + 10px + 1.5cqh) 10cqw calc(10px + 2cqh);grid-template-rows:33cqh 1fr 1fr;gap:0}
+.gm :is(.ml-hole,.ml-clip){bottom:0;width:min(24cqh,96%)}.gm .ml-mole img{margin-top:10cqh}.gm .ml-mole .mh{margin:0}
 .gm .ml-mole b{top:0;width:14.5cqh;height:14.5cqh;font-size:11.6cqh;line-height:1}
 /* 풍선·물고기: 크기는 글자 크기(em)로 한꺼번에 */
 .gm .bl-field{background-position:50% 100%}
@@ -969,7 +969,7 @@ body:has(.r2.pk) #app.study>.lesson-head>span{color:#f3eaff} /* 호박 잡기는
 .gm .fs2-f{font-size:min(27cqh,36cqw);width:1em}.gm .fs2-f b{width:1.3em;height:1.3em;font-size:.43em;line-height:1;border-width:.05em}
 @media(max-height:480px){#app.study.gm{--hd:52px}}
 @media(orientation:portrait){#app.study.gm{--u:min(calc((100vw - 32px)/72),1.1dvh)}.gm .fs2::before{background-size:cover}
-.gm .ml-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}.gm .ml-cell,.gm .ml-cell:nth-child(6){grid-column:auto}.gm :is(.ml-hole,.ml-clip){width:min(17cqh,96%)}.gm .ml-mole img{margin-top:7cqh}.gm .ml-mole .mh{margin:0}.gm .ml-mole b{width:10cqh;height:10cqh;font-size:8cqh}
+.gm .ml-grid{left:2cqw;right:2cqw;grid-template-rows:repeat(3,1fr)}.gm :is(.ml-hole,.ml-clip){bottom:4%;width:min(17cqh,96%)}.gm .ml-mole img{margin-top:7cqh}.gm .ml-mole .mh{margin:0}.gm .ml-mole b{width:10cqh;height:10cqh;font-size:8cqh}
 .gm .ml-ready{font-size:4cqh}.gm .ml-ready img{width:18cqh;height:18cqh}.gm .ml-ready b{font-size:8cqh}.gm .arc-big b{font-size:14cqh}.gm .arc-big small{font-size:4cqh}}
 /* ── 내 기차 (2026-12-31): 한 번에 한 노선만 크게, 기차는 옆으로 밀어 보고 꾸미기는 바로 아래. 기차·카드 모양은 종점 .ft-car. --cw 화물칸 폭, --cc 산 칸 색(카드 윗부분 띠와 역 이름표) */
 #app.my{--cw:min(42dvh,46vw);--gd:#a9c46c;height:100dvh;min-height:0;padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column}
@@ -2193,24 +2193,24 @@ function popSnd(p=1){try{const a=sndCtx(),t=a.currentTime;if(p<1)return sweep(a,
 function splashSnd(p=1){try{const a=sndCtx(),t=a.currentTime;for(let i=0;i<6;i++)sweep(a,t+i*.035,'square',900,700,.02,.04);if(p<1)return;noiseHit(a,t+.05,.22,500,.35);sweep(a,t+.05,'sine',420,120,.25,.25)}catch(e){}buzz(p>.7?[30]:15)}
 
 // 두더지 잡기 (2026-12-12 되살림, 2026-12-13 카드 그림체·아케이드): 풀밭 구멍 9개, 한 판에 여러 마리(정답 한 마리)가 쏙, 시간이 지나면 다른 구멍으로.
-// 처음 하는 판은 오래 머물고 세 마리(평소 네 마리), 첫 문제에 손가락 힌트. 두 번 틀리면 정답 팻말 반짝. 버티는 두더지는 맞으면 반만 들어갔다 다시 쏙
+// 처음 하는 판은 오래 머물고 세 마리(평소 네 마리). 손가락 힌트는 뺌(2026-12-31 사용자). 두 번 틀리면 정답 팻말 반짝. 버티는 두더지는 맞으면 반만 들어갔다 다시 쏙
 function mole(chars){let busy=true,wid=0;
   view(bar('두더지 잡기')+GMQ+`<div class="mole-field arc" id="ML"><div class="ml-grid">${Array.from({length:9},(_,i)=>`<div class="ml-cell" id="mh${i}"><i class="ml-hole"></i><div class="ml-clip"></div></div>`).join('')}</div></div>`,'study gm');
   const ML=$('ML'),A=arcade(chars,ML,'ml'),tg=A.tg,first=A.first,STAY=first?6000:4500,N=first?3:4;
   const live=()=>[...ML.querySelectorAll('.ml-mole:not(.down)')];
   const hide=m=>{m.classList.remove('up');m.classList.add('down');setTimeout(()=>m.remove(),260)};
-  const hand=()=>{ML.querySelector('.ml-hand')?.remove();if(!first||A.k)return;const m=live().find(x=>x.h===A.h());if(!m)return;
-    const F=ML.getBoundingClientRect(),r=m.getBoundingClientRect(),i=el('div','ml-hand','👆');i.style.left=(r.left-F.left+r.width*.55)+'px';i.style.top=(r.bottom-F.top-r.height*.25)+'px';ML.append(i)};
+  // 3×3에서도 두더지를 크게: 위아래로 붙은 구멍에는 함께 안 나와서 서로 가리지 않음 (2026-12-31)
+  const holes=n=>{let H;do H=shuffle([...Array(9).keys()]).slice(0,n);while(H.some(h=>H.includes(h+3)));return H};
   const wave=()=>{if(!A.on()||busy)return;const id=++wid;live().forEach(hide);
-    const Q=shuffle([A.h(),...A.opts(A.h(),N-1)]),H=shuffle([...Array(9).keys()]).slice(0,Q.length),im=A.gold?['gold','goldhit']:['up','hit'];
+    const Q=shuffle([A.h(),...A.opts(A.h(),N-1)]),H=holes(Q.length),im=A.gold?['gold','goldhit']:['up','hit'];
     Q.forEach((h,j)=>setTimeout(()=>{if(id!==wid||busy||!A.on())return;
       const m=el('div','ml-mole'+(A.gold?' gold':'')+(A.miss>=2&&h===A.h()?' hint':''),`<b class="hj">${h}</b><img class="mu" src="img/ui_mole_${im[0]}.webp" alt=""><img class="mh" src="img/ui_mole_${im[1]}.webp" alt="">`);m.h=h;
-      $('mh'+H[j]).querySelector('.ml-clip').append(m);void m.offsetWidth;m.classList.add('up');sfx('tap');if(h===A.h())setTimeout(hand,300)},300+j*160));
+      $('mh'+H[j]).querySelector('.ml-clip').append(m);void m.offsetWidth;m.classList.add('up');sfx('tap')},300+j*160));
     setTimeout(()=>{if(id===wid)wave()},STAY*A.speed())};
   function whack(m,e){if(busy||m.classList.contains('down'))return;A.fx('ml-ham','<img src="img/ui_mallet.webp" alt="" style="width:100%">',e);
     if(m.h!==A.h()){A.wrong();m.classList.add('no');setTimeout(()=>hide(m),450);if(A.miss>=2)live().filter(x=>x.h===A.h()).forEach(x=>x.classList.add('hint'));return}
     if(A.tough>0){A.tough--;const id=++wid;setTimeout(()=>{if(id===wid&&!busy)wave()},STAY);whackSnd(.5);A.fx('ml-pow','콩!',e);m.classList.remove('back');m.classList.add('half');setTimeout(()=>{m.classList.remove('half');m.classList.add('back')},420);return}
-    busy=true;ML.querySelector('.ml-hand')?.remove();A.hit(e,'쾅!',()=>{whackSnd();sfx('bonk')});m.classList.add('hit');
+    busy=true;A.hit(e,'쾅!',()=>{whackSnd();sfx('bonk')});m.classList.add('hit');
     A.reward(m.querySelector('b')); // 별은 머리 위 팻말에서 터짐 (입 높이에서 터지면 토하는 것처럼 보임)
     setTimeout(()=>{if(A.on())live().forEach(hide)},700);
     setTimeout(()=>{if(!A.on())return;if(++A.k>=tg.length)return A.end('img/ui_mole_gold.webp',`두더지 ${tg.length}마리 다 잡았어!`,'다 잡았어!');ask()},1500)}
