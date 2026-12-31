@@ -176,6 +176,7 @@ body:has(.r2.pk){background:linear-gradient(#070b2a,#15123a);color:#f3eaff}body:
 .ml-mole.down{scale:0;transition:scale .18s ease-in}
 .ml-mole img{display:block;width:100%;margin-top:9cqh;pointer-events:none}
 .ml-mole b{position:absolute;z-index:1;left:50%;top:-1%;translate:-50% 0;width:12cqh;height:12cqh;display:grid;place-items:center;font-size:8cqh;color:var(--ink);background:#fff;border:.8cqh solid #6b4426;border-radius:30%;box-shadow:0 .6cqh 0 rgba(0,0,0,.15)}
+.ml-mole b::before{content:"";position:absolute;inset:-.8cqh} /* 둥근 모서리 바깥도 팻말로 눌리게 */
 .ml-mole.gold b{border-color:#e0a100;background:#fff8d6}
 .ml-mole .mh{position:absolute;left:0;bottom:0;margin:0;display:none}.ml-mole.hit .mu{visibility:hidden}.ml-mole.hit .mh{display:block}
 .ml-mole.hit{animation:mlsquash .3s}
@@ -2160,8 +2161,9 @@ function arcade(chars,F,key){scene('game');const L=learned().filter(h=>CH[h]);if
     opts(h,n){const ok=x=>x!==h&&x!==TWIN[h],B=shuffle([...new Set(P1)].filter(ok));return (B.length>=n?B:[...B,...P2.filter(x=>ok(x)&&!B.includes(x))]).slice(0,n)},
     speed:()=>Math.max(.65,1-A.combo*.05),
     // 넉넉한 터치 (2026-12-13 사용자 「탭에서도 잘 눌러지게」): 판 어디를 눌러도 가장 가까운 것을 고름. 그림 밖이어도 판 너비 7% 안이면 그것으로 침
-    tap(list,cb){F.addEventListener('pointerdown',e=>{const R=F.clientWidth*.07;let best=null,bd=R;
-      for(const o of list()){const r=o.getBoundingClientRect(),d=Math.hypot(Math.max(r.left-e.clientX,0,e.clientX-r.right),Math.max(r.top-e.clientY,0,e.clientY-r.bottom));if(d<bd||d===0&&bd===0&&!best){best=o;bd=d}}
+    tap(list,cb){F.addEventListener('pointerdown',e=>{const R=F.clientWidth*.07,L=list(),on=e.target.closest('b')?.parentNode;if(L.includes(on))return cb(on,e); // 한자를 바로 누르면 그것(아래 두더지 팻말이 위 두더지와 살짝 겹쳐도, 2026-12-31)
+      let best=null,bd=R;
+      for(const o of L){const r=o.getBoundingClientRect(),d=Math.hypot(Math.max(r.left-e.clientX,0,e.clientX-r.right),Math.max(r.top-e.clientY,0,e.clientY-r.bottom));if(d<bd||d===0&&bd===0&&!best){best=o;bd=d}}
       if(best)cb(best,e)})}, // 콤보가 붙으면 조금씩 빨라짐(최대 35%)
     fx(cls,html,e,ms=500){const d=el('div',cls,html);d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.append(d);setTimeout(()=>d.remove(),ms)},
     showCombo(){C.className='ml-combo';if(A.combo<2)return;void C.offsetWidth;C.textContent=`${A.combo}개 연속!`;C.className='ml-combo on'+(A.combo>=5?' fire':A.combo>=3?' hot':'')},
