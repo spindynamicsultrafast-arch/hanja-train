@@ -955,7 +955,7 @@ body:has(.r2.pk) #app.study>.lesson-head>span{color:#f3eaff} /* 호박 잡기는
 .gm-q .ml-combo{top:auto;bottom:0;translate:-50% 55%;padding:0 calc(2.2*var(--u));height:calc(3.8*var(--u));display:flex;align-items:center;border:0;box-shadow:none;background:#c2500f;font:400 calc(2.5*var(--u))/1 Jua,sans-serif;white-space:nowrap}
 #app.study.gm>.arc{position:fixed;inset:-10px;z-index:0;width:auto;height:auto;border-radius:0;animation:none}#app.study.gm>.arc.shake{animation:mlshake .26s}
 .gm .arc-big{top:38%}
-.gm .ml-ready{inset:auto;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:1.6cqh;padding:3cqh 7cqh;background:#fffdf7;border:1.6cqh solid #b98045;outline:3px solid #6b4426;border-radius:5cqh;font:400 6cqh/1 Jua,sans-serif;-webkit-text-stroke:0;color:#3d2f24;white-space:nowrap}.gm .ml-ready img{width:26cqh;height:26cqh}.gm .ml-ready b{font-weight:400;font-size:13cqh;color:var(--ac,#7a5230)}
+.gm .ml-ready{inset:auto;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:1.6cqh;padding:3cqh 7cqh;background:#fffdf7;border:1.6cqh solid #b98045;outline:3px solid #6b4426;border-radius:5cqh;font:400 10cqh/1 Jua,sans-serif;-webkit-text-stroke:0;color:#3d2f24;white-space:nowrap}.gm .ml-ready img{width:auto;height:32cqh}
 /* 두더지: 3×3(2026-12-31 사용자), 한자 팻말 크게. 첫 줄 칸은 두더지 키만큼 높게 */
 .gm .mole-field{background-position:50% 0}
 .gm .ml-grid{inset:calc(var(--sb) + 10px + 1.5cqh) 10cqw calc(10px + 2cqh);grid-template-rows:33cqh 1fr 1fr;gap:0}
@@ -971,7 +971,7 @@ body:has(.r2.pk) #app.study>.lesson-head>span{color:#f3eaff} /* 호박 잡기는
 @media(max-height:480px){#app.study.gm{--hd:52px}}
 @media(orientation:portrait){#app.study.gm{--u:min(calc((100vw - 32px)/72),1.1dvh)}.gm .fs2::before{background-size:cover}
 .gm .ml-grid{left:2cqw;right:2cqw;grid-template-rows:repeat(3,1fr)}.gm :is(.ml-hole,.ml-clip){bottom:4%;width:min(17cqh,96%)}.gm .ml-mole img{margin-top:7cqh}.gm .ml-mole .mh{margin:0}.gm .ml-mole b{width:10cqh;height:10cqh;font-size:8cqh}
-.gm .ml-ready{font-size:4cqh}.gm .ml-ready img{width:18cqh;height:18cqh}.gm .ml-ready b{font-size:8cqh}.gm .arc-big b{font-size:14cqh}.gm .arc-big small{font-size:4cqh}}
+.gm .ml-ready{font-size:min(6cqh,8.5cqw)}.gm .ml-ready img{height:22cqh}.gm .arc-big b{font-size:14cqh}.gm .arc-big small{font-size:4cqh}}
 /* ── 내 기차 (2026-12-31): 한 번에 한 노선만 크게, 기차는 옆으로 밀어 보고 꾸미기는 바로 아래. 기차·카드 모양은 종점 .ft-car. --cw 화물칸 폭, --cc 산 칸 색(카드 윗부분 띠와 역 이름표) */
 #app.my{--cw:min(42dvh,46vw);--gd:#a9c46c;height:100dvh;min-height:0;padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column}
 #app.my>.lesson-head{position:absolute;inset:0 0 auto;margin:0;background:none;pointer-events:none}#app.my .nav-back{pointer-events:auto}
@@ -1923,14 +1923,19 @@ function meet(h,W){const c=CH[h],hq=w=>{const r=[...HW[w][0].replace(/ /g,'')],i
   const box=$('MW'),flip=i=>{const b=box.children[i]?.querySelector('b.k');if(!b||b.querySelector('ruby'))return;b.innerHTML=`<ruby class="hj">${h}</ruby>`},
     slot=()=>{const m=$('MS');if(m)m.textContent=c.hun},
     show=i=>{const b=box.children[i];if(b?.classList.contains('wait')){b.classList.remove('wait');b.classList.add('show')}};
-  [...box.children].forEach((b,i)=>b.onclick=()=>{flip(i);say(plain(ws[i]))});
-  const talk=()=>sayList([c.hun,...ws.map(plain)],500,i=>{if(i===0)slot();if(i>0){show(i-1);setTimeout(()=>flip(i-1),700)}if(i===ws.length){const sid=SAYID;setTimeout(()=>{if(box.isConnected&&SAYID===sid)NEXT()},2800)}}); // 다 듣고 저절로 다음. 다시 듣기를 누르면 그 읽기가 끝난 뒤로 미룸
+  // at: 지금까지 읽기 시작한 마디 수(0 훈음, 1~ 낱말). 낱말 카드를 누르면 그 낱말을 읽고 남은 마디를 이어서 읽음.
+  // 전에는 누르는 순간 차례가 끊겨 다음 카드가 안 나오고 10초쯤 멈췄음 (2027-01-01 사용자). 아직 안 나온 빈 칸은 안 눌림
+  let at=0,last=performance.now();
+  const talk=(from=0,pre)=>{const P=[c.hun,...ws.map(plain)].slice(from),n=pre?1:0;if(pre)P.unshift(pre);
+    sayList(P,500,i=>{last=performance.now();if(i>=n){const k=from+i-n;at=k+1;if(k===0)slot();else{show(k-1);setTimeout(()=>flip(k-1),700)}}
+      if(i===P.length-1){const sid=SAYID;setTimeout(()=>{if(box.isConnected&&SAYID===sid)NEXT()},2800)}})}; // 다 듣고 저절로 다음. 다시 듣기나 카드를 누르면 그 읽기가 끝난 뒤로 미룸
+  [...box.children].forEach((b,i)=>b.onclick=()=>{if(b.classList.contains('wait'))return;flip(i);at?talk(at,plain(ws[i])):say(plain(ws[i]))});
   const t0=c.emoji?3000:800;if(SEG&&c.emoji){preVO(meetQ(h),c.hun);setTimeout(()=>box.isConnected&&say(meetQ(h)),250)} // 안내말을 소리로 (2026-12-28 사용자)
   setTimeout(()=>{if(box.isConnected)$app.querySelector('.mt-tile')?.classList.add('on')},c.emoji?1400:0); // 그림 먼저 → 한자로, 떠난 화면의 타이머는 다음 글자를 바꾸지 않음
   setTimeout(()=>box.isConnected&&sfx('magic'),1300);const go=(n=0)=>{if(box.isConnected)TALK&&n<12?setTimeout(go,200,n+1):talk()};setTimeout(go,t0); // 안내말이 늦게 받아지면 끝날 때까지(2.4초까지) 기다림. 그 전에 다음으로 넘어가면 소리 안 냄
   setTimeout(()=>{if(!box.isConnected)return;slot();ws.forEach((_,i)=>{show(i);flip(i)})},t0+ws.length*2500+2500); // 음성 안 될 때 대비
-  setTimeout(()=>{if(box.isConnected&&!speechSynthesis.speaking&&!(VOA&&!VOA.paused))NEXT()},t0+ws.length*2500+9000); // 소리가 끝내 안 나도 멈추지 않게
-  $('again').onclick=talk}
+  const idle=()=>{if(!box.isConnected)return;if(performance.now()-last>4000&&!speechSynthesis.speaking&&!(VOA&&!VOA.paused))NEXT();else setTimeout(idle,1000)};setTimeout(idle,t0+ws.length*2500+9000); // 소리가 끝내 안 나도 멈추지 않게. 그때 읽는 중이면 조금 뒤 다시 봄
+  $('again').onclick=()=>talk()}
 
 // 그림 = 왼쪽, 한자 = 오른쪽. 끌어서 선 긋기, 또는 하나씩 톡톡 눌러도 이어짐
 const label=(h,set)=>{const e=CH[h].emoji;return e&&set.filter(x=>CH[x].emoji===e).length===1?[pic(e),'']:[CH[h].hun,' txt']};
@@ -2262,7 +2267,8 @@ function arcade(chars,F,key){scene('game');const L=learned().filter(h=>CH[h]);if
       F.classList.remove('shake');void F.offsetWidth;F.classList.add('shake');A.fx('ml-pow'+(A.gold?' gold':''),pow,e);snd();tone(523*2**(Math.min(A.combo-1,8)*2/12),.06,.2,'triangle',.13)},
     reward(t){const h=A.h();if(A.gold){sfx('magic');burst(t,'⭐🌟✨');addStar(3)}else{burst(t,'✨⭐');addStar(1)}say(`${CH[h].hun}!`);
       const b=el('div','arc-big',`<b class="hj">${h}</b><small>${CH[h].hun}</small>`);F.append(b);setTimeout(()=>b.remove(),1300)},
-    ready(cb){const d={ml:'두더지를 잡아요',bl:'풍선을 터뜨려요',fs:'물고기를 낚아요'}[key],c=CH[tg[0]],rd=el('div','ml-ready',`${pic(c.emoji)}<b>${c.hun}</b>${d}!`);F.append(rd);say(d); // 첫 문제를 크게 먼저(움직이는 것이 나오기 전에), 할 일을 말한 뒤 시작
+    wait:f=>setTimeout(f,A.k?0:1000), // 첫 문제만 1초 더: 위의 문제를 읽은 다음에 두더지·풍선·물고기가 나오게
+    ready(cb){const [im,d]={ml:['mole_up','두더지를 잡아요'],bl:['bal_red','풍선을 터뜨려요'],fs:['fish_orange','물고기를 낚아요']}[key],rd=el('div','ml-ready',`<img src="img/ui_${im}.webp" alt="">${d}!`);F.append(rd);say(d); // 무슨 놀이인지만 알려 줌. 찾을 한자는 그 뒤 위의 문제 판에서 (2027-01-01 사용자)
       tone(523,0,.15,'triangle',.12);
       setTimeout(()=>A.on()&&tone(1047,0,.25,'triangle',.14),1500);
       setTimeout(()=>{if(!A.on())return;rd.remove();cb()},2200)},
@@ -2305,7 +2311,7 @@ function mole(chars){let busy=true,wid=0;
     setTimeout(()=>{if(A.on())live().forEach(hide)},700);
     setTimeout(()=>{if(!A.on())return;if(++A.k>=tg.length)return A.end('img/ui_mole_gold.webp',`두더지 ${tg.length}마리 다 잡았어!`,'다 잡았어!');ask()},1500)}
   A.tap(()=>live().filter(m=>m.classList.contains('up')),whack);
-  const ask=()=>{A.next('잡아','두더지');setTimeout(()=>{busy=false;wave()},400)};
+  const ask=()=>{A.next('잡아','두더지');A.wait(()=>setTimeout(()=>{busy=false;wave()},400))};
   A.ready(ask)}
 
 // 풍선 터뜨리기 (2026-12-13): 한자 풍선이 아래에서 둥실둥실 올라옴. 말한 뜻의 풍선을 톡 → 빵. 틀린 풍선은 바람이 빠지며 사라짐.
@@ -2332,7 +2338,7 @@ function balloon(chars){let busy=true,fid=0,since=0;
     setTimeout(()=>{if(A.on())F.querySelectorAll('.bl-b').forEach(x=>x.classList.add('away'))},500);
     setTimeout(()=>{if(!A.on())return;F.querySelectorAll('.bl-b').forEach(x=>x.remove());if(++A.k>=tg.length)return A.end('img/ui_bal_gold.webp',`풍선 ${tg.length}개 다 터뜨렸어!`,'다 터뜨렸어!');ask()},1500)}
   A.tap(live,tap);
-  const ask=()=>{A.next('터뜨려','풍선');since=0;setTimeout(()=>{busy=false;feed()},400)};
+  const ask=()=>{A.next('터뜨려','풍선');since=0;A.wait(()=>setTimeout(()=>{busy=false;feed()},400))};
   A.ready(ask)}
 
 // 한자 낚시 (2026-12-04, 2026-12-13 카드 그림체·아케이드로 다시): 호수 단면에 한자 물고기가 헤엄침. 말한 뜻의 물고기를 톡 →
@@ -2361,7 +2367,7 @@ function fishing(chars){let busy=true;
     setTimeout(()=>{if(!A.on())return;lineUp();f.style.top='34%';A.reward(f.querySelector('b'));anim('cheer')},1500);
     setTimeout(()=>{if(!A.on())return;if(++A.k>=tg.length)return A.end('img/ui_fish_gold.webp',`물고기 ${tg.length}마리 다 낚았어!`,'다 낚았어!');ask()},2600)}
   A.tap(live,tap);
-  const ask=()=>{A.next('낚아','물고기');school();setTimeout(()=>{busy=false},400)};
+  const ask=()=>{A.next('낚아','물고기');A.wait(()=>{school();setTimeout(()=>{busy=false},400)})};
   A.ready(ask);setTimeout(wander,1500)}
 // 가려진 그림 (2026-12-04): 색 타일이 조금씩(또는 눌러서) 벗겨지며 그림이 드러남. 다 드러나기 전에 그 뜻의 한자를 고름
 function peek(chars){const tg=shuffle(chars.filter(h=>CH[h].emoji)).slice(0,4);if(tg.length<2)return raccoon(chars);let k=0,tm=0;
