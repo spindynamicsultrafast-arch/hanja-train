@@ -1033,6 +1033,8 @@ body:has(.r2.pk) #app.study>.lesson-head>span{color:#f3eaff} /* 호박 잡기는
 #app.pg{position:relative;--ln:#d9c7a3;isolation:isolate;justify-content:center;gap:clamp(10px,2.6dvh,26px);max-width:none}
 #app.pg::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#fffdf738,#fffdf738),var(--pb) 50% 60%/cover no-repeat}
 #app.pg.night::before{background:linear-gradient(#0c174fd9,#22307fb8 70%,#1b2460c9),var(--pb) 50% 60%/cover no-repeat}
+/* 눈사람: 흰 눈송이가 눈 풍경에 묻혀서 푸른 저녁빛으로 눌러 줌 */
+#app.pg:has(>.r2.sn)::before{background:linear-gradient(#1f4a86cc,#3b6ea8bf 60%,#5c8fc4b3),var(--pb) 50% 60%/cover no-repeat}
 #app.pg>.lesson-head{flex:none;z-index:4}
 :is(#app.study.pg,#app.pgf,#app.hl-screen:not(.sg))>.lesson-head:not(:has(.lp-segs))>span,#app.menu>.lesson-head:not(:has(.lp-segs))>span{padding:8px 18px;background:#fffdf7;border:3px solid #d9c7a3;border-radius:99px;font-size:clamp(17px,2.8dvh,22px);line-height:1;color:#3d2f24}
 #app.pg>.title{flex:none;z-index:3;display:flex;align-items:center;justify-content:center;gap:.4em;margin:0;min-height:clamp(54px,9.5dvh,92px);box-sizing:border-box;padding:.3em 1.3em;background:#fffdf7;border:4px solid #7a5230;border-radius:clamp(18px,3dvh,28px);font-size:clamp(24px,4.4dvh,42px);line-height:1.2;color:#3d2f24}
@@ -1046,7 +1048,7 @@ body:has(.r2.pk) #app.study.pg>.lesson-head:not(:has(.lp-segs))>span{color:#3d2f
 #app.pg .card.ok{background:#f4faec;border-color:#7fae5e}#app.pg .card.sel{border-color:#c2500f}
 #app.pg .pk-opts{gap:clamp(14px,2.4vw,30px)}#app.pg .pk-opts .card{width:clamp(96px,20dvh,180px);height:clamp(90px,19dvh,170px);font-size:clamp(50px,13dvh,112px);line-height:1;padding:0}
 #app.pg .peek{width:min(44dvh,380px,80vw);border:6px solid #7a5230}
-#app.pg .rb{width:auto;height:45dvh;max-width:100%;max-height:none}#app.pg .rb .bg{stroke:#ffffffb8;stroke-dasharray:none}
+#app.pg .rb{width:auto;height:45dvh;max-width:100%;max-height:none}#app.pg .rb .bg{stroke:#fffdf7;stroke-dasharray:none}#app.pg .rb{overflow:visible;filter:drop-shadow(0 0 1px #4a2c17) drop-shadow(0 0 1px #4a2c17)}
 #app.pg .mem{max-width:min(1000px,100%);--card-h:clamp(110px,27dvh,230px)}#app.pg .mem .card img.pic{height:calc(var(--card-h)*.72)}#app.pg .mem .card.hj{font-size:clamp(50px,15dvh,120px)}
 /* 배고픈 친구 */
 #app.pg .feed{flex:1;height:auto;min-height:0;background:none;padding:0 0 3dvh;justify-content:space-evenly}
