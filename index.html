@@ -106,7 +106,7 @@ body:has(.r2.pk){background:linear-gradient(#070b2a,#15123a);color:#f3eaff}body:
 @keyframes r2t{to{width:0}}.r2-lv{font-size:26px;font-weight:700;margin:-6px 0 6px}.r2-lv b{font-size:40px;color:#e4572e}.r2-lv span{color:#ffb703;letter-spacing:2px;margin-left:6px}
 .r2.st{background:linear-gradient(#131f4a,#2d3f8f 75%,#4d5fae)}.r2.st i{aspect-ratio:1;z-index:1}.r2.st i.st-h{z-index:0;pointer-events:none}.r2.st i.st-h path{pointer-events:auto}  /* 별이 하트 위, 하트는 빨간 모양만 눌림(모서리 눌러 억울한 벌칙 없게) */
 .st-c{position:absolute;top:0;font-size:clamp(70px,14vw,130px);line-height:1;pointer-events:none;z-index:1}
-.r2.st.zz::after{content:'💤';position:absolute;inset:0;display:grid;place-items:center;font-size:110px;background:#0005;pointer-events:none;z-index:2}
+.r2.st.zz::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 112h44L28 156h44M92 62h34L92 96h34M144 24h24L144 48h24' stroke='%234a2c17' stroke-width='24'/%3E%3Cpath d='M28 112h44L28 156h44M92 62h34L92 96h34M144 24h24L144 48h24' stroke='%23fff3c9' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E") 50% 45%/auto min(42%,260px) no-repeat,linear-gradient(#0000,#0005 22%);pointer-events:none;z-index:2}
 .r2-n{font-size:72px;min-height:1.2em;text-align:center}
 /* 눈사람 만들기: 왼쪽에 눈사람(목표 크기는 흐린 그림자), 오른쪽에 눈송이·빗방울이 떨어짐 */
 .r2.sn{background:linear-gradient(#a9d3f5,#e8f4ff 85%)}.r2.sn::after{content:'';position:absolute;left:-5%;right:-5%;bottom:0;height:9%;background:#fff;border-radius:50% 50% 0 0/40% 40% 0 0}
@@ -1091,6 +1091,8 @@ body:has(.r2.pk) #app.study.pg>.lesson-head:not(:has(.lp-segs))>span{color:#3d2f
 #app.pgf .arrival-title{background:#fffaf0;color:#3d2f24;border:8px solid #b98045;outline:3px solid #5b3a1e}#app.pgf .arrival-train>img:first-child{display:none}#app.pgf .arrival-train>img{max-width:none}
 #app.pg>.r2-n{top:calc(clamp(10px,2dvh,20px) + 232px)}#app.pg .train{flex-wrap:wrap;gap:2dvh 4%}#app.pg .train .car{flex:0 0 42%;max-width:330px}#app.pg .tl-eng{display:none}
 #app.pg .lines .card{--ch:13dvh;font-size:8dvh;line-height:1}#app.pg .lines .card small{font-size:2dvh;min-height:0}#app.pg .lines .card img.pic{height:9dvh}}
+/* 이모지 대신 게임 그림 (2027-01-01) */
+.my-ic svg,.my-ic img.pic{width:1.15em;height:1.15em;object-fit:contain;overflow:visible}#MYK b :is(svg,img){display:block;width:1.1em;height:1.1em;object-fit:contain;overflow:visible}#W>img.pic{width:1.3em;height:1.3em;vertical-align:-.25em}
 </style>
 </head>
 <body>
@@ -2173,9 +2175,10 @@ function seesaw(chars){const P=shuffle(PAIRS.filter(p=>[...p].every(h=>FREE?CH[h
       if(!a){a=t;t.classList.add('sel');$('s0').textContent=x;say(CH[x].hun);return tilt(-9)}
       busy=true;$('s1').textContent=x;const p=P.find(p=>p.includes(a.h)&&p.includes(x)),w=p&&COMBO.find(c=>c[0]===p||c[0]===p[1]+p[0]);
       if(p){tilt(0);sfx('ok');burst($('SW'));addStar(1);a.classList.remove('sel');a.classList.add('ok');t.classList.add('ok');
-        $('BT').innerHTML=`🎉 <span class="hj">${p}</span>${w?` = ${w[1]}`:' 짝꿍!'}`;say(w?`${w[1]}! ${w[2]}`:`${CH[a.h].hun}, ${CH[x].hun}. 짝꿍이야!`)}
+        $('BT').innerHTML=`${ico('star')} <span class="hj">${p}</span>${w?` = ${w[1]}`:' 짝꿍!'}`;say(w?`${w[1]}! ${w[2]}`:`${CH[a.h].hun}, ${CH[x].hun}. 짝꿍이야!`)}
       else{tilt(9);sfx('no');say('다른 짝꿍일까?')}
-      setTimeout(()=>{if(p&&--left===0){sfx('win');return NEXT()}a.classList.remove('sel');a=null;busy=false;tilt(0);$('s0').textContent=$('s1').textContent=''},p?2300:1000)};
+      setTimeout(()=>{if(!t.isConnected)return; // 그 사이 나갔으면 멈춤(안 그러면 놀이터에서 끝 화면이 뜸)
+        if(p&&--left===0){sfx('win');return NEXT()}a.classList.remove('sel');a=null;busy=false;tilt(0);$('s0').textContent=$('s1').textContent=''},p?2300:1000)};
     $('T').append(t)})}
 // 숨은 한자 찾기: 간판이 가득한 거리에서 같은 한자 3개 찾기. 닮은꼴 글자가 섞여 나옴
 // 숨은 한자 찾기 1호선 (2026-12-10 사용자: 가리개는 다 빼고, 글자를 어울리는 자리에. 물가에 水가 여기저기):
@@ -2520,10 +2523,12 @@ const carColor=(j,t=S.deco?.car||'rainbow')=>t==='pink'?`hsl(${330+j*9%30} 80% 8
 // 내 기차 (2026-12-31): 한 노선만 크게. 카드를 누르면 크게 보고 훈음을 들음. 꾸미기를 고르면 화면을 다시 만들지 않고 바로 위 기차만 바꿈(밀어 둔 자리 그대로)
 let MY_ST=null;
 const MY_BG={'초급1':['img/scene_l1_end.webp','50%','#d9c9a4',1],'초급2':['img/pmap2.webp','72%','#a9c46c'],'중급':['img/pmap3.webp','40%','#f1d9a0'],'고급':['img/pmap4.webp','42%','#f3dfb4']};
+// 연기 그림 (2027-01-01): 저장·상점 이름은 예전 이모지 그대로 두고(산 것이 사라지지 않게) 보이는 것만 게임 그림으로
+const smkPic=id=>({none:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#fffdf7" stroke="#4a2c17" stroke-width="20"/><path d="M24 24l52 52" stroke="#4a2c17" stroke-width="20"/><circle cx="50" cy="50" r="38" fill="none" stroke="#e2493b" stroke-width="11"/><path d="M24 24l52 52" stroke="#e2493b" stroke-width="11"/></svg>','💨':ico('puff'),'❤️':HEART,'⭐':ico('star'),'🌈':R2TH.rainbow[4]})[id]||id;
 const myItems=()=>{const it=(k,[id,name,p])=>{const own=S.own.includes(id),on=S.deco[k]===id;
-    return `<button class="my-it${on?' on':''}" aria-pressed="${on}" onclick="buy('${k}','${id}',${p})"><span class="my-ic">${k==='car'?[0,1,2].map(j=>`<i style="--cc:${carColor(j,id)}"></i>`).join(''):id==='none'?'🚫':id}</span>${name}<small>${on?'✓ 쓰는 중':own?'내 것':ico('star')+p}</small></button>`};
+    return `<button class="my-it${on?' on':''}" aria-pressed="${on}" onclick="buy('${k}','${id}',${p})"><span class="my-ic">${k==='car'?[0,1,2].map(j=>`<i style="--cc:${carColor(j,id)}"></i>`).join(''):smkPic(id)}</span>${name}<small>${on?'✓ 쓰는 중':own?'내 것':ico('star')+p}</small></button>`};
   return `<section><h2>칸 색</h2><div class="my-row">${SHOP.car.map(x=>it('car',x)).join('')}</div></section><section><h2>굴뚝 연기<span aria-label="별 ${S.stars||0}개">${ico('star')}${S.stars||0}개</span></h2><div class="my-row">${SHOP.smoke.map(x=>it('smoke',x)).join('')}</div></section>`};
-const mySmoke=()=>{const s=S.deco.smoke||'none';return s==='none'?'':`<b>${s}</b>`.repeat(3)};
+const mySmoke=()=>{const s=S.deco.smoke||'none';return s==='none'?'':`<b>${smkPic(s)}</b>`.repeat(3)};
 function shop(st){S.deco=S.deco||{car:'rainbow',smoke:'none'};S.own=S.own||['rainbow','none'];
   MY_ST=st||HOME_STAGE||STAGES[0][0];const gs=GROUPS.filter(g=>g.stage===MY_ST),[im,px,gd,full]=MY_BG[MY_ST];
   view(topPage('내 기차',`<div class="line-tabs" role="group" aria-label="노선 선택">${STAGES.map(([s,lab])=>`<button aria-pressed="${s===MY_ST}" onclick="sfx('tap');shop('${s}')">${lab}</button>`).join('')}</div>
@@ -2571,7 +2576,7 @@ function lego([hz,rd,hint],on){const need=[...hz],miss=new Set();let k=0;
   tiles.forEach(x=>{const t=el('div','card hj',x+`<small>${on?'':CH[x].hun}</small>`);
     t.onclick=()=>{if(k>=need.length)return;
       if(x===need[k]){sfx('pop');if(on){on(x,!miss.has(x));t.querySelector('small').textContent=CH[x].hun}$('s'+k).textContent=x;t.classList.add('ok');say(CH[x].hun);
-        if(++k===need.length)setTimeout(()=>{sfx('magic');$('lt').innerHTML=`🎉 <span class="hj">${hz}</span> = ${rd}`;$('s0').parentNode.insertAdjacentHTML('beforeend',wpic(hz));say(`${rd}! ${hint}`);setTimeout(NEXT,2400)},700)}
+        if(++k===need.length)setTimeout(()=>{sfx('magic');$('lt').innerHTML=`${ico('star')} <span class="hj">${hz}</span> = ${rd}`;$('s0').parentNode.insertAdjacentHTML('beforeend',wpic(hz));say(`${rd}! ${hint}`);setTimeout(NEXT,2400)},700)}
       else{miss.add(need[k]);sfx('no');shakeEl(t);say('다른 글자일까?')}};
     $('T').append(t)})}
 
@@ -2602,7 +2607,7 @@ function detective(){const set=pick(HOMO),items=shuffle(set.bins.flatMap((b,bi)=
   set.bins.forEach((b,i)=>$('b'+i).onclick=e=>{if(busy||k>=items.length)return;const x=e.currentTarget;
     if(items[k].bi===i){busy=true;sfx('ok');document.querySelectorAll('.bin.hint').forEach(y=>y.classList.remove('hint'));const got=x.querySelector('.got');got.textContent+=(got.textContent?' · ':'')+items[k].w;say(`맞아! ${items[k].w}의 ${set.s}는 ${b[2]}`);k++;setTimeout(show,1800)}
     else{sfx('no');shakeEl(x);say('음, 다른 뜻일까?');$('b'+items[k].bi).classList.add('hint')}});
-  function end(){sfx('win');$('W').textContent='🎉 소리는 같아도 글자는 달라요!';set.bins.forEach((b,i)=>$('b'+i).querySelector('.e').innerHTML=`<span class="hj">${b[0]}</span>`);
+  function end(){sfx('win');$('W').innerHTML=ico('star')+' 소리는 같아도 글자는 달라요!';set.bins.forEach((b,i)=>$('b'+i).querySelector('.e').innerHTML=`<span class="hj">${b[0]}</span>`);
     say('소리는 같아도 글자는 달라요!');setTimeout(()=>$('W')&&NEXT(),3200)}
   show()}
 
